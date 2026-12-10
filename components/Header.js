@@ -35,7 +35,7 @@ export default function Header({ categories = [] }) {
         </div>
         <div id="f5menu" className={"f5-menu" + (menu ? " open" : "")} onClick={() => setMenu(false)} inert={menu ? undefined : ""}>
           <div className="big">
-            <Link href="/products">Shop all<Chev /></Link><Link href="/#concerns">Shop by concern<Chev /></Link><Link href="/ingredients">Hero actives<Chev /></Link><Link href="/our-story">Our story<Chev /></Link>
+            <Link href="/products">Shop all<Chev /></Link><Link href="/shave-kit">Shave kits<Chev /></Link><Link href="/#concerns">Shop by concern<Chev /></Link><Link href="/ingredients">Hero actives<Chev /></Link><Link href="/our-story">Our story<Chev /></Link>
           </div>
           <h4>Categories</h4>
           <div className="small">{categories.map((c) => <Link key={c.id} href={`/categories/${c.slug}`} style={{ "--acc": c.accent }}><span><i />{c.name}</span></Link>)}</div>

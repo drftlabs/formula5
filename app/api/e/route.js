@@ -21,7 +21,8 @@ export async function POST(req) {
       if (UUID.test(b.pid || "")) await sb.from("site_events").update({ duration: Math.max(0, Math.min(1800, parseInt(b.dur) || 0)) }).eq("id", b.pid);
       return done();
     }
-    if (!["view", "cart", "checkout"].includes(t)) return done();
+    const CUSTOM = ["kit_switch", "ritual_open", "ritual_step_view"]; // shave-kit page; detail (kit / step number) goes in `source`
+    if (!["view", "cart", "checkout", ...CUSTOM].includes(t)) return done();
     const path = cut(b.path, 200);
     if (!path.startsWith("/") || path.startsWith("/admin") || path.startsWith("/api")) return done();
     let ref = ""; try { ref = b.ref ? new URL(b.ref).hostname.replace(/^www\./, "") : ""; } catch {}
@@ -33,6 +34,7 @@ export async function POST(req) {
       sid, vid, type: t, path, ref: cut(ref, 80), source: cut(b.utm || ref, 60) || null, device,
       city: cut(dec(h.get("x-vercel-ip-city")), 60) || null, region: cut(h.get("x-vercel-ip-country-region"), 20) || null, country: cut(h.get("x-vercel-ip-country"), 4) || null,
     };
+    if (CUSTOM.includes(t)) row.source = cut(b.d, 60) || null;
     if (t === "view" && UUID.test(b.pid || "")) row.id = b.pid;
     await sb.from("site_events").insert(row);
   } catch {}
