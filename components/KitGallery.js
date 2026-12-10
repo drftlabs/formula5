@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { opt, srcSet } from "@/lib/img";
+import { imgStyle } from "@/lib/kits/shaveKit";
 
 // Auto-rotating crossfade gallery for the shave-kit page.
 // Autoplay 4s, loops. Pauses on hover, touch / swipe / key use and when the tab is hidden; resumes 6s after the last interaction.
@@ -32,7 +33,7 @@ export default function KitGallery({ images, alt }) {
         {images.map((src, k) => (
           <div key={src + k} className={"sk-slide" + (k === i ? " on" : "")} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={k !== i}>
             <img src={SVG.test(src) ? src : opt(src, 828)} srcSet={SVG.test(src) ? undefined : srcSet(src, [640, 828, 1080, 1200])} sizes="(max-width:900px) 100vw, 560px"
-              alt={`${alt}, view ${k + 1}`} width="800" height="800" draggable="false" loading={k === 0 ? "eager" : "lazy"} fetchPriority={k === 0 ? "high" : undefined} decoding="async" />
+              alt={`${alt}, view ${k + 1}`} width="800" height="800" style={imgStyle(src)} draggable="false" loading={k === 0 ? "eager" : "lazy"} fetchPriority={k === 0 ? "high" : undefined} decoding="async" />
           </div>
         ))}
         {n > 1 && <>
@@ -47,7 +48,7 @@ export default function KitGallery({ images, alt }) {
       {n > 1 && <div className="sk-thumbs">
         {images.map((src, k) => (
           <button key={k} type="button" aria-label={`Show photo ${k + 1}`} aria-current={k === i} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }}>
-            <img src={SVG.test(src) ? src : opt(src, 128)} alt="" width="64" height="64" loading="lazy" decoding="async" draggable="false" />
+            <img src={SVG.test(src) ? src : opt(src, 128)} alt="" width="64" height="64" style={imgStyle(src)} loading="lazy" decoding="async" draggable="false" />
           </button>
         ))}
       </div>}

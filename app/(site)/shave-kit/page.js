@@ -4,7 +4,7 @@ import { shippingCfg } from "@/lib/pricing";
 import { SITE_URL } from "@/lib/format";
 import Reviews from "@/components/Reviews";
 import ShaveKitClient from "@/components/ShaveKitClient";
-import { HERO, KITS, KIT_ORDER, KIT_SLUGS, REFILL_SLUG, ITEMS, WHY, FAQ } from "@/lib/kits/shaveKit";
+import { HERO, HERO_IMAGE, KIT_ORDER, KIT_SLUGS, REFILL_SLUG, ITEMS, WHY, FAQ } from "@/lib/kits/shaveKit";
 import { inr } from "@/lib/format";
 import "./shave-kit.css";
 
@@ -74,7 +74,8 @@ export default async function ShaveKitPage({ searchParams }) {
 
       {/* 3.1 hero */}
       <header className="sk-hero">
-        <div className="sk-wrap">
+        <img className="sk-hero-img" src={HERO_IMAGE} alt="Formula5 shave kit: face scrub, pre-shave oil, brush, gel, safety razor, after shave balm and travel pouch" width="1400" height="788" fetchPriority="high" />
+        <div className="sk-wrap sk-hero-in">
           <p className="sk-eyebrow">{HERO.label}</p>
           <h1>{HERO.title}</h1>
           <p className="sk-ed">{HERO.editorial}</p>

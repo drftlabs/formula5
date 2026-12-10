@@ -8,7 +8,7 @@ import KitRitual from "./KitRitual";
 import { inr } from "@/lib/format";
 import { ping } from "@/lib/analytics";
 import { track } from "@/lib/track";
-import { KITS, KIT_ORDER, ITEMS, ITEM_ORDER, COMPARE, UPSELL } from "@/lib/kits/shaveKit";
+import { KITS, KIT_ORDER, ITEMS, ITEM_ORDER, COMPARE, UPSELL, EXTRA_SHOTS, imgStyle } from "@/lib/kits/shaveKit";
 
 // Everything on /shave-kit that depends on which kit is selected. Prices, MRP, stock and photos arrive from the server (database).
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,8 +19,8 @@ export default function ShaveKitClient({ kits, initial, trust, links, refill, sh
   const keys = KIT_ORDER.filter((k) => kits[k]);
   const [kit, setKit] = useState(keys.includes(initial) ? initial : keys[0]);
   const [ritual, setRitual] = useState(keys.includes(initial) ? initial : keys[0]);
-  const [qty, setQty] = useState(1), [drawer, setDrawerOpen] = useState(false), [bar, setBar] = useState(false), [just, setJust] = useState(false);
-  const buyRef = useRef(), selRef = useRef();
+  const [qty, setQty] = useState(1), [drawer, setDrawerOpen] = useState(false), [just, setJust] = useState(false);
+  const selRef = useRef();
   const k = kits[kit], meta = KITS[kit];
   const save = k.mrp - k.price, savePct = k.mrp > k.price ? Math.round((save / k.mrp) * 100) : 0;
 
@@ -41,20 +41,14 @@ export default function ShaveKitClient({ kits, initial, trust, links, refill, sh
   }, []); // eslint-disable-line
   useEffect(() => { track("ViewContent", { content_ids: [k.id], content_name: k.name, content_type: "product", value: k.price, currency: "INR" }); }, [kit]); // eslint-disable-line
 
-  // ---- sticky buy bar: shows once the buy box has scrolled out above the screen
-  useEffect(() => {
-    const el = buyRef.current; if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => setBar(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
-    io.observe(el); return () => io.disconnect();
-  }, [kit]);
-
   const line = (key) => { const x = kits[key]; return { id: x.id, slug: x.slug, name: x.name, price: x.price, images: x.images }; };
   const addKit = (key = kit, n = 1, open = true) => { add(line(key), "1", n, true); if (open) setDrawer(true); };
   const addBtn = () => { addKit(kit, qty); setJust(true); setTimeout(() => setJust(false), 1800); };
   const buyNow = () => { add(line(kit), "1", qty, true); setQc(true); };
   const toggleDrawer = () => { const v = !drawer; setDrawerOpen(v); if (v) ping({ t: "ritual_open", path: location.pathname, d: ritual }); };
 
-  const images = [...k.images, ...parts.map((id) => ITEMS[id].image)].filter((v, i, a) => v && a.indexOf(v) === i);
+  // kit photos (database) -> each product shot -> extra angles / styling shots
+  const images = [...k.images, ...parts.filter((id) => ITEMS[id].gallery !== false).map((id) => ITEMS[id].image), ...(EXTRA_SHOTS[kit] || [])].filter((v, i, a) => v && a.indexOf(v) === i);
 
   return (
     <>
@@ -66,7 +60,7 @@ export default function ShaveKitClient({ kits, initial, trust, links, refill, sh
               const m = KITS[key], x = kits[key], on = key === kit;
               return (
                 <button key={key} type="button" role="radio" aria-checked={on} className={"sk-card" + (on ? " on" : "")} onClick={() => switchKit(key)}>
-                  <span className="th"><img src={x.images[0]} alt="" width="200" height="200" loading="lazy" /></span>
+                  <span className="th"><img src={x.images[0]} alt="" width="200" height="200" style={imgStyle(x.images[0])} loading="lazy" /></span>
                   <span className="tx">
                     <span className={"sk-badge" + (key === "premium" ? " hot" : "")}>{m.badge}</span>
                     <b className="nm">{x.name.replace("Formula5 ", "")}</b>
@@ -86,7 +80,7 @@ export default function ShaveKitClient({ kits, initial, trust, links, refill, sh
         <section className="sk-sec" aria-label={k.name}>
           <div className="sk-wrap sk-pdp">
             <KitGallery images={images} alt={k.name} />
-            <div className="sk-buy" ref={buyRef}>
+            <div className="sk-buy">
               <h2 className="sk-name"><i aria-hidden="true" />{k.name}</h2>
               {k.rating.count > 0 && <a className="sk-rate" href="#reviews" aria-label={`Rated ${k.rating.avg} out of 5 from ${k.rating.count} reviews`}><Stars value={k.rating.avg} /><b>{k.rating.avg.toFixed(1)}</b><small>({k.rating.count})</small></a>}
               <div className="sk-price"><b>{inr(k.price)}</b>{k.mrp > k.price && <s>{inr(k.mrp)}</s>}</div>
@@ -133,10 +127,10 @@ export default function ShaveKitClient({ kits, initial, trust, links, refill, sh
             <ul className="sk-box">
               {ITEM_ORDER.map((id) => {
                 const it = ITEMS[id], q = it.qty[kit];
-                if (q > 0) return <li key={id}><span className="im"><img src={it.image} alt={it.name} width="240" height="240" loading="lazy" /></span><b>{it.name}</b><small>{[it.size, q > 1 ? `×${q}` : ""].filter(Boolean).join(" · ") || "×1"}</small></li>;
+                if (q > 0) return <li key={id}><span className="im"><img src={it.image} alt={it.name} width="240" height="240" style={imgStyle(it.image)} loading="lazy" /></span><b>{it.name}</b><small>{[it.size, q > 1 ? `×${q}` : ""].filter(Boolean).join(" · ") || "×1"}</small></li>;
                 const prem = it.qty.premium > 0 && kits.premium;
                 return prem ? (
-                  <li key={id} className="lock"><span className="im"><img src={it.image} alt="" width="240" height="240" loading="lazy" /></span><b>{it.name}</b><small>{it.size}</small><em>Premium only</em>
+                  <li key={id} className="lock"><span className="im"><img src={it.image} alt="" width="240" height="240" style={imgStyle(it.image)} loading="lazy" /></span><b>{it.name}</b><small>{it.size}</small><em>Premium only</em>
                     <button type="button" onClick={() => switchKit("premium", true, true)}>Get them in Premium</button></li>
                 ) : null;
               })}
@@ -187,12 +181,15 @@ export default function ShaveKitClient({ kits, initial, trust, links, refill, sh
         </section>
       )}
 
-      {/* 3.11 sticky bar (mobile) */}
-      <div className={"sk-sticky" + (bar && !k.sold ? " show" : "") + (drawer ? " hide-drawer" : "")} aria-hidden={!(bar && !k.sold)} inert={bar && !k.sold ? undefined : ""}>
-        <img src={k.images[0]} alt="" width="44" height="44" />
-        <span><b>{k.name.replace("Formula5 ", "")}</b><small>{inr(k.price)}{k.mrp > k.price && <s>{inr(k.mrp)}</s>}</small></span>
-        <button type="button" className="sk-btn sm" onClick={() => addKit(kit, 1)}>Add to cart</button>
-      </div>
+      {/* 3.11 floating buy bar: always on screen, like the product pages. Hidden if the kit is sold out. */}
+      {!k.sold && (
+        <div className="sk-float" role="region" aria-label="Buy">
+          <img src={k.images[0]} alt="" width="44" height="44" style={imgStyle(k.images[0])} />
+          <span className="sk-fnm"><b>{k.name.replace("Formula5 ", "")}</b><small>{inr(k.price)}{k.mrp > k.price && <s>{inr(k.mrp)}</s>}</small></span>
+          <button type="button" className="sk-btn sk-alt sm sk-fadd" onClick={() => addKit(kit, 1)}>Add to cart</button>
+          <button type="button" className="sk-btn sm sk-fnow" onClick={() => { add(line(kit), "1", 1, true); setQc(true); }}>Buy now</button>
+        </div>
+      )}
     </>
   );
 }

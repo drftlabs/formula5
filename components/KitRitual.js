@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ITEMS, STEPS, RITUALS, KITS } from "@/lib/kits/shaveKit";
+import { ITEMS, STEPS, RITUALS, KITS, imgStyle } from "@/lib/kits/shaveKit";
 import { ping } from "@/lib/analytics";
 
 // Ritual drawer: switch (Premium / Starter), step rail, vertical stepper. One step open at a time.
@@ -42,7 +42,7 @@ export default function KitRitual({ kit, ritual, setRitual, switchKit, onAddKit,
       <div className="sk-rail" role="list" aria-label="Ritual steps">
         {steps.map((s, k) => (
           <button key={s.id} type="button" role="listitem" className={"sk-chip" + (open === k ? " on" : "") + (open > k ? " done" : "")} onClick={() => show(k, true)} aria-label={`Step ${k + 1}: ${s.short}`}>
-            <img src={stepImg(s)} alt="" width="28" height="28" loading="lazy" />
+            <img src={stepImg(s)} alt="" width="28" height="28" style={imgStyle(stepImg(s))} loading="lazy" />
             <span><b>{String(k + 1).padStart(2, "0")}</b> {s.short}</span>
             {open > k && <svg className="sk-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
           </button>
@@ -56,14 +56,14 @@ export default function KitRitual({ kit, ritual, setRitual, switchKit, onAddKit,
             <li key={s.id} ref={(el) => (cards.current[k] = el)} className={"sk-step" + (on ? " on" : "") + (open > k ? " done" : "")}>
               <button type="button" className="sk-step-h" id={`sk-sh-${ritual}-${k}`} aria-expanded={on} aria-controls={`sk-sp-${ritual}-${k}`} onClick={() => toggle(k)}>
                 <span className="num">{String(k + 1).padStart(2, "0")}</span>
-                <img src={stepImg(s)} alt="" width="48" height="48" loading="lazy" />
+                <img src={stepImg(s)} alt="" width="48" height="48" style={imgStyle(stepImg(s))} loading="lazy" />
                 <span className="t"><b>{s.name}{s.size ? `, ${s.size}` : ""}</b><small>{s.benefit}</small></span>
                 <svg className="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
               </button>
               <div className={"sk-collapse" + (on ? " open" : "")}>
                 <div className="in">
                   <div id={`sk-sp-${ritual}-${k}`} role="region" aria-labelledby={`sk-sh-${ritual}-${k}`} className="sk-step-b" tabIndex={-1} ref={(el) => (heads.current[k] = el)} inert={on ? undefined : ""}>
-                    <div className="sk-step-img"><img src={stepImg(s)} alt={s.name} width="400" height="400" loading="lazy" /></div>
+                    <div className="sk-step-img"><img src={stepImg(s)} alt={s.name} width="400" height="400" style={imgStyle(stepImg(s))} loading="lazy" /></div>
                     <div className="sk-step-txt">
                       <p className="sk-eyebrow">{s.benefit}</p>
                       <h4>{s.name}{s.size ? <span> · {s.size}</span> : null}</h4>
