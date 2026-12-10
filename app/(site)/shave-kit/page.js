@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { shippingCfg } from "@/lib/pricing";
 import { SITE_URL } from "@/lib/format";
 import Reviews from "@/components/Reviews";
+import HeroVideo from "@/components/HeroVideo";
 import ShaveKitClient from "@/components/ShaveKitClient";
 import { HERO, HERO_IMAGE, KIT_ORDER, KIT_SLUGS, REFILL_SLUG, ITEMS, WHY, FAQ } from "@/lib/kits/shaveKit";
 import { inr } from "@/lib/format";
@@ -80,6 +81,7 @@ export default async function ShaveKitPage({ searchParams }) {
           <h1>{HERO.title}</h1>
           <p className="sk-ed">{HERO.editorial}</p>
           <p className="sk-sub">{HERO.sub}</p>
+          <HeroVideo url={settings.hero_video} placeholder={process.env.NODE_ENV !== "production"} />
           <a className="sk-btn" href="#kits">{HERO.cta}</a>
           <span className="sk-swoosh" aria-hidden="true" />
         </div>

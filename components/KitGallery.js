@@ -12,7 +12,7 @@ const DELAY = 4000, RESUME = 6000;
 export default function KitGallery({ images, alt }) {
   const n = images.length;
   const [i, setI] = useState(0), [hover, setHover] = useState(false), [paused, setPaused] = useState(false), [hidden, setHidden] = useState(false), [reduced, setReduced] = useState(false);
-  const resume = useRef(), sx = useRef(null);
+  const resume = useRef(), sx = useRef(null), box = useRef(), [inView, setInView] = useState(false);
   const go = (k) => setI(((k % n) + n) % n);
   const touch = () => { setPaused(true); clearTimeout(resume.current); resume.current = setTimeout(() => setPaused(false), RESUME); };
   useEffect(() => {
@@ -20,7 +20,12 @@ export default function KitGallery({ images, alt }) {
     const v = () => setHidden(document.hidden); v(); document.addEventListener("visibilitychange", v);
     return () => { document.removeEventListener("visibilitychange", v); clearTimeout(resume.current); };
   }, []);
-  const running = n > 1 && !reduced && !paused && !hover && !hidden;
+  useEffect(() => {
+    const el = box.current; if (!el || !("IntersectionObserver" in window)) { setInView(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); } else { setInView(false); } }, { threshold: 0.6 });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  const running = n > 1 && !reduced && !paused && !hover && !hidden && inView;
   useEffect(() => { if (!running) return; const t = setTimeout(() => setI((v) => (v + 1) % n), DELAY); return () => clearTimeout(t); }, [i, running, n]);
 
   const onKey = (e) => { if (e.key === "ArrowRight") { e.preventDefault(); touch(); go(i + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); touch(); go(i - 1); } };
@@ -28,7 +33,7 @@ export default function KitGallery({ images, alt }) {
   const up = (e) => { if (sx.current == null) return; const d = e.clientX - sx.current; sx.current = null; if (Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1)); };
 
   return (
-    <div className="sk-gal" role="region" aria-roledescription="carousel" aria-label={`${alt} photos`} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+    <div className="sk-gal" ref={box} role="region" aria-roledescription="carousel" aria-label={`${alt} photos`} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <div className="sk-gal-main" tabIndex={0} onKeyDown={onKey} onPointerDown={down} onPointerUp={up} onPointerCancel={() => (sx.current = null)}>
         {images.map((src, k) => (
           <div key={src + k} className={"sk-slide" + (k === i ? " on" : "")} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={k !== i}>

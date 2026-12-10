@@ -21,6 +21,8 @@ export default function ShaveKitClient({ kits, initial, trust, links, refill, sh
   const [ritual, setRitual] = useState(keys.includes(initial) ? initial : keys[0]);
   const [qty, setQty] = useState(1), [drawer, setDrawerOpen] = useState(false), [just, setJust] = useState(false);
   const selRef = useRef();
+  const [pop, setPop] = useState(null);
+  useEffect(() => { if (!pop) return; const f = (e) => e.key === "Escape" && setPop(null); document.addEventListener("keydown", f); const o = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { document.removeEventListener("keydown", f); document.body.style.overflow = o; }; }, [pop]);
   const k = kits[kit], meta = KITS[kit];
   const save = k.mrp - k.price, savePct = k.mrp > k.price ? Math.round((save / k.mrp) * 100) : 0;
 
@@ -127,16 +129,28 @@ export default function ShaveKitClient({ kits, initial, trust, links, refill, sh
             <ul className="sk-box">
               {ITEM_ORDER.map((id) => {
                 const it = ITEMS[id], q = it.qty[kit];
-                if (q > 0) return <li key={id}><span className="im"><img src={it.image} alt={it.name} width="240" height="240" style={imgStyle(it.image)} loading="lazy" /></span><b>{it.name}</b><small>{[it.size, q > 1 ? `×${q}` : ""].filter(Boolean).join(" · ") || "×1"}</small></li>;
+                if (q > 0) return <li key={id}><button type="button" className="sk-tilebtn" onClick={() => setPop(id)} aria-haspopup="dialog" aria-label={`${it.name}: view details`}><span className="im"><img src={it.image} alt="" width="240" height="240" style={imgStyle(it.image)} loading="lazy" /></span><b>{it.name}</b><small>{[it.size, q > 1 ? `×${q}` : ""].filter(Boolean).join(" · ") || "×1"}</small></button></li>;
                 const prem = it.qty.premium > 0 && kits.premium;
                 return prem ? (
-                  <li key={id} className="lock"><span className="im"><img src={it.image} alt="" width="240" height="240" style={imgStyle(it.image)} loading="lazy" /></span><b>{it.name}</b><small>{it.size}</small><em>Premium only</em>
+                  <li key={id} className="lock"><button type="button" className="sk-tilebtn" onClick={() => setPop(id)} aria-haspopup="dialog" aria-label={`${it.name}: view details`}><span className="im"><img src={it.image} alt="" width="240" height="240" style={imgStyle(it.image)} loading="lazy" /></span><b>{it.name}</b><small>{it.size}</small><em>Premium only</em></button>
                     <button type="button" onClick={() => switchKit("premium", true, true)}>Get them in Premium</button></li>
                 ) : null;
               })}
             </ul>
           </div>
         </section>
+
+        {pop && ITEMS[pop] && (
+          <div className="sk-pop" role="dialog" aria-modal="true" aria-label={ITEMS[pop].name} onClick={() => setPop(null)}>
+            <div className="sk-pop-card" onClick={(e) => e.stopPropagation()}>
+              <button type="button" className="sk-pop-x" aria-label="Close" autoFocus onClick={() => setPop(null)}>×</button>
+              <span className="im"><img src={ITEMS[pop].image} alt={ITEMS[pop].name} style={imgStyle(ITEMS[pop].image)} /></span>
+              <h3>{ITEMS[pop].name}</h3>
+              <p className="sz">{[ITEMS[pop].size, ITEMS[pop].qty[kit] > 1 ? `×${ITEMS[pop].qty[kit]} in this kit` : ""].filter(Boolean).join(" · ")}</p>
+              <p>{ITEMS[pop].lines.slice(0, 2).join(" ")}</p>
+            </div>
+          </div>
+        )}
 
         {/* 3.6 product descriptions */}
         <section className="sk-sec" aria-label="Product descriptions">
