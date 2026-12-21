@@ -23,14 +23,14 @@ export default async function Home() {
   return (
     <>
       <section className="om-hero" aria-label="OOMPH">
-        <div className="om-wrap om-hero-in">
+        <div className="om-wrap om-hero-top">
+          <h1 className="om-hero-h">Your back called. It wants a facial.</h1>
           <div className="om-hero-copy">
-            <h1 className="om-hero-h">Your back called. It wants a facial.</h1>
             <p>Skin and hair care for the bits everyone has and nobody talks about.</p>
             <div className="om-hero-cta"><Link className="btn" href="/collections/all">Shop the launch 20</Link><a className="btn alt" href="#problems">Find my fix</a></div>
           </div>
-          <div className="om-hero-img" role="img" aria-label="Five OOMPH products on an orange set" />
         </div>
+        <img className="om-hero-img" src="/hero/group.jpg" width="1600" height="1000" alt="Five OOMPH products on an orange set" fetchPriority="high" decoding="async" />
       </section>
 
       <Reveal as="section" className="om-sec" id="ranges" aria-labelledby="h-ranges">
@@ -40,7 +40,7 @@ export default async function Home() {
             {categories.map((c, i) => (
               <Link key={c.id} href={`/categories/${c.slug}`} className="om-tile" data-range={c.slug}>
                 <Eyes width={88} look={LOOK[i % 5]} />
-                <b>{c.name}</b><span>{TILE[c.slug] || c.description}</span>
+                <b>{({ body: "Body", hair: "Hair", face: "Face", beard: "Beard", feet: "Feet" })[c.slug] || c.name}</b><span>{TILE[c.slug] || c.description}</span>
               </Link>
             ))}
           </div>

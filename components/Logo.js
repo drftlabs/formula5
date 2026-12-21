@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 // Stacked OOMPH logo, inlined so the pupils can follow the mouse (up to 4px, desktop only, off for reduced motion).
 // compact = eyes only (used when the header shrinks on scroll). Geometry is the supplied logo, unchanged.
-export default function Logo({ width = 92, compact = false, ink = "#16130F", follow = false }) {
+export default function Logo({ width = 92, compact = false, ink = "#16130F", follow = false, alive = false }) {
   const svg = useRef();
   useEffect(() => {
     if (!follow || typeof window === "undefined") return;
@@ -24,8 +24,31 @@ export default function Logo({ width = 92, compact = false, ink = "#16130F", fol
     addEventListener("pointermove", move, { passive: true });
     return () => { removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
   }, [follow]);
+  // Every 5 seconds the eyes do a different move, then settle back. Every 3rd move is a wink.
+  useEffect(() => {
+    if (!alive || typeof window === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = svg.current; if (!el) return;
+    const MOVES = [[-16, 0, -16, 0], [16, 0, 16, 0], [0, -14, 0, -14], [0, 14, 0, 14], [-14, -12, -14, -12], [14, -12, 14, -12], [14, 6, -14, 6], [-14, 12, -14, 12], [10, -14, 10, 14]];
+    let n = 0, last = -1, t1, t2;
+    const pupils = () => el.querySelectorAll("[data-eye]"), lids = () => el.querySelectorAll("[data-lid]");
+    const reset = () => { pupils().forEach((g) => { g.style.transition = "transform .3s ease-out"; g.style.transform = ""; }); lids().forEach((g) => { g.style.transform = ""; }); };
+    const step = () => {
+      n++;
+      if (n % 3 === 0) {
+        const w = lids()[1]; if (w) w.style.transform = "scaleY(.08)";
+        t2 = setTimeout(reset, 700);
+      } else {
+        let i; do { i = Math.floor(Math.random() * MOVES.length); } while (i === last); last = i;
+        const m = MOVES[i];
+        pupils().forEach((g, k) => { g.style.transition = "transform .35s ease-in-out"; g.style.transform = `translate(${m[k * 2]}px, ${m[k * 2 + 1]}px)`; });
+        t2 = setTimeout(reset, 1300);
+      }
+    };
+    const iv = setInterval(step, 5000);
+    return () => { clearInterval(iv); clearTimeout(t1); clearTimeout(t2); };
+  }, [alive]);
   const eye = (cx) => (
-    <g>
+    <g data-lid style={{ transformOrigin: `${cx}px 100px`, transition: "transform .15s ease-in-out" }}>
       <circle cx={cx} cy="100" r="75" fill="#FFF8EF" stroke={ink} strokeWidth="50" />
       <g data-eye={cx} style={{ transition: "transform .12s ease-out" }}>
         <circle cx={cx + 18} cy="94" r="26" fill="#16130F" /><circle cx={cx + 26} cy="86" r="6" fill="#FFF8EF" />
