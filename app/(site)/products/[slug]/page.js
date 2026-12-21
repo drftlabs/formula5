@@ -49,7 +49,7 @@ export default async function ProductPage({ params, searchParams }) {
   const initialPack = ["2", "3"].includes(String(searchParams?.pack)) ? Number(searchParams.pack) : 1;
   return (
     <div className="om-pd" data-range={p.category}>
-      <PixelEvent event="ViewContent" data={{ content_ids: [p.id], content_name: p.name, content_type: "product", value: packs[0].price, currency: "INR" }} />
+      <PixelEvent event="ViewContent" data={{ content_ids: [p.id], content_name: p.name, content_type: "product", value: packs[0].price, currency: "INR", items: [{ item_id: String(p.id), item_name: p.name, price: packs[0].price, quantity: 1 }] }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="om-wrap om-pd-grid">
         <div className="om-pd-media"><PdpGallery images={p.images || []} product={p} alts={p.image_alt || []} pills={benefits} /></div>

@@ -13,7 +13,7 @@ export default async function Dashboard({ searchParams }) {
   const since = [r.from, r.cmp?.from, addDays(r.today, -400)].filter(Boolean).sort()[0];
   const evFrom = [r.from, r.cmp?.from].filter(Boolean).sort()[0], evTo = [r.to, r.cmp?.to].filter(Boolean).sort().reverse()[0];
   const hourAgo = new Date(Date.now() - 3600e3).toISOString(), week = new Date(Date.now() - 7 * 864e5).toISOString();
-  const [orders, ev, toShip, pendingPay, newMsg, msgRange, prods, ab] = await Promise.all([
+  const [orders, ev, toShip, pendingPay, newMsg, msgRange, prods, ab, riskyCt] = await Promise.all([
     loadOrders(sb, dayStart(since).toISOString()),
     loadEvents(sb, dayStart(evFrom).toISOString(), dayStart(addDays(evTo, 1)).toISOString()),
     sb.from("orders").select("id", { count: "exact", head: true }).in("status", ["paid", "processing"]),
@@ -22,6 +22,7 @@ export default async function Dashboard({ searchParams }) {
     sb.from("messages").select("id", { count: "exact", head: true }).gte("created_at", dayStart(r.from).toISOString()).lt("created_at", dayStart(addDays(r.to, 1)).toISOString()),
     sb.from("products").select("id,name,sizes,active"),
     sb.from("checkouts").select("sid", { count: "exact", head: true }).not("email", "is", null).is("reminded_at", null).gte("updated_at", week).lt("updated_at", hourAgo),
+    sb.from("order_risk").select("order_id, orders!inner(status)", { count: "exact", head: true }).eq("marked", true).in("orders.status", ["paid", "processing"]),
   ]);
   const cur = orderStats(sliceOrders(orders, r.from, r.to)), prv = r.cmp ? orderStats(sliceOrders(orders, r.cmp.from, r.cmp.to)) : null;
   const e = eventStats(sliceEvents(ev.rows, r.from, r.to)), pe = r.cmp ? eventStats(sliceEvents(ev.rows, r.cmp.from, r.cmp.to)) : null;
@@ -40,6 +41,7 @@ export default async function Dashboard({ searchParams }) {
 
       <div className="attn">
         <Link href="/admin/orders?status=paid"><b>{toShip.count ?? 0}</b> orders to pack &amp; ship</Link>
+        <Link href="/admin/orders?risk=1"><b>{riskyCt?.count ?? 0}</b> risky orders to call</Link>
         <Link href="/admin/messages"><b>{newMsg.count ?? 0}</b> new messages</Link>
         <Link href="/admin/abandoned"><b>{ab.count ?? 0}</b> abandoned carts</Link>
         <Link href="/admin/orders?status=pending_payment"><b>{pendingPay.count ?? 0}</b> unpaid checkouts</Link>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MessageForm from "@/components/MessageForm";
+import SupportChat from "@/components/SupportChat";
 import { getSettings } from "@/lib/data";
 export const metadata = { title: "Contact us" };
 export const dynamic = "force-dynamic";
@@ -10,6 +11,8 @@ export default async function Contact() {
       <div className="crumbs"><Link href="/">Home</Link><span>Contact</span></div>
       <h1 className="page-title">Say it. We have heard worse.</h1>
       <p className="lead">Questions about a product or an order? Send a message and we will reply by email.</p>
+      <SupportChat />
+      <h2 style={{ marginTop: 40 }}>Or write to us</h2>
       <div className="co" style={{ gridTemplateColumns: "minmax(0,1.3fr) minmax(0,.7fr)" }}>
         <MessageForm type="contact" />
         <div className="prose" style={{ fontSize: 15 }}>

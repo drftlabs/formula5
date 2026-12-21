@@ -16,14 +16,25 @@ const G = [
     { name: "free_shipping_min", label: "Free shipping above (₹)", type: "number" }, { name: "shipping_fee", label: "Flat shipping fee (₹)", type: "number" },
     { name: "dispatch_days", label: "Dispatch time (text)", type: "text" }, { name: "delivery_days", label: "Delivery time (text)", type: "text" },
     { name: "refund_days", label: "Refund processing (business days)", type: "number" }]],
+  ["Payment options (checkout)", [
+    { name: "online_disc_type", label: "Online payment discount", type: "select", options: [["none", "None"], ["percent", "Percentage"], ["flat", "Flat rupees"]] },
+    { name: "online_disc_value", label: "Online discount value (% or ₹)", type: "number" },
+    { name: "online_disc_cap", label: "Online discount: maximum in ₹ (for percentage)", type: "number", help: "0 = no cap." },
+    { name: "online_ship_mode", label: "Delivery for online orders", type: "select", options: [["min", "Free above the free-shipping minimum"], ["free", "Always free"], ["paid", "Always paid"]] },
+    { name: "p1_pct", label: "COD part payment 1: % paid now", type: "number", help: "0 hides this option." }, { name: "p1_save", label: "Part payment 1: saving (₹)", type: "number" },
+    { name: "p1_free_ship", label: "Part payment 1: free delivery", type: "checkbox" }, { name: "p1_waive_cod", label: "Part payment 1: waive the COD charge", type: "checkbox" },
+    { name: "p2_pct", label: "COD part payment 2: % paid now", type: "number", help: "0 hides this option." }, { name: "p2_save", label: "Part payment 2: saving (₹)", type: "number" },
+    { name: "p2_free_ship", label: "Part payment 2: free delivery", type: "checkbox" }, { name: "p2_waive_cod", label: "Part payment 2: waive the COD charge", type: "checkbox" },
+    { name: "cod_full_enabled", label: "Allow \"pay everything on delivery\"", type: "checkbox", help: "Uses the COD delivery fee below and a WhatsApp confirmation before dispatch." }]],
   ["Cash on delivery & contact", [
     { name: "cod_enabled", label: "Offer cash on delivery (COD)", type: "checkbox" },
-    { name: "cod_prepaid_pct", label: "COD: % of product amount paid online upfront", type: "number", help: "10 = customer pays 10% of the product amount via Razorpay; the rest plus the COD fee is paid in cash. 0 (and flat below also 0) = pure COD, verified with a WhatsApp code instead." },
-    { name: "cod_prepaid_flat", label: "COD: flat advance (₹), optional", type: "number", help: "e.g. 50 or 100. If set above 0 it is used instead of the %. 0 = use the % above." },
     { name: "cod_fee", label: "COD delivery fee (₹)", type: "number", help: "Added to every COD order and shown at checkout." },
     { name: "manufacturer", label: "Manufacturer / packer details", type: "textarea", full: true, help: "Name, address and licence numbers as printed on your packs. Shown on the How we make it page. Blank = that section is hidden." },
     { name: "whatsapp", label: "WhatsApp number (with country code)", type: "text", help: "e.g. 919876543210. Shows a chat button on the site. Blank = hidden." },
     { name: "chat_enabled", label: "Show the Oomph helper chat on the site", type: "checkbox", help: "Off by default. Tick to show the chat button." },
+    { name: "ga4_id", label: "Google Analytics 4 Measurement ID", type: "text", help: "Looks like G-XXXXXXXXXX. Blank = off." },
+    { name: "gads_id", label: "Google Ads ID", type: "text", help: "Looks like AW-1234567890. Used for remarketing and purchase conversions." },
+    { name: "gads_label", label: "Google Ads purchase conversion label", type: "text", help: "The part after the slash in the conversion tag, e.g. AbC-D_efG123." },
     { name: "meta_pixel_id", label: "Meta (Facebook) Pixel ID", type: "text", help: "Digits only, from Meta Events Manager. Tracks PageView, ViewContent, AddToCart, InitiateCheckout and Purchase for your ads. Blank = off." }]],
 ];
 

@@ -1,7 +1,7 @@
 -- OOMPH starter content. Run AFTER schema.sql and migrations 2 to 11. Re-running is safe (it reloads the catalogue).
 -- Stock is 0 for every pack on purpose: fill it in Admin > Products before you sell.
 
-insert into public.site_settings(key, value) values ('site', '{"business_name": "OOMPH", "legal_name": "", "address": "", "contact_email": "", "contact_phone": "", "gst_number": "", "instagram": "", "ticker": ["Pick a pack of 3 and save 15%"], "free_shipping_min": 999, "shipping_fee": 49, "dispatch_days": "1–2 business days", "delivery_days": "3–5 business days", "refund_days": 7, "jurisdiction": "", "grievance_name": "", "cod_enabled": true, "cod_fee": 99, "cod_prepaid_pct": 0, "whatsapp": "", "manufacturer": ""}'::jsonb) on conflict (key) do nothing;
+insert into public.site_settings(key, value) values ('site', '{"business_name": "OOMPH", "legal_name": "", "address": "", "contact_email": "", "contact_phone": "", "gst_number": "", "instagram": "", "ticker": ["Pick a pack of 3 and save 15%"], "free_shipping_min": 999, "shipping_fee": 49, "dispatch_days": "1–2 business days", "delivery_days": "3–5 business days", "refund_days": 7, "jurisdiction": "", "grievance_name": "", "cod_enabled": true, "cod_fee": 99, "online_disc_type": "none", "online_disc_value": 0, "online_disc_cap": 0, "online_ship_mode": "min", "p1_pct": 5, "p1_save": 99, "p1_free_ship": true, "p1_waive_cod": true, "p2_pct": 10, "p2_save": 200, "p2_free_ship": true, "p2_waive_cod": true, "cod_full_enabled": true, "chat_enabled": false, "whatsapp": "", "manufacturer": ""}'::jsonb) on conflict (key) do nothing;
 
 insert into public.categories(name,slug,description,accent,sort_order) values
   ('Body','body','Skin with a bit of oomph.','#FF6A2C',0),

@@ -61,7 +61,7 @@ export default function ShopProvider({ children, shipping }) {
   const add = (p, size, qty = 1, silent = false, color = null, from = null, combo = "") => {
     const cs = color?.slug || "";
     ping({ t: "cart", path: typeof location !== "undefined" ? location.pathname : "/" });
-    track("AddToCart", { content_ids: [p.id], content_name: p.name, content_type: "product", value: p.price * qty, currency: "INR" });
+    track("AddToCart", { content_ids: [p.id], content_name: p.name, content_type: "product", value: p.price * qty, currency: "INR", items: [{ item_id: String(p.id), item_name: p.name, price: p.price, quantity: qty }] });
     setItems((cur) => {
       const f = cur.find((i) => same(i, p.id, size, cs));
       if (f) return cur.map((i) => (i === f ? { ...i, qty: Math.min(10, i.qty + qty), combo: combo || i.combo || "" } : i));

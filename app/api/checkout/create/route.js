@@ -3,7 +3,8 @@ import { pics } from "@/lib/img";
 import Razorpay from "razorpay";
 import { serviceClient, sessionClient } from "@/lib/supabase/server";
 import { getSettings } from "@/lib/data";
-import { priceOrder, shippingCfg, checkDiscount } from "@/lib/pricing";
+import { priceOrder, shippingCfg, checkDiscount, availablePlans, PLANS } from "@/lib/pricing";
+import { assess, ipHash, saveRisk } from "@/lib/riskData";
 import { comboSavings, validCombo } from "@/lib/combos";
 import { markPaid } from "@/lib/orders";
 import { waEnabled, cleanPhone } from "@/lib/whatsapp";
@@ -26,16 +27,21 @@ export async function POST(req) {
   if (!req_items.length) return NextResponse.json({ error: "Your bag is empty." }, { status: 400 });
 
   const s = await getSettings(), cfg = shippingCfg(s);
-  const method = body.method === "cod" ? "cod" : "online";
+  const onlineReady = !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
+  const plan = PLANS.includes(body.plan) ? body.plan : body.method === "cod" ? "full" : "online";
+  const method = plan === "online" ? "online" : "cod";
   if (method === "cod" && !cfg.codEnabled) return NextResponse.json({ error: "Cash on delivery isn't available right now." }, { status: 400 });
-  if (method === "online" && (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET)) return NextResponse.json({ error: "Online payments are not configured yet." }, { status: 503 });
-
-  // Cash on delivery with nothing paid upfront must be confirmed on WhatsApp first (when that is switched on)
-  const needWA = waEnabled() && method === "cod" && !(cfg.codPct > 0 || cfg.codFlat > 0);
-  if (needWA) {
-    const { data: o } = await sb.from("wa_otps").select("verified_until").eq("phone", cleanPhone(customer.phone)).maybeSingle();
-    if (!o?.verified_until || new Date(o.verified_until) < new Date()) return NextResponse.json({ error: "Please confirm your number on WhatsApp first." }, { status: 403 });
+  if (!availablePlans(cfg, { onlineReady }).includes(plan)) return NextResponse.json({ error: plan === "online" ? "Online payments are not configured yet." : "That payment option isn't available right now." }, { status: plan === "online" ? 503 : 400 });
+  // Idempotency: the same key always returns the same order, so a double click can never create two.
+  const idem = clean(body.idem, 64).replace(/[^A-Za-z0-9_-]/g, "") || null;
+  if (idem) {
+    const { data: ex } = await sb.from("orders").select("*").eq("idem_key", idem).maybeSingle();
+    if (ex) {
+      if (ex.status !== "pending_payment") return NextResponse.json({ cod: true, orderNumber: ex.order_number, due: ex.amount_due || 0, total: ex.total });
+      if (ex.razorpay_order_id) return NextResponse.json({ orderId: ex.id, orderNumber: ex.order_number, rzpOrderId: ex.razorpay_order_id, amount: (ex.total - (ex.amount_due || 0)) * 100, due: ex.amount_due || 0, total: ex.total, method: ex.payment_method, key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID, prefill: customer });
+    }
   }
+
   const ids = [...new Set(req_items.map((i) => i.id))];
   const { data: prods } = await sb.from("products").select("id,slug,name,price,packs,images,sizes,active,colors").in("id", ids);
   const byId = Object.fromEntries((prods || []).map((p) => [p.id, p]));
@@ -64,18 +70,36 @@ export async function POST(req) {
     if (!chk.ok) return NextResponse.json({ error: chk.error }, { status: 400 });
     rule = chk.rule;
   }
-  const price = priceOrder({ subtotal, method, cfg, discount: rule, comboOff });
+  // COD risk rules decide whether a small online token is needed (only on "pay everything on delivery"). Never blocks checkout.
+  const risk = method === "cod" ? await assess(sb, { total: priceOrder({ subtotal, plan, cfg, discount: rule, comboOff }).total, plan, phone: customer.phone, pin: address.pin }) : { flags: [], mark: false, token: 0 };
+  const price = priceOrder({ subtotal, plan, cfg, discount: rule, comboOff, token: risk.token });
+  // If what the browser showed no longer matches, stop and send the new figures (409).
+  const ex = body.expect;
+  if (ex && (Number(ex.total) !== price.total || Number(ex.payNow) !== price.payNow)) {
+    return NextResponse.json({ error: "The total changed. Please check the new amount and confirm again.", changed: true, quote: { plan, total: price.total, payNow: price.payNow, due: price.due, discount: price.discount, shipping: price.shipping, codCharge: price.codCharge, token: price.token } }, { status: 409 });
+  }
+  // Cash on delivery with nothing paid now must be confirmed on WhatsApp first (when that is switched on)
+  const needWA = waEnabled() && plan === "full" && price.payNow === 0;
+  if (needWA) {
+    const { data: o } = await sb.from("wa_otps").select("verified_until").eq("phone", cleanPhone(customer.phone)).maybeSingle();
+    if (!o?.verified_until || new Date(o.verified_until) < new Date()) return NextResponse.json({ error: "Please confirm your number on WhatsApp first." }, { status: 403 });
+  }
 
 
   let userId = null;
   try { const ses = sessionClient(); const { data: { user } } = await ses.auth.getUser(); userId = user?.id || null; } catch {}
 
-  const base = { user_id: userId, email: customer.email, phone: customer.phone, name: customer.name, shipping_address: address, items, subtotal, shipping: price.shipping, total: price.total, status: "pending_payment" };
-  const extra = { payment_method: method, amount_due: price.due, discount: price.discount, discount_code: price.discount ? (rule?.code || "COMBO") : null };
+  const base = { user_id: userId, email: customer.email, phone: customer.phone, name: customer.name, shipping_address: address, items, subtotal, shipping: price.shipping + price.codCharge, total: price.total, status: "pending_payment" };
+  const extra = { payment_method: method, amount_due: price.due, discount: price.discount, discount_code: price.couponDiscount ? (rule?.code || "COMBO") : null, pay_plan: plan, idem_key: idem };
   let { data: order, error } = await sb.from("orders").insert({ ...base, ...extra }).select().single();
+  if (error?.code === "23505" && idem) { // a double click raced us: hand back the order that won
+    const { data: w } = await sb.from("orders").select("*").eq("idem_key", idem).maybeSingle();
+    if (w) return NextResponse.json({ error: "Your order is already being placed. Please wait a moment.", duplicate: true }, { status: 409 });
+  }
   if (error?.code === "42703" && method === "online" && !price.discount) ({ data: order, error } = await sb.from("orders").insert(base).select().single()); // migration_2 not run yet
   if (error) return NextResponse.json({ error: error.code === "42703" ? "Store setup is incomplete (run migration_2.sql in Supabase)." : "Could not create your order. Please try again." }, { status: 500 });
 
+  await saveRisk(sb, order.id, risk, ipHash(req));
   if (needWA) await sb.from("wa_otps").update({ verified_until: null }).eq("phone", cleanPhone(customer.phone));
   // COD with 0% upfront: no online payment at all
   if (price.payNow === 0) {
@@ -85,7 +109,7 @@ export async function POST(req) {
   }
   try {
     const rzp = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET });
-    const ro = await rzp.orders.create({ amount: price.payNow * 100, currency: "INR", receipt: order.order_number, notes: { order_id: order.id, method } });
+    const ro = await rzp.orders.create({ amount: price.payNow * 100, currency: "INR", receipt: order.order_number, notes: { order_id: order.id, method, plan } });
     await sb.from("orders").update({ razorpay_order_id: ro.id }).eq("id", order.id);
     return NextResponse.json({ orderId: order.id, orderNumber: order.order_number, rzpOrderId: ro.id, amount: price.payNow * 100, due: price.due, total: price.total, method, key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID, prefill: customer });
   } catch (e) {

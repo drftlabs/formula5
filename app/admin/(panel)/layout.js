@@ -1,4 +1,5 @@
 import { requireAdmin } from "@/lib/admin";
+import StaffMark from "@/components/StaffMark";
 import AdminNav from "@/components/admin/AdminNav";
 
 export default async function Panel({ children }) {
@@ -6,7 +7,7 @@ export default async function Panel({ children }) {
   return (
     <div className="adm-wrap">
       <AdminNav label={user.label || user.email} perms={user.perms} />
-      <main className="adm-main">{children}</main>
+      <StaffMark /><main className="adm-main">{children}</main>
     </div>
   );
 }

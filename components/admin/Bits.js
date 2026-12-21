@@ -11,6 +11,11 @@ export function PayBadge({ o }) {
   const p = payInfo(o);
   return <><Pill tone={p.tone}>{p.label}</Pill>{p.sub && <div className="mut" style={{ fontSize: 11, marginTop: 4 }}>{p.sub}</div>}</>;
 }
+/** Staff-only flags from the COD risk rules. rk = row from order_risk. */
+export function RiskBadge({ rk }) {
+  if (!rk) return null;
+  return <>{rk.marked && <Pill tone="bad">Call to check</Pill>}{rk.token > 0 && <div className="mut" style={{ fontSize: 11, marginTop: 4 }}>Token ₹{rk.token}{rk.refund_due ? " · refund due" : ""}</div>}</>;
+}
 export const StageBadge = ({ o }) => <Pill tone={STAGE_TONE[o.status] || "new"}>{stageLabel(o)}</Pill>;
 
 /** "Repeat #2" flag; red when the repeat came within 24 hours (likely a duplicate or an impatient re-order). */

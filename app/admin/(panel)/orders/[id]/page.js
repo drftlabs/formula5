@@ -1,3 +1,4 @@
+import { RULE_LABELS } from "@/lib/risk";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { serviceClient } from "@/lib/supabase/server";
@@ -13,6 +14,7 @@ export default async function OrderPage({ params }) {
   const { data: o } = await sb.from("orders").select("*").eq("id", params.id).maybeSingle();
   if (!o) notFound();
   const [ctx, base] = await Promise.all([getAdminCtx(), loadRepeatBase(sb)]);
+  const { data: rk } = await sb.from("order_risk").select("*").eq("order_id", o.id).maybeSingle();
   const rep = repeatMap(base).get(o.id);
   const e = emailKey(o.email), p = phoneKey(o.phone);
   const mine = base.filter((x) => x.id !== o.id && (emailKey(x.email) === e || (p.length === 10 && phoneKey(x.phone) === p)));
@@ -24,6 +26,7 @@ export default async function OrderPage({ params }) {
       <p className="mut"><Link href="/admin/orders">← Orders</Link></p>
       <h1>{o.order_number} <StageBadge o={o} /> <Pill tone={pay.tone}>{pay.label}</Pill></h1>
       <p className="sub">Placed {dateFmt(o.created_at)}{o.paid_at && <> · {cod ? "Confirmed" : "Paid"} {dateFmt(o.paid_at)}</>} <RepeatBadge r={rep} /></p>
+      {rk && (rk.marked || rk.token > 0) && <p className="flash" style={{ borderColor: "#B3402F", background: "#FBEDEA" }}><b>Call to check.</b> {(rk.flags || []).map((f) => RULE_LABELS[f] || f).join("; ")}{rk.token > 0 && <> Token asked: ₹{rk.token}{rk.refund_due ? ". Order cancelled after the token was paid: refund due." : "."}</>}</p>}
       {rep?.prev > 0 && <p className="flash" style={{ borderColor: rep.gapH < 24 ? "#B3402F" : "#2F5D93", background: rep.gapH < 24 ? "#FBEDEA" : "#E8F0FA" }}>⚠ <b>Repeat order.</b> This is the customer&apos;s order #{rep.n}{rep.gapH != null && <> placed {rep.gapH < 1 ? "under an hour" : rep.gapH < 48 ? `${Math.round(rep.gapH)} hours` : `${Math.round(rep.gapH / 24)} days`} after their previous one</>}. {rep.gapH < 24 ? "Check it isn't an accidental duplicate before packing." : "Returning customer."}</p>}
 
       <div className="af" style={{ alignItems: "start" }}>

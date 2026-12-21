@@ -5,7 +5,7 @@ import { browserClient } from "@/lib/supabase/client";
 
 const NAV = [
   ["Overview", [["/admin", "Dashboard", "dashboard"], ["/admin/analytics", "Traffic & analytics", "analytics"]]],
-  ["Sales", [["/admin/orders", "Orders", "orders"], ["/admin/customers", "Customers", "customers"], ["/admin/abandoned", "Abandoned carts", "abandoned"], ["/admin/discounts", "Discount codes", "discounts"], ["/admin/messages", "Messages & complaints", "messages"]]],
+  ["Sales", [["/admin/orders", "Orders", "orders"], ["/admin/customers", "Customers", "customers"], ["/admin/abandoned", "Abandoned carts", "abandoned"], ["/admin/discounts", "Discount codes", "discounts"], ["/admin/risk", "COD risk rules", "settings"], ["/admin/messages", "Messages & complaints", "messages"]]],
   ["Catalogue", [["/admin/products", "Products", "products"], ["/admin/inventory", "Inventory", "inventory"], ["/admin/media", "Bulk photos", "media"], ["/admin/collections", "Collections", "collections"], ["/admin/tags", "Tags", "tags"], ["/admin/colors", "Colours", "colors"]]],
   ["Homepage", [["/admin/blocks", "Block placement", "blocks"], ["/admin/slides", "Hero slides", "slides"]]],
   ["Site", [["/admin/pages", "Legal pages", "pages"], ["/admin/settings", "Settings", "settings"]]],

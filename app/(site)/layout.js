@@ -1,6 +1,7 @@
 import ShopProvider from "@/components/ShopProvider";
 import Header from "@/components/Header";
 import PageGuard from "@/components/PageGuard";
+import GoogleTag from "@/components/GoogleTag";
 import MetaPixel from "@/components/MetaPixel";
 import Analytics from "@/components/Analytics";
 import Ticker from "@/components/Ticker";
@@ -21,6 +22,7 @@ export default async function SiteLayout({ children }) {
       <a className="skip" href="#main">Skip to content</a>
       <PageGuard />
       <Analytics />
+      <GoogleTag ga4={settings.ga4_id || process.env.NEXT_PUBLIC_GA4_ID} ads={settings.gads_id || process.env.NEXT_PUBLIC_GADS_ID} label={settings.gads_label || process.env.NEXT_PUBLIC_GADS_LABEL} />
       <MetaPixel id={settings.meta_pixel_id || process.env.NEXT_PUBLIC_META_PIXEL_ID} />
       <Ticker items={settings.ticker} freeMin={settings.free_shipping_min} />
       <Header categories={categories} />
