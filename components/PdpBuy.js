@@ -46,7 +46,7 @@ export default function PdpBuy({ p, packs, sold, rating, chips = [], initialPack
       </div>
       {!sold && <div className={"om-sticky" + (away ? " show" : "")} role="region" aria-label="Buy" inert={away ? undefined : ""}>
         <div><b>{p.name}</b><span>Pack of {k.n}, {inr(k.price)}</span></div>
-        <button className="btn" onClick={addBag}>{just ? "Added" : "Add to cart"}</button>
+        <button className="btn om-buy" onClick={buyNow}>Buy now</button>
       </div>}
     </div>
   );

@@ -23,6 +23,7 @@ const G = [
     { name: "cod_fee", label: "COD delivery fee (₹)", type: "number", help: "Added to every COD order and shown at checkout." },
     { name: "manufacturer", label: "Manufacturer / packer details", type: "textarea", full: true, help: "Name, address and licence numbers as printed on your packs. Shown on the How we make it page. Blank = that section is hidden." },
     { name: "whatsapp", label: "WhatsApp number (with country code)", type: "text", help: "e.g. 919876543210. Shows a chat button on the site. Blank = hidden." },
+    { name: "chat_enabled", label: "Show the Oomph helper chat on the site", type: "checkbox", help: "Off by default. Tick to show the chat button." },
     { name: "meta_pixel_id", label: "Meta (Facebook) Pixel ID", type: "text", help: "Digits only, from Meta Events Manager. Tracks PageView, ViewContent, AddToCart, InitiateCheckout and Purchase for your ads. Blank = off." }]],
 ];
 

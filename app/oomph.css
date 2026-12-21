@@ -29,7 +29,7 @@ input[type=checkbox],input[type=radio]{border-radius:0!important}
 .om-tick{background:var(--ink);color:var(--milk);height:34px;display:flex;align-items:center;justify-content:center;padding:0 12px;text-align:center}
 .om-tick p{font:500 13px/1 var(--font);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* header */
-.om-bar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(4%,18px);min-height:84px;transition:min-height .2s ease}
+.om-bar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(18px,calc(max(0px,(100% - 1360px)/2) + .04*min(100%,1360px)));min-height:86px;transition:min-height .2s ease}
 .om-top.small .om-bar{min-height:60px}
 .om-bl{display:flex;align-items:center;gap:6px}.om-tools{display:flex;justify-content:flex-end;gap:2px}
 .om-logo{display:block;line-height:0}
@@ -182,7 +182,6 @@ input[type=checkbox],input[type=radio]{border-radius:0!important}
 .om-sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4%,18px) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s ease;visibility:hidden}
 .om-sticky.show{transform:none;visibility:visible}
 .om-sticky div{display:flex;flex-direction:column;min-width:0}.om-sticky b{font:800 18px/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.om-sticky span{font-size:13px;color:var(--mute)}.om-sticky .btn{min-height:48px;padding:0 22px;flex:none}
-@media(min-width:900px){.om-sticky{display:none}}
 .om-acc{margin-top:18px;border-top:1.5px solid var(--ink)}
 .om-acc details{border-bottom:1.5px solid var(--ink)}
 .om-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font:800 22px/1 var(--serif);letter-spacing:-.02em}
@@ -235,3 +234,14 @@ input[type=checkbox],input[type=radio]{border-radius:0!important}
 .omchat{border-radius:22px!important}
 .omchat-head{background:var(--ink)!important;color:var(--milk)!important}.omchat-head img{width:48px;height:24px;object-fit:contain;border-radius:0}
 @media(min-width:900px){.omchat-fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}}
+
+.om-logo{display:flex;align-items:center;justify-content:center;justify-self:center}.om-logo svg{display:block}
+.om-nav a{text-transform:none;letter-spacing:0;font:700 16px/1 var(--font)}
+@media(min-width:900px){.om-bar{min-height:116px}.om-top.small .om-bar{min-height:72px}}
+.om-top.small .om-bar{min-height:64px}
+.om-sticky{padding-left:max(18px,calc(max(0px,(100% - 1360px)/2) + .04*min(100%,1360px)));padding-right:max(18px,calc(max(0px,(100% - 1360px)/2) + .04*min(100%,1360px)));box-shadow:none}
+.om-sticky .btn.om-buy,.om-now{background:var(--orange)!important;color:var(--ink)!important;border:2px solid var(--ink)!important}
+.om-sticky .btn.om-buy:hover,.om-now:hover{background:var(--ink)!important;color:var(--milk)!important}
+.om-sticky .btn.om-buy{min-width:150px}
+@media(min-width:900px){.om-sticky{justify-content:flex-end;gap:28px}.om-sticky div{flex-direction:row;align-items:baseline;gap:14px;margin-right:auto}}
+body:has(.om-sticky.show) .wa{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
