@@ -1,7 +1,7 @@
 import { Baloo_2, DM_Sans } from "next/font/google";
 import "./globals.css";
 import "./pages.css";
-import "./f5.css";
+import "./legacy.css";
 import "./oomph.css";
 import { SITE_URL } from "@/lib/format";
 

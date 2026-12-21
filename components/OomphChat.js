@@ -45,25 +45,25 @@ export default function OomphChat() {
 
   return (
     <>
-      <button className={"f5ai-fab" + (open ? " hide" : "")} onClick={() => setOpen(true)} aria-label="Chat with Oomph helper">
+      <button className={"omchat-fab" + (open ? " hide" : "")} onClick={() => setOpen(true)} aria-label="Chat with Oomph helper">
         <img src="/brand/oomph-eyes-orange.svg" alt="" width="56" height="56" /><i aria-hidden="true" />
       </button>
       {open && (
-        <div className="f5ai" role="dialog" aria-label="Chat with Oomph helper">
-          <div className="f5ai-head">
+        <div className="omchat" role="dialog" aria-label="Chat with Oomph helper">
+          <div className="omchat-head">
             <img src="/brand/oomph-eyes-orange.svg" alt="" width="40" height="40" />
             <div><b>Oomph helper</b><small><i /> Online</small></div>
             <button onClick={() => setOpen(false)} aria-label="Close chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
           </div>
-          <div className="f5ai-body">
-            <div className="f5ai-m a"><Rich t={HELLO} /></div>
+          <div className="omchat-body">
+            <div className="omchat-m a"><Rich t={HELLO} /></div>
             {msgs.map((m, i) => {
               const p = m.role === "assistant" ? parse(m.content) : { text: m.content };
               return (
-                <div key={i} className={"f5ai-m " + (m.role === "user" ? "u" : "a")}>
+                <div key={i} className={"omchat-m " + (m.role === "user" ? "u" : "a")}>
                   <Rich t={p.text} />
                   {m.cards?.map((c) => (
-                    <Link key={c.slug} href={`/products/${c.slug}`} className="f5ai-card" onClick={() => setOpen(false)}>
+                    <Link key={c.slug} href={`/products/${c.slug}`} className="omchat-card" onClick={() => setOpen(false)}>
                       {c.image ? <img src={opt(c.image, 128)} alt="" width="56" height="56" loading="lazy" /> : <i />}
                       <span><b>{c.name}</b><small>{inr(c.price)}{c.mrp > c.price && <s>{inr(c.mrp)}</s>}</small></span>
                       <em>View →</em>
@@ -72,11 +72,11 @@ export default function OomphChat() {
                 </div>
               );
             })}
-            {busy && <div className="f5ai-m a typing" aria-label="Oomph helper is typing"><span /><span /><span /></div>}
+            {busy && <div className="omchat-m a typing" aria-label="Oomph helper is typing"><span /><span /><span /></div>}
             <div ref={end} />
           </div>
-          {quick.length > 0 && !busy && <div className="f5ai-chips">{quick.map((c) => <button key={c} onClick={() => send(c)}>{c}</button>)}</div>}
-          <form className="f5ai-in" onSubmit={(e) => { e.preventDefault(); send(); }}>
+          {quick.length > 0 && !busy && <div className="omchat-chips">{quick.map((c) => <button key={c} onClick={() => send(c)}>{c}</button>)}</div>}
+          <form className="omchat-in" onSubmit={(e) => { e.preventDefault(); send(); }}>
             <input ref={input} value={text} onChange={(e) => setText(e.target.value)} maxLength={500} placeholder="What is bugging you?" aria-label="Type your message" />
             <button type="submit" disabled={busy || !text.trim()} aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1z" /></svg></button>
           </form>
