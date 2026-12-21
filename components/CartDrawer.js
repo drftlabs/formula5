@@ -1,4 +1,5 @@
 "use client";
+import Eyes from "./Eyes";
 import { opt } from "@/lib/img";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -23,10 +24,11 @@ export default function CartDrawer() {
         <div className="d-head"><h2 id="drawerT">Your bag <span>({count})</span></h2><button ref={closeRef} className="ib" aria-label="Close bag" onClick={() => setDrawer(false)}><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg></button></div>
         <div className="d-body">
           {!count ? (
-            <div className="ebag"><b>Your bag is empty</b><p>Add a formula to get started.</p><Link className="btn" href="/collections/all" onClick={() => setDrawer(false)}>Shop Formula 5 <Arrow /></Link></div>
+            <div className="ebag"><Eyes mood="down" width={100} /><b>Your bag is looking at you. It is empty.</b><Link className="btn" href="/#problems" onClick={() => setDrawer(false)}>Find my fix</Link></div>
           ) : (
             <>
               <p style={{ fontSize: 12, color: "var(--concrete)", padding: "14px 0 4px", letterSpacing: ".06em" }}>{toFree > 0 ? <>Add <b style={{ color: "var(--chalk)" }}>{inr(toFree)}</b> more for free shipping</> : <b style={{ color: "var(--chalk)" }}>You've unlocked free shipping</b>}</p>
+              {items.some((i) => String(i.size) === "1") && <p className="om-nudge">Make it a pack of 3 and save 15%.</p>}
               {items.map((i) => (
                 <div className="li" key={i.id + i.size + (i.color || "")}>
                   <div className="thumb">{i.image && <img src={opt(i.image, 128)} alt={i.name} loading="lazy" decoding="async" />}</div>

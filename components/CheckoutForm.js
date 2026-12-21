@@ -1,4 +1,5 @@
 "use client";
+import Eyes from "./Eyes";
 import { opt } from "@/lib/img";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -75,7 +76,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
     return () => clearTimeout(t);
   }, [ready, items, f.email, f.name, f.phone, f.pin]); // eslint-disable-line
 
-  if (ready && !items.length) return <div className="center"><h1 className="page-title">Your bag is <em>empty</em></h1><p className="lead">Add something you like first.</p><Link className="btn" href="/products" onClick={onClose}>Shop all products <Arrow /></Link></div>;
+  if (ready && !items.length) return <div className="center"><Eyes mood="down" width={110} /><h1 className="page-title">Your bag is looking at you. It is empty.</h1><Link className="btn" href="/#problems" onClick={onClose}>Find my fix</Link></div>;
 
   const digits = (v) => String(v || "").replace(/\D/g, "").slice(-10);
   const needWA = WA_ON && method === "cod" && !(Number(cfg.codPct) > 0 || Number(cfg.codFlat) > 0);
@@ -108,8 +109,8 @@ export default function CheckoutForm({ modal = false, onClose }) {
       if (d.cod) return done(d.orderNumber, d.due, d.total);
       await loadRzp();
       const rz = new window.Razorpay({
-        key: d.key, amount: d.amount, currency: "INR", name: "Formula 5", description: d.method === "cod" ? `Order ${d.orderNumber}: ${cfg.codFlat > 0 ? inr(cfg.codFlat) : cfg.codPct + "%"} advance (COD)` : `Order ${d.orderNumber}`, order_id: d.rzpOrderId,
-        prefill: { name: d.prefill.name, email: d.prefill.email, contact: d.prefill.phone }, theme: { color: "#A8812F" },
+        key: d.key, amount: d.amount, currency: "INR", name: "OOMPH", description: d.method === "cod" ? `Order ${d.orderNumber}: ${cfg.codFlat > 0 ? inr(cfg.codFlat) : cfg.codPct + "%"} advance (COD)` : `Order ${d.orderNumber}`, order_id: d.rzpOrderId,
+        prefill: { name: d.prefill.name, email: d.prefill.email, contact: d.prefill.phone }, theme: { color: "#FF6A2C" },
         modal: { ondismiss: () => { setBusy(false); setErr("Payment was not completed. Your bag is saved, so you can try again."); } },
         handler: async (resp) => {
           const v = await fetch("/api/checkout/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order_id: d.orderId, ...resp }) });

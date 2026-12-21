@@ -6,7 +6,7 @@ export default function ReviewCard({ r }) {
       <div className="f5-stars" role="img" aria-label={`${r.rating} out of 5`}>{[1, 2, 3, 4, 5].map((k) => <Star key={k} off={k > r.rating} />)}</div>
       <h3>{r.title}</h3><p>{r.body}</p>
       <div className="who"><b>{r.name}</b>{r.date ? ` · ${fmt(r.date)}` : ""}</div>
-      {r.reply && <div className="rv-reply"><b>Formula 5</b><p>{r.reply}</p></div>}
+      {r.reply && <div className="rv-reply"><b>OOMPH</b><p>{r.reply}</p></div>}
     </article>
   );
 }

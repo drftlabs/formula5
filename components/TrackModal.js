@@ -34,7 +34,7 @@ export default function TrackModal() {
         <div className="qc-body">
           <form className="tm-form" onSubmit={submit}>
             <label htmlFor="tm-o">Order number</label>
-            <input id="tm-o" value={num} onChange={(e) => setNum(e.target.value)} placeholder="F5-1001" autoCapitalize="characters" autoComplete="off" required autoFocus />
+            <input id="tm-o" value={num} onChange={(e) => setNum(e.target.value)} placeholder="OM-1001" autoCapitalize="characters" autoComplete="off" required autoFocus />
             <label htmlFor="tm-e">Email used at checkout</label>
             <input id="tm-e" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required />
             <button className="btn" disabled={busy}>{busy ? "Looking…" : "Track order"}</button>

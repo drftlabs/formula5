@@ -1,8 +1,6 @@
 "use client";
 import { useRef, useState, useEffect, useCallback } from "react";
-import Art from "./Art";
-import Bottle from "./Bottle";
-import { isVideo } from "@/lib/img";
+import { isVideo, opt } from "@/lib/img";
 
 // Product image slider. Auto-advances until someone touches it. Pinch-to-zoom works on the image only (page zoom is off).
 // A zoom button opens a full-screen viewer. Built for JPEGs that carry their own background; placeholders stand in until photos exist.
@@ -12,30 +10,24 @@ function Clip({ src, active }) {
   useEffect(() => { const el = v.current; if (!el) return; if (active) { el.muted = true; const p = el.play(); p && p.catch(() => {}); } else el.pause(); }, [active]);
   return <video ref={v} src={src} muted loop autoPlay playsInline preload="auto" disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" tabIndex={-1} aria-hidden="true" onContextMenu={(e) => e.preventDefault()} style={{ objectFit: "cover", objectPosition: "center", width: "100%", height: "100%" }} />;
 }
-const Slide = ({ s, product, sub, k, big, active }) => s.src && isVideo(s.src)
-  ? <Clip src={s.src} active={active} />
-  : s.src
-  ? <img onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} src={s.src} alt={`${product.name}, view ${k + 1}`} loading={k && !big ? "lazy" : "eager"} decoding="async" draggable="false" />
-  : s.art === "arch" ? <Art items={[product]} />
-  : s.art === "pack" ? <div className="pg-ph pg-ph2"><Bottle product={product} scale={1.25} /></div>
-  : <div className="pg-ph pg-ph3"><b>{sub}</b><span>Hero active</span></div>;
+const Slide = ({ s, product, k, big, active, alt, pills }) => (
+  <>
+    {s.src && isVideo(s.src) ? <Clip src={s.src} active={active} />
+      : s.src ? <img onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} src={s.src} alt={alt || `${product.name}, view ${k + 1}`} loading={k && !big ? "lazy" : "eager"} decoding="async" draggable="false" />
+      : <div className="pg-ph"><b>{product.name}</b></div>}
+    {k === 1 && pills.length > 0 && <ul className="pg-pills">{pills.slice(0, 3).map((t) => <li key={t}>{t}</li>)}</ul>}
+  </>
+);
 
-export default function PdpGallery({ images = [], product }) {
+export default function PdpGallery({ images = [], product, alts = [], pills = [] }) {
   const ref = useRef(), z = useRef({ s: 1, x: 0, y: 0, d0: 0, s0: 1, px: 0, py: 0 }), last = useRef(0);
   const touch = () => { last.current = Date.now(); };
   const [i, setI] = useState(0), [zoomed, setZoomed] = useState(false), [box, setBox] = useState(false), [hover, setHover] = useState(false);
-  const slides = images.length ? images.map((src) => ({ src })) : [{ art: "arch" }, { art: "pack" }, { art: "pct" }];
+  const slides = images.length ? images.map((src) => ({ src: isVideo(src) ? src : opt(src, 1080), raw: src })) : [{ art: "ph" }];
   const n = slides.length;
-  const sub = product.name.match(/(\d+(?:\.\d+)?\s?(?:%|mg))/i)?.[1] || "";
   const upd = useCallback(() => { const el = ref.current; if (el) setI(Math.round(el.scrollLeft / el.clientWidth)); }, []);
   const go = (k) => { const el = ref.current; if (el) el.scrollTo({ left: ((k % n) + n) % n * el.clientWidth, behavior: "smooth" }); };
 
-  // auto-slide: every 4s, loops. A touch, swipe, zoom or click pauses it; it picks up again by itself a few seconds after the visitor stops.
-  useEffect(() => {
-    if (n < 2 || hover || box || isVideo(slides[i]?.src) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => { if (!document.hidden && z.current.s <= 1 && Date.now() - last.current > 3500) go(i + 1); }, 4000);
-    return () => clearInterval(t);
-  }, [i, n, hover, box]); // eslint-disable-line  (a video slide holds the slider still; swipe to move on)
 
   // pinch to zoom, on the image only
   useEffect(() => {
@@ -75,7 +67,7 @@ export default function PdpGallery({ images = [], product }) {
     <div className="pg" role="region" aria-roledescription="carousel" aria-label="Product images" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <div className="pg-main">
         <div className={"pg-track" + (zoomed ? " zoomed" : "")} ref={ref} onScroll={upd} tabIndex={0} onKeyDown={key} onPointerDown={() => { touch(); }}>
-          {slides.map((s, k) => <div className="pg-slide" key={k} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`}><Slide s={s} product={product} sub={sub} k={k} active={k === i} /></div>)}
+          {slides.map((s, k) => <div className="pg-slide" key={k} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`}><Slide s={s} product={product} k={k} active={k === i} alt={alts[k]} pills={pills} /></div>)}
         </div>
         <button className="pg-zoom" aria-label="Open photos full screen" onClick={() => { touch(); setBox(true); }}><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2M11 8v6M8 11h6" /></svg></button>
         {n > 1 && <>
@@ -83,11 +75,12 @@ export default function PdpGallery({ images = [], product }) {
           <button className="pg-arr r" aria-label="Next image" onClick={() => { touch(); go(i + 1); }}><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
         </>}
       </div>
+      {n > 1 && <div className="pg-thumbs">{slides.map((s, k) => <button key={k} aria-label={`Show image ${k + 1}`} aria-current={k === i} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }}>{s.src && !isVideo(s.src) ? <img src={opt(s.raw, 256)} alt="" loading="lazy" decoding="async" /> : <span>{isVideo(s.src) ? "Video" : k + 1}</span>}</button>)}</div>}
       {n > 1 && <div className="pg-dots" role="tablist">{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }} />)}</div>}
       {box && (
         <div className="pg-lb" role="dialog" aria-modal="true" aria-label="Product photos" onClick={(e) => e.target === e.currentTarget && setBox(false)}>
           <button className="pg-x" aria-label="Close" onClick={() => setBox(false)}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-          <div className="pg-lb-stage"><div className="pg-lb-slide"><Slide s={slides[i]} product={product} sub={sub} k={i} big active /></div></div>
+          <div className="pg-lb-stage"><div className="pg-lb-slide"><Slide s={slides[i]} product={product} k={i} big active alt={alts[i]} pills={pills} /></div></div>
           {n > 1 && <>
             <button className="pg-arr l show" aria-label="Previous image" onClick={() => setI((i - 1 + n) % n)}><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
             <button className="pg-arr r show" aria-label="Next image" onClick={() => setI((i + 1) % n)}><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>

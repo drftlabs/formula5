@@ -16,7 +16,7 @@ export default function QuickCheckout() {
     <div className="qc" role="dialog" aria-modal="true" aria-label="Checkout">
       <div className="qc-scrim" onClick={() => setQc(false)} />
       <div className="qc-panel">
-        <div className="qc-head"><img className="qc-logo" src="/logo.png" alt="" width="102" height="26" /><b>Checkout</b><span className="qc-lock">🔒 Secure</span><button className="ib" aria-label="Close checkout" onClick={() => setQc(false)}><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg></button></div>
+        <div className="qc-head"><img className="qc-logo" src="/brand/oomph-stacked-ink.svg" alt="" width="102" height="26" /><b>Checkout</b><span className="qc-lock">🔒 Secure</span><button className="ib" aria-label="Close checkout" onClick={() => setQc(false)}><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg></button></div>
         <div className="qc-body"><CheckoutForm modal onClose={() => setQc(false)} /></div>
       </div>
     </div>

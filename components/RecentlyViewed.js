@@ -15,7 +15,6 @@ export default function RecentlyViewed({ slug }) {
   }, [slug]);
   if (!data) return null;
   return (
-    <section className="related recent"><div className="sec-head"><div><p className="eyebrow">Your trail</p><h2 className="h2">Recently <em>viewed</em></h2></div></div>
-      <ProductGrid products={data.products} colors={data.colors} collapse={false} /></section>
+    <section className="om-sec"><div className="om-wrap"><h2 className="om-h2">Recently viewed</h2><ProductGrid products={data.products} /></div></section>
   );
 }

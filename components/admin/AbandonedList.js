@@ -27,7 +27,7 @@ export default function AbandonedList({ rows }) {
             <td><b>{r.name || "-"}</b><br /><span className="mut">{r.email}{r.phone ? ` · ${r.phone}` : ""}{r.city ? ` · ${r.city}` : ""}</span>
               <div className="bar-actions" style={{ margin: "6px 0 0", gap: 6 }}>
                 {p && <a className="abtn ghost sm" href={`tel:+${p}`}>📞 Call</a>}
-                {p && <a className="abtn ghost sm" href={`https://wa.me/${p}?text=${encodeURIComponent(`Hi ${String(r.name || "").split(" ")[0] || "there"}, you left something in your Formula 5 bag. Need any help completing your order?`)}`} target="_blank" rel="noopener">💬 WhatsApp</a>}
+                {p && <a className="abtn ghost sm" href={`https://wa.me/${p}?text=${encodeURIComponent(`Hi ${String(r.name || "").split(" ")[0] || "there"}, you left something in your OOMPH bag. Need any help completing your order?`)}`} target="_blank" rel="noopener">💬 WhatsApp</a>}
                 {r.email && <a className="abtn ghost sm" href={`mailto:${r.email}`}>✉ Email</a>}</div></td>
             <td className="mut" style={{ maxWidth: 260 }}>{(r.items || []).map((i) => `${i.name} (Pack ${i.size})×${i.qty}`).join(", ")}</td>
             <td>{inr(r.total)}</td><td className="mut">{r.stage}</td>

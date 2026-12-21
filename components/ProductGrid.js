@@ -1,6 +1,6 @@
 "use client";
 import ProductCard from "./ProductCard";
-// Simple product grid (used by the wishlist and recently viewed).
+// Simple product grid: two across on phones, four on desktop.
 export default function ProductGrid({ products }) {
-  return <div className="f5-grid">{products.map((p) => <ProductCard key={p.id} p={p} />)}</div>;
+  return <div className="om-grid">{products.map((p) => <ProductCard key={p.id} p={p} />)}</div>;
 }

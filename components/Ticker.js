@@ -1,15 +1,7 @@
 import { inr } from "@/lib/format";
-function Set({ items, hidden }) {
-  return (
-    <div className="f5-tick-set" aria-hidden={hidden || undefined}>
-      {[0, 1, 2].map((n) => items.map((t, i) => <span key={`${n}-${i}`} style={{ display: "contents" }}><span>{t}</span><i /></span>))}
-    </div>
-  );
-}
-// Announcement bar. Edit the lines in Admin → Settings.
+// Top bar: one line on ink. Edit the line in Admin > Settings (first line of the announcements list).
 export default function Ticker({ items, freeMin }) {
-  let list = items?.length ? items : ["Precision. Purity. Performance."];
-  // a free-shipping line always follows the Settings value so it can never be out of date
-  if (Number(freeMin) > 0) list = list.map((t) => (/free shipping/i.test(t) ? t.replace(/₹\s?[\d,]+/, inr(freeMin)) : t));
-  return <div className="f5-tick" aria-label="Announcements"><div className="f5-tick-track"><Set items={list} /><Set items={list} hidden /></div></div>;
+  let line = (items && items[0]) || "Pick a pack of 3 and save 15%";
+  if (Number(freeMin) > 0 && /free shipping/i.test(line)) line = line.replace(/₹\s?[\d,]+/, inr(freeMin));
+  return <div className="om-tick" role="region" aria-label="Announcement"><p>{line}</p></div>;
 }
