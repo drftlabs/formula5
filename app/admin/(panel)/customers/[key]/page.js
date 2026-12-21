@@ -25,7 +25,7 @@ export default async function Customer({ params }) {
   const rep = repeatMap(base);
   const live = orders.filter(VALID), spend = live.reduce((t, o) => t + o.total, 0), cod = live.filter(isCod).length;
   const last = orders[0], a = last.shipping_address || {};
-  const msg = `Hi ${String(last.name || "").split(" ")[0]}, this is Formula 5. `;
+  const msg = `Hi ${String(last.name || "").split(" ")[0]}, this is OOMPH. `;
   const addrs = [...new Set(orders.map((o) => { const x = o.shipping_address || {}; return [x.line1, x.line2, x.area, x.city, x.state, x.pin].filter(Boolean).join(", "); }))].slice(0, 3);
   return (
     <>

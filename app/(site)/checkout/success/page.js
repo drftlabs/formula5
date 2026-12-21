@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Eyes from "@/components/Eyes";
 import ClearCart from "@/components/ClearCart";
 import TrackOpen from "@/components/TrackOpen";
 import OrderSummary from "@/components/OrderSummary";
@@ -27,9 +28,9 @@ export default async function Success({ searchParams }) {
       {o && total > 0 && <PixelEvent event="Purchase" data={{ value: total, currency: "INR", content_type: "product", order_id: o }} eventId={"purchase-" + o} once={o} />}
       <div className="wrap" style={{ maxWidth: 760 }}>
         <div className="ok-hero center">
-          <p className="eyebrow" style={{ justifyContent: "center" }}>Thank you</p>
-          <h1 className="page-title">Order <em>confirmed</em></h1>
-          <p className="lead">Thank you! Your order is confirmed and we're getting it ready.</p>
+          <Eyes mood="happy" width={130} />
+          <h1 className="page-title">Done. Your order is with us.</h1>
+          <p className="lead">We sent the details to your email.</p>
         </div>
         <div className="ok-card">
           <div className="ok-row"><span>Order number</span><b className="ok-num">{o || "Check your email"}</b></div>
@@ -48,7 +49,7 @@ export default async function Success({ searchParams }) {
           <Link className="btn ghost" href="/account">My orders</Link>
           <Link className="btn ghost" href="/collections/all">Keep shopping</Link>
         </div>
-        <p className="ok-help">Need help? {settings.whatsapp ? <><a href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("Hi Formula 5, about order " + o)}`} target="_blank" rel="noopener">WhatsApp us</a> or </> : null}<Link href="/contact">contact us</Link>.</p>
+        <p className="ok-help">Need help? {settings.whatsapp ? <><a href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("Hi OOMPH, about order " + o)}`} target="_blank" rel="noopener">WhatsApp us</a> or </> : null}<Link href="/contact">contact us</Link>.</p>
       </div>
     </div>
   );

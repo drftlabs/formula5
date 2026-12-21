@@ -1,18 +1,18 @@
 import Link from "next/link";
-import { Arrow } from "@/components/Media";
-export const metadata = { title: "Our story", description: "Formula 5: precision, purity and performance. One hero active in every product, stated with its percentage." };
+export const metadata = { title: "Our story", description: "Most brands sell you ten face products and forget the rest of you. OOMPH starts with the parts people whisper about." };
 export default function Story() {
   return (
-    <div className="page"><div className="wrap" style={{ maxWidth: 860 }}>
+    <div className="page"><div className="wrap" style={{ maxWidth: 820 }}>
       <div className="crumbs"><Link href="/">Home</Link><span>Our story</span></div>
-      <h1 className="page-title">Say what's inside. <em>Say how much.</em></h1>
+      <h1 className="page-title">The bits nobody talks about.</h1>
       <div className="prose">
-        <p>Formula 5 makes skincare, hair care and daily supplements around one simple idea: every product has one hero active, and its percentage is stated up front.</p>
-        <p>No vague promises, no long lists of buzzwords. Just a clear formula, a plain description of what it is for, and the full ingredient list on every product page.</p>
-        <h2>What we stand for</h2>
-        <ul><li><strong>Precision.</strong> One hero active per product, with the percentage on the pack.</li><li><strong>Purity.</strong> Clean, simple presentation and the full ingredient list, always.</li><li><strong>Performance.</strong> Products designed for a regular routine you can judge for yourself.</li></ul>
+        <p>Most brands sell you ten face products and forget the rest of you.</p>
+        <p>We started with the parts people whisper about: backs, thighs, pits, heels, beards. Everyone has them. Nobody builds for them.</p>
+        <p>So each product does one job. It has a name that says what it does. The key ingredients are on the front, the full list is on the back, and how to use it is one line.</p>
+        <p>That is it. No ten-step routine. No lectures.</p>
+        <p>[founder's note]</p>
       </div>
-      <p style={{ marginTop: 36 }}><Link className="btn" href="/products">Shop all products <Arrow /></Link></p>
+      <p style={{ marginTop: 36 }}><Link className="btn" href="/collections/all">Shop the launch 20</Link></p>
     </div></div>
   );
 }

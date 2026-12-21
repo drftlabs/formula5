@@ -1,9 +1,4 @@
+import Eyes from "@/components/Eyes";
 export default function Loading() {
-  return (
-    <div className="ldg" role="status" aria-live="polite">
-      <img src="/logo.png" alt="" width="908" height="160" />
-      <div className="ldg-bar"><i /></div>
-      <p>Loading</p>
-    </div>
-  );
+  return <div className="om-state" role="status" aria-live="polite"><Eyes mood="blink" width={120} /><span className="sr">Loading</span></div>;
 }

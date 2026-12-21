@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Eyes from "@/components/Eyes";
+export const metadata = { title: "Not found" };
 export default function NotFound() {
-  return <div className="page"><div className="center"><h1 className="page-title">Page not <em>found</em></h1><p className="lead">That page doesn't exist or has moved.</p><Link className="btn" href="/">Back home</Link></div></div>;
+  return <div className="om-state"><Eyes mood="look" width={150} /><h1>We looked everywhere.</h1><Link className="btn" href="/collections/all">Back to the shop</Link></div>;
 }

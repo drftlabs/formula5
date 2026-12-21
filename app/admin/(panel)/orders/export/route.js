@@ -21,5 +21,5 @@ export async function GET(req) {
     courier: o.courier || "", tracking_number: o.tracking_number || "", tracking_url: o.tracking_url || "",
   }));
   const cols = ["order_number", "date", "status", "name", "email", "phone", "address", "city", "state", "pin", "items", "quantity", "subtotal", "discount", "discount_code", "shipping", "total", "payment_method", "paid_online", "cod_to_collect", "payment_id", "courier", "tracking_number", "tracking_url"];
-  return new Response(toCSV(rows, cols), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="formula5-orders-${new Date().toISOString().slice(0, 10)}.csv"` } });
+  return new Response(toCSV(rows, cols), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="oomph-orders-${new Date().toISOString().slice(0, 10)}.csv"` } });
 }

@@ -18,7 +18,7 @@ export default async function OrderPage({ params }) {
   const mine = base.filter((x) => x.id !== o.id && (emailKey(x.email) === e || (p.length === 10 && phoneKey(x.phone) === p)));
   const a = o.shipping_address || {}, cod = o.payment_method === "cod", pay = payInfo(o);
   const events = [["Order placed", o.created_at], o.paid_at && [cod ? "Order confirmed" : "Payment received", o.paid_at], o.shipped_at && ["Shipped", o.shipped_at], o.delivered_at && ["Delivered", o.delivered_at], o.cancelled_at && ["Cancelled", o.cancelled_at]].filter(Boolean);
-  const msg = `Hi ${String(o.name || "").split(" ")[0]}, this is Formula 5 about your order ${o.order_number}. `;
+  const msg = `Hi ${String(o.name || "").split(" ")[0]}, this is OOMPH about your order ${o.order_number}. `;
   return (
     <>
       <p className="mut"><Link href="/admin/orders">← Orders</Link></p>

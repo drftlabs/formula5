@@ -1,17 +1,23 @@
 :root{
- --bw:1px;--r:8px;--r-sm:6px;
- /* Formula 5 tokens: ivory / grey / gold-white neutrals, one gold accent, simple pastels */
- --ink:#1B1A17;--paper:#F7F4EC;--ivory:#F2EEE4;--stone:#E9E4D8;--grey:#D8D4CA;--gold-white:#F3EAD3;--gold:#A8812F;--gold-soft:#D9BE7C;
- --line:#DDD7C9;--line2:#C9C2B1;--mute:#6C6860;--soft:#9A958A;--mist:#F6F2E9;
- --p-sage:#C9D8C5;--p-blush:#EFD5D0;--p-sky:#CFDEEA;--p-butter:#F1E3B8;--p-lilac:#DDD5E8;--p-peach:#F0D8C4;--p-mint:#CDE4DD;--p-sand:#E4D9C3;
- --font:'Montserrat Variable','Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
- --serif:'Fraunces Variable','Fraunces',Georgia,'Times New Roman',serif;
- --ease:cubic-bezier(.22,.61,.36,1);--t:.28s;
- --pad:clamp(20px,4vw,56px);--tick:34px;--bar:60px;
- /* legacy names still used by pages that are restyled in later phases */
- --bg:#F7F4EC;--bg2:#F6F2E9;--bg3:#ECE8DE;--obsidian:#F7F4EC;--chalk:#1B1A17;--concrete:#6C6860;--red:#1B1A17;--olive:#6C6860;--sand:#E4DFD2;
+ --bw:1px;--r:22px;--r-sm:14px;
+ /* OOMPH tokens */
+ --bg:#FFF9F1;--ink:#16130F;--milk:#FFF8EF;--photo:#FBF6EE;--line:#E9DFD0;--orange:#FF6A2C;
+ --c:#FF6A2C;--soft:#FFB694;--deep:#E85317;
+ --paper:#FFF9F1;--ivory:#FFF9F1;--stone:#E9DFD0;--grey:#E9DFD0;--gold-white:var(--soft);--gold:var(--deep);--gold-soft:var(--soft);
+ --line2:rgba(22,19,15,.45);--mute:#5A534A;--mute2:#6B645A;--mist:#FFF9F1;
+ --p-sage:var(--soft);--p-blush:var(--soft);--p-sky:var(--soft);--p-butter:var(--soft);--p-lilac:var(--soft);--p-peach:var(--soft);--p-mint:var(--soft);--p-sand:var(--soft);
+ --font:var(--font-dm),'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+ --serif:var(--font-baloo),'Baloo 2','DM Sans',system-ui,sans-serif;
+ --ease:ease;--t:.2s;
+ --pad:clamp(18px,4vw,56px);--tick:34px;--bar:76px;
+ --obsidian:#FFF9F1;--chalk:#16130F;--concrete:#5A534A;--red:#16130F;--olive:#5A534A;--sand:#E9DFD0;--bg2:#FFF9F1;--bg3:#FBF6EE;
  --display:var(--font);--body:var(--font);--marker:var(--font);--jp:var(--font);
 }
+[data-range=body]{--c:#FF6A2C;--soft:#FFB694;--deep:#E85317}
+[data-range=hair]{--c:#D6A6FF;--soft:#EBD5FF;--deep:#B47BEE}
+[data-range=face]{--c:#FFD95E;--soft:#FFEDB0;--deep:#F2B01E}
+[data-range=beard]{--c:#BEDB72;--soft:#E0EFB9;--deep:#94B73F}
+[data-range=feet]{--c:#FF9BBC;--soft:#FFD0E0;--deep:#F26C95}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg);-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--chalk);font-family:var(--body);line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:clip;animation:fade .6s var(--ease) both}

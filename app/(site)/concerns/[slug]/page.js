@@ -12,5 +12,5 @@ export default async function Concern({ params, searchParams }) {
   const con = concerns.find((c) => c.slug === params.slug); if (!con) notFound();
   const sort = sortOf(searchParams.sort), category = searchParams.category || "";
   const products = await getProducts({ concern: con.slug, category: category || undefined, sort });
-  return <Listing crumbs={[["Shop", "/products"], [con.name]]} eyebrow="Shop by concern" title={con.name} lede={con.description || `Products lined up for ${con.name.toLowerCase()}, each with the hero active stated on the pack.`} products={products} categories={categories} tags={tags} active={{ category }} sort={sort} path={`/concerns/${con.slug}`} emptyNote="No products for this concern yet." />;
+  return <Listing crumbs={[["Shop", "/collections/all"], [con.name]]} eyebrow="Pick your problem" title={con.name} lede={con.description || ""} products={products} categories={categories} tags={tags} active={{ category }} sort={sort} path={`/concerns/${con.slug}`} emptyNote="No products for this concern yet." />;
 }

@@ -10,7 +10,7 @@ export default async function Login() {
   return (
     <div className="page"><div className="wrap" style={{ maxWidth: 640 }}>
       <div className="crumbs"><Link href="/">Home</Link><span>Account</span></div>
-      <h1 className="page-title">Log in / <em>Sign up</em></h1>
+      <h1 className="page-title">Hello again</h1>
       <p className="lead">See your orders, tracking and wishlist. We email you a one-time code, so there is no password to remember. An account is also created automatically when you place an order.</p>
       {sb ? <LoginForm /> : <p className="msg-err">Accounts will work once the store backend is connected.</p>}
     </div></div>

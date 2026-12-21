@@ -8,8 +8,8 @@ export default async function Contact() {
   return (
     <div className="page"><div className="wrap" style={{ maxWidth: 900 }}>
       <div className="crumbs"><Link href="/">Home</Link><span>Contact</span></div>
-      <h1 className="page-title">Contact <em>us</em></h1>
-      <p className="lead">Questions about a product or an order? Send a message and we'll reply by email.</p>
+      <h1 className="page-title">Say it. We have heard worse.</h1>
+      <p className="lead">Questions about a product or an order? Send a message and we will reply by email.</p>
       <div className="co" style={{ gridTemplateColumns: "minmax(0,1.3fr) minmax(0,.7fr)" }}>
         <MessageForm type="contact" />
         <div className="prose" style={{ fontSize: 15 }}>

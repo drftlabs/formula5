@@ -16,10 +16,10 @@ export default async function Track({ searchParams }) {
   return (
     <div className="page"><div className="wrap" style={{ maxWidth: 700 }}>
       <div className="crumbs"><Link href="/">Home</Link><span>Track order</span></div>
-      <h1 className="page-title">Track your <em>order</em></h1>
+      <h1 className="page-title">Where is my stuff?</h1>
       <p className="lead">Enter your order number and the email you used at checkout.</p>
       <form className="form" method="get">
-        <div className="row"><div className="field"><label htmlFor="o">Order number</label><input id="o" name="order" placeholder="F5-1001" defaultValue={num} required /></div><div className="field"><label htmlFor="e">Email</label><input id="e" name="email" type="email" defaultValue={email} required /></div></div>
+        <div className="row"><div className="field"><label htmlFor="o">Order number</label><input id="o" name="order" placeholder="OM-1001" defaultValue={num} required /></div><div className="field"><label htmlFor="e">Email</label><input id="e" name="email" type="email" defaultValue={email} required /></div></div>
         <button className="btn formbtn">Track</button>
       </form>
       {tried && !order && <p className="msg-err" style={{ marginTop: 24 }}>We couldn't find a matching order. Check the order number and email.</p>}

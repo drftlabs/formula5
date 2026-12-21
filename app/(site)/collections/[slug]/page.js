@@ -4,15 +4,15 @@ import { getCollectionBySlug, getProducts, getCategories, getConcerns, getTags }
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
-  if (params.slug === "all") return { title: "Shop all products" };
+  if (params.slug === "all") return { title: "Everything for everywhere" };
   const c = await getCollectionBySlug(params.slug);
   return { title: c ? c.name : "Collection" };
 }
 export default async function Collection({ params, searchParams }) {
   const all = params.slug === "all";
-  const col = all ? { name: "All products", slug: "all" } : await getCollectionBySlug(params.slug);
+  const col = all ? { name: "Everything for everywhere", slug: "all" } : await getCollectionBySlug(params.slug);
   if (!col) notFound();
   const sort = sortOf(searchParams.sort);
   const [products, categories, concerns, tags] = await Promise.all([getProducts({ collectionId: all ? undefined : col.id, sort }), getCategories(), getConcerns(), getTags()]);
-  return <Listing crumbs={[["Shop", "/products"], [col.name]]} eyebrow={all ? "The full range" : "Collection"} title={col.name} products={products} categories={all ? categories : []} concerns={all ? concerns : []} tags={tags} sort={sort} path={`/collections/${col.slug}`} />;
+  return <Listing crumbs={[["Shop", "/collections/all"], [col.name]]} eyebrow={all ? "Shop" : "Collection"} title={col.name} products={products} categories={all ? categories : []} concerns={all ? concerns : []} tags={tags} sort={sort} path={`/collections/${col.slug}`} />;
 }
