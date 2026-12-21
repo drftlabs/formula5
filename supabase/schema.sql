@@ -1,5 +1,5 @@
 -- =====================================================================
--- FORMULA 5 STORE: database schema. Run ONCE in Supabase → SQL Editor.
+-- OOMPH STORE: database schema. Run ONCE in Supabase → SQL Editor.
 -- Safe to re-run: uses IF NOT EXISTS / OR REPLACE where possible.
 -- =====================================================================
 
@@ -121,7 +121,7 @@ create sequence if not exists public.order_seq start 1001;
 
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),
-  order_number text unique not null default ('F5-' || nextval('public.order_seq')),
+  order_number text unique not null default ('OM-' || nextval('public.order_seq')),
   user_id uuid references auth.users(id) on delete set null,
   email text not null,
   phone text,
@@ -237,7 +237,7 @@ create policy "media admin delete" on storage.objects for delete using (bucket_i
 alter table public.products
   add column if not exists sku text,
   add column if not exists barcode text,
-  add column if not exists vendor text default 'Formula 5',
+  add column if not exists vendor text default 'OOMPH',
   add column if not exists product_type text default '',
   add column if not exists cost_price int,
   add column if not exists weight_g int,

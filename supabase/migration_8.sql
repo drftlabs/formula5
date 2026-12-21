@@ -1,4 +1,4 @@
--- Migration 8: Formula 5 catalogue (packs, categories, concerns, reviews, subscribers). Safe to run more than once.
+-- Migration 8: OOMPH catalogue (packs, categories, concerns, reviews, subscribers). Safe to run more than once.
 -- Run in Supabase SQL Editor AFTER schema.sql and migrations 2-7, then run seed.sql.
 
 alter table public.products
@@ -46,7 +46,7 @@ alter table public.blocks drop constraint if exists blocks_type_check;
 alter table public.blocks add constraint blocks_type_check check (type in
   ('hero','products','banner','collections','story','image','categories','concerns','routine','editorial','promos','why','testimonials','newsletter'));
 
-alter table public.orders alter column order_number set default ('F5-' || nextval('public.order_seq'));
+alter table public.orders alter column order_number set default ('OM-' || nextval('public.order_seq'));
 
 do $$ declare t text; begin
   foreach t in array array['categories','concerns','reviews','subscribers'] loop

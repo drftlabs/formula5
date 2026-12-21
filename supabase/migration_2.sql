@@ -5,7 +5,7 @@
 alter table public.products
   add column if not exists sku text,
   add column if not exists barcode text,
-  add column if not exists vendor text default 'Formula 5',
+  add column if not exists vendor text default 'OOMPH',
   add column if not exists product_type text default '',
   add column if not exists cost_price int,
   add column if not exists weight_g int,
