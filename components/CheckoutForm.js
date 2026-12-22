@@ -27,11 +27,13 @@ export default function CheckoutForm({ modal = false, onClose }) {
   const [f, setF] = useState(EMPTY), [areas, setAreas] = useState([]), [pinMsg, setPinMsg] = useState("");
   const ONLINE = !!process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID; // online payments appear once Razorpay keys are added
   const plans = useMemo(() => availablePlans(cfg, { onlineReady: ONLINE }), [cfg, ONLINE]);
-  const [plan, setPlan] = useState(ONLINE ? "online" : "full"), [code, setCode] = useState(""), [rule, setRule] = useState(null), [codeMsg, setCodeMsg] = useState(null);
+  const [plan, setPlan] = useState(ONLINE ? "online" : "p2"), [code, setCode] = useState(""), [rule, setRule] = useState(null), [codeMsg, setCodeMsg] = useState(null);
   const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [touched, setTouched] = useState({}), [token, setToken] = useState(0), [sug, setSug] = useState([]), [geoBusy, setGeoBusy] = useState(false), [showCS, setShowCS] = useState(false);
   const idem = useRef("");
   // keep the customer's choice; only move it if that option is no longer offered (never snap back to the first one)
   useEffect(() => { if (plans.length && !plans.includes(plan)) setPlan(plans[0]); }, [plans]); // eslint-disable-line
+  const part = plans.includes("p2") ? "p2" : plans.includes("p1") ? "p1" : null;
+  const subs = [part, plans.includes("full") ? "full" : null].filter(Boolean);
   const method = plan === "online" ? "online" : "cod";
   // WhatsApp confirmation: only for cash on delivery with nothing paid upfront (0% advance), and only once WhatsApp is connected.
   const WA_ON = !!process.env.NEXT_PUBLIC_WA_CONFIRM;
@@ -51,7 +53,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
     if (f.pin.length !== 6 || f.pin === lastPin.current) { if (f.pin.length < 6) { setPinMsg(""); setAreas([]); } return; }
     lastPin.current = f.pin; setPinMsg("Looking up pin code…");
     lookupPin(f.pin).then((r) => {
-      if (!r) { setPinMsg("Couldn't auto-fill this pin code. Please enter city and state."); setAreas([]); return; }
+      if (!r) { setPinMsg("Couldn't auto-fill this pin code. Please enter city and state."); setAreas([]); setShowCS(true); return; }
       setAreas(r.areas); setPinMsg(`✓ ${r.city}${r.state ? ", " + r.state : ""}`);
       setF((x) => ({ ...x, city: r.city || x.city, state: r.state || x.state, area: r.areas.includes(x.area) ? x.area : r.areas[0] || "" }));
     });
@@ -75,10 +77,10 @@ export default function CheckoutForm({ modal = false, onClose }) {
 
   // address suggestions (Google Places, called from our server) while typing the area
   useEffect(() => {
-    const q = f.area.trim(); if (q.length < 3 || !showCS) { setSug([]); return; }
+    const q = f.area.trim(); if (q.length < 3 || f.pin.length !== 6) { setSug([]); return; }
     let live = true; const t = setTimeout(() => { fetch(`/api/geo/places?q=${encodeURIComponent(q)}&pin=${f.pin}`).then((r) => r.json()).then((d) => live && setSug(d.items || [])).catch(() => {}); }, 300);
     return () => { live = false; clearTimeout(t); };
-  }, [f.area, f.pin, showCS]);
+  }, [f.area, f.pin]);
   function useMyLocation() {
     if (!navigator.geolocation) return; setGeoBusy(true);
     navigator.geolocation.getCurrentPosition(async (pos) => {
@@ -229,15 +231,34 @@ export default function CheckoutForm({ modal = false, onClose }) {
           <section className="co-step reveal">
             <h2>Payment</h2>
             <div className="pay-opts" role="radiogroup" aria-label="Payment option">
-              {plans.map((pl) => (
-                <label key={pl} className={"pay-opt" + (plan === pl ? " on" : "") + (pl === "online" ? " is-online" : " is-cod")}>
-                  {chip(pl) && <span className={"pay-chip " + (pl === "online" ? "free" : "cod")}>{chip(pl)}</span>}
+              {plans.includes("online") && (() => { const pl = "online"; return (
+                <label className={"pay-opt" + (plan === pl ? " on" : "") + " is-online"}>
+                  {chip(pl) && <span className="pay-chip free">{chip(pl)}</span>}
                   <input type="radio" name="plan" value={pl} checked={plan === pl} onChange={() => setPlan(pl)} />
                   <span className="dot" />
-                  <span className="pt"><b>{planInfo[pl].t}</b><small>{planInfo[pl].d}{pl !== "online" && pl !== "full" ? <> Pay <b>{inr(quoteFor(pl).payNow)}</b> now, <b>{inr(quoteFor(pl).due)}</b> on delivery.</> : null}</small></span>
+                  <span className="pt"><b>{planInfo[pl].t}</b><small>{planInfo[pl].d}</small></span>
                   <span className="pa">{inr(quoteFor(pl).total)}</span>
+                </label>); })()}
+              {subs.length > 0 && (
+                <label className={"pay-opt is-cod" + (plan !== "online" ? " on" : "")}>
+                  <input type="radio" name="plan" value="cod" checked={plan !== "online"} onChange={() => setPlan(subs[0])} />
+                  <span className="dot" />
+                  <span className="pt"><b>Cash on delivery</b><small>Choose how you want to pay.</small></span>
                 </label>
-              ))}
+              )}
+              {plan !== "online" && subs.length > 0 && (
+                <div className="pay-sub">
+                  {subs.map((pl) => (
+                    <label key={pl} className={"pay-opt is-cod" + (plan === pl ? " on" : "")}>
+                      {chip(pl) && <span className="pay-chip cod">{chip(pl)}</span>}
+                      <input type="radio" name="plan2" value={pl} checked={plan === pl} onChange={() => setPlan(pl)} />
+                      <span className="dot" />
+                      <span className="pt"><b>{pl === "full" ? "Pay everything on delivery" : `Pay ${cfg.plans?.[pl]?.pct}% online now`}</b><small>{pl === "full" ? "Pay in cash when it arrives. We confirm your number on WhatsApp first." : <>Pay <b>{inr(quoteFor(pl).payNow)}</b> now, <b>{inr(quoteFor(pl).due)}</b> on delivery.</>}</small></span>
+                      <span className="pa">{inr(quoteFor(pl).total)}</span>
+                    </label>
+                  ))}
+                </div>
+              )}
               {!plans.length && <p className="msg-err">No payment option is available right now. Please try again later.</p>}
             </div>
             {plan === "full" && token > 0 && <p className="co-token" role="status">{tokenMessage(token)}</p>}
