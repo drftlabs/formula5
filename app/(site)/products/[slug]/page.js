@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const p = await getProductBySlug(params.slug);
   if (!p) return { title: "Not found" };
   const img = pics(p.images)[0];
-  return { title: p.seo_title || `${p.name} | OOMPH`, description: p.seo_description || p.description, alternates: { canonical: `/products/${p.slug}` }, openGraph: img ? { images: [img.startsWith("/") ? SITE_URL + img : img] } : undefined };
+  return { title: (p.seo_title || p.name).replace(/\s*\|\s*OOMPH\s*$/i, ""), description: p.seo_description || p.description, alternates: { canonical: `/products/${p.slug}` }, openGraph: img ? { images: [img.startsWith("/") ? SITE_URL + img : img] } : undefined };
 }
 
 export default async function ProductPage({ params, searchParams }) {

@@ -40,7 +40,9 @@ export default function ShopProvider({ children, shipping }) {
     let w = [];
     try { setItems(JSON.parse(localStorage.getItem("tk_cart") || "[]")); w = JSON.parse(localStorage.getItem("tk_wish") || "[]"); setWish(w); } catch {}
     setReady(true);
-    fetch("/api/wishlist").then((r) => (r.ok ? r.json() : null)).then((d) => {
+    // only ask the server for a wishlist when a login cookie exists (avoids a 401 for guests)
+    const authed = typeof document !== "undefined" && /(^|; )sb-[^=]*auth-token/.test(document.cookie);
+    (authed ? fetch("/api/wishlist") : Promise.resolve(null)).then((r) => (r && r.ok ? r.json() : null)).then((d) => {
       if (!d) return;
       setEmail(d.email);
       const merged = [...new Set([...d.ids, ...w])];

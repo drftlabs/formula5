@@ -303,3 +303,25 @@ html{color-scheme:light only}
 .pay-opt.on{border-color:var(--orange);background:var(--soft)}.pay-opt.on .dot{border-color:var(--orange)}.pay-opt.on .dot:after{background:var(--orange)}
 .pay-sub{display:grid;gap:8px;margin:-4px 0 4px 18px;padding-left:14px;border-left:3px solid var(--orange)}
 .pay-sub .pay-opt{padding:12px 14px}
+
+/* ---- polish pass ---- */
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--orange);color:var(--ink)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.btn,.om-plus,.om-chips button,.pay-opt{transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.btn:active,.om-plus:active{transform:scale(.96)}
+.om-card .om-ph{overflow:hidden}.om-card .om-ph img{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s ease}
+@media(hover:hover){.om-card:hover .om-ph img.a{transform:scale(1.04)}}
+.om-name{padding-right:54px}
+.om-nform{flex-direction:row}.om-nform input[type=email]{flex:1 1 100%;width:100%;height:56px;min-height:56px;max-height:56px}
+.om-nform .btn,.om-nform button{flex:1 1 100%}
+@media(min-width:560px){.om-nform input[type=email]{flex:1 1 240px}.om-nform .btn,.om-nform button{flex:0 0 auto}}
+.om-foot-brand img{width:min(190px,52vw)}
+@media(max-width:759px){.om-bn-copy p,.om-bn-copy .btn.alt{display:none}.om-bn-h{font-size:clamp(40px,11vw,56px)}}
+@supports(animation-timeline:view()){
+ .om-card,.om-h2,.om-news-in{animation:omrise both linear;animation-timeline:view();animation-range:entry 0% entry 35%}
+ @keyframes omrise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.om-card,.om-h2,.om-news-in{animation:none!important}}
+.om-foot-brand p{color:var(--milk);opacity:.85;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.om-foot-cols a{font-size:16px}
