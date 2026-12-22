@@ -75,8 +75,7 @@ export default function PdpGallery({ images = [], product, alts = [], pills = []
           <button className="pg-arr r" aria-label="Next image" onClick={() => { touch(); go(i + 1); }}><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
         </>}
       </div>
-      {n > 1 && <div className="pg-thumbs">{slides.map((s, k) => <button key={k} aria-label={`Show image ${k + 1}`} aria-current={k === i} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }}>{s.src && !isVideo(s.src) ? <img src={opt(s.raw, 256)} alt="" loading="lazy" decoding="async" /> : <span>{isVideo(s.src) ? "Video" : k + 1}</span>}</button>)}</div>}
-      {n > 1 && <div className="pg-dots" role="tablist">{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }} />)}</div>}
+      {n > 1 && <div className="pg-bar" role="tablist">{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }} />)}</div>}
       {box && (
         <div className="pg-lb" role="dialog" aria-modal="true" aria-label="Product photos" onClick={(e) => e.target === e.currentTarget && setBox(false)}>
           <button className="pg-x" aria-label="Close" onClick={() => setBox(false)}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>

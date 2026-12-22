@@ -29,6 +29,7 @@ export default function ProductCard({ p }) {
       <div className="om-info">
         <h3 className="om-name"><Link href={`/products/${p.slug}`}>{short}</Link></h3>
         {p.subtitle && <p className="om-sub">{p.subtitle}</p>}
+        {(p.tagline || p.benefits) && <p className="om-what">{p.tagline || String(p.benefits).split("\n")[0]}</p>}
         <div className="om-price"><b>{inr(pack.price)}</b>{pack.mrp > pack.price && <s>{inr(pack.mrp)}</s>}{off > 0 && <em>{off}% off</em>}{sold && <em className="sold">Sold out</em>}</div>
       </div>
     </article>

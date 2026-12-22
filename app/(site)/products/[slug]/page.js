@@ -51,14 +51,15 @@ export default async function ProductPage({ params, searchParams }) {
     <div className="om-pd" data-range={p.category}>
       <PixelEvent event="ViewContent" data={{ content_ids: [p.id], content_name: p.name, content_type: "product", value: packs[0].price, currency: "INR", items: [{ item_id: String(p.id), item_name: p.name, price: packs[0].price, quantity: 1 }] }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <div className="om-wrap"><nav className="om-crumbs om-crumbs-top" aria-label="Breadcrumb"><Link href="/collections/all">Shop</Link>{cat && <Link href={`/categories/${cat.slug}`}>{cat.name}</Link>}<span aria-current="page">{short}</span></nav></div>
       <div className="om-wrap om-pd-grid">
         <div className="om-pd-media"><PdpGallery images={p.images || []} product={p} alts={p.image_alt || []} pills={benefits} /></div>
         <div className="om-pd-info">
-          <nav className="om-crumbs" aria-label="Breadcrumb"><Link href="/collections/all">Shop</Link>{cat && <Link href={`/categories/${cat.slug}`}>{cat.name}</Link>}</nav>
           {p.tagline && <p className="om-tagl">{p.tagline}</p>}
           <h1 className="om-pdname">{short}</h1>
           {p.subtitle && <p className="om-pdsub">{p.subtitle}</p>}
-          <PdpBuy p={p} packs={packs} sold={sold} rating={{ avg: rv.avg, count: rv.count }} chips={chips} initialPack={initialPack} />
+          {p.description && <p className="om-pdwhat">{p.description}</p>}
+          <PdpBuy p={p} packs={packs} sold={sold} rating={{ avg: rv.avg, count: rv.count }} chips={chips} keyIng={p.key_ingredients || ""} top={top} net={p.net_quantity || ""} short={short} initialPack={initialPack} />
           <PinCheck days={settings.delivery_days} cod={cfg.codEnabled} etaMin={cfg.etaMin} etaMax={cfg.etaMax} />
           <div className="om-acc">
             <details><summary>What it does</summary><div><p>{p.description}</p>{benefits.length > 0 && <ul>{benefits.map((b) => <li key={b}>{b}</li>)}</ul>}{p.ideal_customer && <p><b>Good for:</b> {p.ideal_customer}</p>}</div></details>

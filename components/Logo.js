@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 // Stacked OOMPH logo, inlined so the pupils can follow the mouse (up to 4px, desktop only, off for reduced motion).
 // compact = eyes only (used when the header shrinks on scroll). Geometry is the supplied logo, unchanged.
-export default function Logo({ width = 92, compact = false, ink = "#16130F", follow = false, alive = false }) {
+export default function Logo({ width = 92, compact = false, ink = "#FF6A2C", follow = false, alive = false }) {
   const svg = useRef();
   useEffect(() => {
     if (!follow || typeof window === "undefined") return;
