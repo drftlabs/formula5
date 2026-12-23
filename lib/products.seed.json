@@ -1,1298 +1,1258 @@
 [
- {
-  "name": "Back Facial",
-  "slug": "back-facial",
-  "sku": "OM-50015-01",
-  "old_sku": "F50015",
-  "category": "body",
-  "subtitle": "Back and chest mask",
-  "tagline": "For the bit you can't see.",
-  "description": "A charcoal mask for the bits you cannot see. Lifts off oil and grime, leaves skin feeling clean.",
-  "benefits": "Charcoal mask made for backs and chests\nLifts off sweat, oil and grime\nRinses off in 10 minutes",
-  "for_chips": [
-   "Sweaty backs",
-   "Gym days",
-   "Backless plans"
-  ],
-  "ideal_customer": "Sweaty, clogged-feeling backs after gym",
-  "how_to_use": "Spread a thin layer on a damp back. Leave 10 minutes. Rinse. Twice a week.",
-  "careful": "For external use only. Avoid the eyes. Patch-test first. Can stain towels.",
-  "key_ingredients": "10% activated charcoal + aloe",
-  "top_ingredients": [
-   "10% activated charcoal",
-   "8% aloe extract",
-   "7% sodium hyaluronate",
-   "5% panthenol",
-   "5% trehalose"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "100 g",
-  "packs": [
-   {
-    "n": 1,
-    "price": 595,
-    "mrp": 665,
-    "sku": "OM-50015-01"
-   },
-   {
-    "n": 2,
-    "price": 1075,
-    "mrp": 1330,
-    "sku": "OM-50015-01-P2"
-   },
-   {
-    "n": 3,
-    "price": 1515,
-    "mrp": 1995,
-    "sku": "OM-50015-01-P3"
-   }
-  ],
-  "pairs_with": "back-sweat-off",
-  "images": [
-   "/products/back-facial/1.jpg",
-   "/products/back-facial/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Back Facial, back and chest mask, 100 g, on an off-white background",
-   "OOMPH Back Facial on a tangerine orange set"
-  ],
-  "seo_title": "Back Facial: Back and chest mask | OOMPH",
-  "seo_description": "A charcoal mask for the bits you cannot see. Lifts off oil and grime, leaves skin feeling clean. 100 g, ₹595.",
-  "check_before_sale": "",
-  "concerns": [],
-  "sort_order": 1,
-  "accent": "#FF6A2C"
- },
- {
-  "name": "Chafe Off",
-  "slug": "chafe-off",
-  "sku": "OM-50008-02",
-  "old_sku": "F50008",
-  "category": "body",
-  "subtitle": "Anti-chafe lotion",
-  "tagline": "Rub less. Walk more.",
-  "description": "A silky lotion that helps skin slide instead of rub. Dries to a soft, dry finish.",
-  "benefits": "Helps skin slide instead of rub\nDries to a soft, dry finish\nSkirts, shorts, gym, long walks",
-  "for_chips": [
-   "Rubbing thighs",
-   "Hot days",
-   "Runners"
-  ],
-  "ideal_customer": "Thighs that rub: skirts, shorts, gym, long walks",
-  "how_to_use": "Smooth onto clean, dry skin before you head out. Top up when needed.",
-  "careful": "For external use only. Do not use on broken skin.",
-  "key_ingredients": "Silicones + corn starch",
-  "top_ingredients": [
-   "30% cyclopentasiloxane",
-   "25% dimethicone crosspolymer",
-   "20% vinyl dimethicone crosspolymer",
-   "15% corn starch",
-   "10% skin conditioners"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "100 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 495,
-    "mrp": 555,
-    "sku": "OM-50008-02"
-   },
-   {
-    "n": 2,
-    "price": 895,
-    "mrp": 1110,
-    "sku": "OM-50008-02-P2"
-   },
-   {
-    "n": 3,
-    "price": 1265,
-    "mrp": 1665,
-    "sku": "OM-50008-02-P3"
-   }
-  ],
-  "pairs_with": "soft-heels",
-  "images": [
-   "/products/chafe-off/1.jpg",
-   "/products/chafe-off/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Chafe Off, anti-chafe lotion, 100 ml, on an off-white background",
-   "OOMPH Chafe Off on a tangerine orange set"
-  ],
-  "seo_title": "Chafe Off: Anti-chafe lotion | OOMPH",
-  "seo_description": "A silky lotion that helps skin slide instead of rub. Dries to a soft, dry finish. 100 ml, ₹495.",
-  "check_before_sale": "",
-  "concerns": [
-   "my-thighs-rub"
-  ],
-  "sort_order": 2,
-  "accent": "#FF6A2C"
- },
- {
-  "name": "Body Buff",
-  "slug": "body-buff",
-  "sku": "OM-50011-03",
-  "old_sku": "F50011",
-  "category": "body",
-  "subtitle": "Body scrub",
-  "tagline": "Smooth out the rough bits.",
-  "description": "Coffee scrub that smooths rough patches and leaves skin soft before you shave or show some leg.",
-  "benefits": "Coffee scrub for arms and legs\nSmooths rough, bumpy-feeling patches\nLeaves skin soft before a shave or a short skirt",
-  "for_chips": [
-   "Rough arms",
-   "Bumpy legs",
-   "Pre-shave"
-  ],
-  "ideal_customer": "Rough, bumpy arms and strawberry-look legs",
-  "how_to_use": "Massage onto wet skin for a minute. Rinse. Two or three times a week.",
-  "careful": "For external use only. Not for the face or broken skin. Do not use right after shaving.",
-  "key_ingredients": "15% coffee + 8% jojoba oil",
-  "top_ingredients": [
-   "15% coffee extract",
-   "10% aloe extract",
-   "8% jojoba oil",
-   "6% vitamin E",
-   "5% activated charcoal"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "100 g",
-  "packs": [
-   {
-    "n": 1,
-    "price": 545,
-    "mrp": 605,
-    "sku": "OM-50011-03"
-   },
-   {
-    "n": 2,
-    "price": 985,
-    "mrp": 1210,
-    "sku": "OM-50011-03-P2"
-   },
-   {
-    "n": 3,
-    "price": 1385,
-    "mrp": 1815,
-    "sku": "OM-50011-03-P3"
-   }
-  ],
-  "pairs_with": "soft-after-wax",
-  "images": [
-   "/products/body-buff/1.jpg",
-   "/products/body-buff/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Body Buff, body scrub, 100 g, on an off-white background",
-   "OOMPH Body Buff on a tangerine orange set"
-  ],
-  "seo_title": "Body Buff: Body scrub | OOMPH",
-  "seo_description": "Coffee scrub that smooths rough patches and leaves skin soft before you shave or show some leg. 100 g, ₹545.",
-  "check_before_sale": "",
-  "concerns": [],
-  "sort_order": 3,
-  "accent": "#FF6A2C"
- },
- {
-  "name": "Happy Curls",
-  "slug": "happy-curls",
-  "sku": "OM-50012-04",
-  "old_sku": "F50012",
-  "category": "hair",
-  "subtitle": "Curl and wave serum",
-  "tagline": "Curls that listen.",
-  "description": "Smooths frizz and adds shine so waves and curls look defined, not puffy.",
-  "benefits": "Adds shape and shine to waves and curls\nSmooths frizz\nScrunch in, no brushing",
-  "for_chips": [
-   "Wavy hair",
-   "Curly hair",
-   "Frizz"
-  ],
-  "ideal_customer": "Wavy and curly hair that frizzes",
-  "how_to_use": "Two or three pumps through damp ends. Scrunch. Do not brush.",
-  "careful": "For external use only. Contains silicones and almond. Avoid the scalp.",
-  "key_ingredients": "Silicones + almond oil",
-  "top_ingredients": [
-   "20% cyclomethicone",
-   "15% dimethiconol",
-   "10% vitamin E",
-   "10% almond oil",
-   "8% octyl methoxycinnamate"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "100 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 475,
-    "mrp": 525,
-    "sku": "OM-50012-04"
-   },
-   {
-    "n": 2,
-    "price": 855,
-    "mrp": 1050,
-    "sku": "OM-50012-04-P2"
-   },
-   {
-    "n": 3,
-    "price": 1215,
-    "mrp": 1575,
-    "sku": "OM-50012-04-P3"
-   }
-  ],
-  "pairs_with": "colour-crush-shampoo",
-  "images": [
-   "/products/happy-curls/1.jpg",
-   "/products/happy-curls/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Happy Curls, curl and wave serum, 100 ml, on an off-white background",
-   "OOMPH Happy Curls on a orchid purple set"
-  ],
-  "seo_title": "Happy Curls: Curl and wave serum | OOMPH",
-  "seo_description": "Smooths frizz and adds shine so waves and curls look defined, not puffy. 100 ml, ₹475.",
-  "check_before_sale": "",
-  "concerns": [],
-  "sort_order": 4,
-  "accent": "#D6A6FF"
- },
- {
-  "name": "Pore Blur",
-  "slug": "pore-blur",
-  "sku": "OM-50008-05",
-  "old_sku": "F50008",
-  "category": "face",
-  "subtitle": "Blurring face primer",
-  "tagline": "Blur first. Post later.",
-  "description": "A silky primer that blurs the look of pores and takes down shine. Wear it under makeup or alone.",
-  "benefits": "Blurs the look of pores\nTakes down shine\nUnder makeup or alone",
-  "for_chips": [
-   "Shiny T-zone",
-   "Visible pores",
-   "Makeup days"
-  ],
-  "ideal_customer": "Shiny T-zones and visible pores, with or without makeup",
-  "how_to_use": "Press a pea-size amount over the T-zone after moisturiser.",
-  "careful": "For external use only. Avoid the eyes. Remove with a cleanser at night.",
-  "key_ingredients": "Silicone blur + corn starch",
-  "top_ingredients": [
-   "30% cyclopentasiloxane",
-   "25% dimethicone crosspolymer",
-   "20% vinyl dimethicone crosspolymer",
-   "15% corn starch",
-   "10% skin conditioners"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "30 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 445,
-    "mrp": 495,
-    "sku": "OM-50008-05"
-   },
-   {
-    "n": 2,
-    "price": 805,
-    "mrp": 990,
-    "sku": "OM-50008-05-P2"
-   },
-   {
-    "n": 3,
-    "price": 1135,
-    "mrp": 1485,
-    "sku": "OM-50008-05-P3"
-   }
-  ],
-  "pairs_with": "t-zone-mask",
-  "images": [
-   "/products/pore-blur/1.jpg",
-   "/products/pore-blur/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Pore Blur, blurring face primer, 30 ml, on an off-white background",
-   "OOMPH Pore Blur on a butter yellow set"
-  ],
-  "seo_title": "Pore Blur: Blurring face primer | OOMPH",
-  "seo_description": "A silky primer that blurs the look of pores and takes down shine. Wear it under makeup or alone. 30 ml, ₹445.",
-  "check_before_sale": "",
-  "concerns": [
-   "my-nose-shines"
-  ],
-  "sort_order": 5,
-  "accent": "#FFD95E"
- },
- {
-  "name": "Slick Bun Oil",
-  "slug": "slick-bun-oil",
-  "sku": "OM-50018-06",
-  "old_sku": "F50018",
-  "category": "hair",
-  "subtitle": "Slick bun oil",
-  "tagline": "Bun on. Flyaways off.",
-  "description": "A light argan oil that smooths flyaways and gives a wet-look shine.",
-  "benefits": "Smooths flyaways and baby hairs\nWet-look shine for sleek buns\nTwo drops do it",
-  "for_chips": [
-   "Sleek buns",
-   "Flyaways",
-   "Festive hair"
-  ],
-  "ideal_customer": "Sleek buns, flyaways and baby hairs",
-  "how_to_use": "Two drops on palms, smooth over a tied bun.",
-  "careful": "For external use only. Avoid the eyes.",
-  "key_ingredients": "8% argan oil + vitamin E",
-  "top_ingredients": [
-   "8% argan oil",
-   "5% vitamin E",
-   "5% vitamin C",
-   "4% diphenyl dimethicone",
-   "3% cyclopentasiloxane"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "30 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 435,
-    "mrp": 485,
-    "sku": "OM-50018-06"
-   },
-   {
-    "n": 2,
-    "price": 785,
-    "mrp": 970,
-    "sku": "OM-50018-06-P2"
-   },
-   {
-    "n": 3,
-    "price": 1105,
-    "mrp": 1455,
-    "sku": "OM-50018-06-P3"
-   }
-  ],
-  "pairs_with": "scalp-champi-oil",
-  "images": [
-   "/products/slick-bun-oil/1.jpg",
-   "/products/slick-bun-oil/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Slick Bun Oil, slick bun oil, 30 ml, on an off-white background",
-   "OOMPH Slick Bun Oil on a orchid purple set"
-  ],
-  "seo_title": "Slick Bun Oil: Slick bun oil | OOMPH",
-  "seo_description": "A light argan oil that smooths flyaways and gives a wet-look shine. 30 ml, ₹435.",
-  "check_before_sale": "",
-  "concerns": [],
-  "sort_order": 6,
-  "accent": "#D6A6FF"
- },
- {
-  "name": "Soft Pits",
-  "slug": "soft-pits",
-  "sku": "OM-50016-07",
-  "old_sku": "F50016",
-  "category": "body",
-  "subtitle": "Underarm softening cream",
-  "tagline": "Arms up. No fuss.",
-  "description": "A plain, rich cream that softens shaved or waxed underarms.",
-  "benefits": "Rich, plain cream for dry underarms\nSoftens skin that is shaved or waxed often\nNot a deodorant, wear yours as usual",
-  "for_chips": [
-   "Dry underarms",
-   "After shaving",
-   "Sleeveless days"
-  ],
-  "ideal_customer": "Dry, rough underarms after shaving or waxing",
-  "how_to_use": "Apply at night on clean, dry underarms.",
-  "careful": "For external use only. Wait 24 hours after shaving or waxing. Not a deodorant.",
-  "key_ingredients": "10% glycerin",
-  "top_ingredients": [
-   "10% glycerin",
-   "8% liquid paraffin",
-   "7% cetearyl alcohol",
-   "5% cetyl alcohol",
-   "5% glyceryl stearate SE"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "50 g",
-  "packs": [
-   {
-    "n": 1,
-    "price": 445,
-    "mrp": 495,
-    "sku": "OM-50016-07"
-   },
-   {
-    "n": 2,
-    "price": 805,
-    "mrp": 990,
-    "sku": "OM-50016-07-P2"
-   },
-   {
-    "n": 3,
-    "price": 1135,
-    "mrp": 1485,
-    "sku": "OM-50016-07-P3"
-   }
-  ],
-  "pairs_with": "soft-after-wax",
-  "images": [
-   "/products/soft-pits/1.jpg",
-   "/products/soft-pits/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Soft Pits, underarm softening cream, 50 g, on an off-white background",
-   "OOMPH Soft Pits on a tangerine orange set"
-  ],
-  "seo_title": "Soft Pits: Underarm softening cream | OOMPH",
-  "seo_description": "A plain, rich cream that softens shaved or waxed underarms. 50 g, ₹445.",
-  "check_before_sale": "",
-  "concerns": [],
-  "sort_order": 7,
-  "accent": "#FF6A2C"
- },
- {
-  "name": "Helmet Hair Fix",
-  "slug": "helmet-hair-fix",
-  "sku": "OM-50012-08",
-  "old_sku": "F50012",
-  "category": "hair",
-  "subtitle": "Post-ride smoothing serum",
-  "tagline": "Ride first. Fix later.",
-  "description": "Take off the helmet, one pump, done. Tames flat, fuzzy hair on the go.",
-  "benefits": "One pump after the ride\nTames flat, fuzzy hair\nSmall enough for a helmet bag",
-  "for_chips": [
-   "Riders",
-   "Flat hair",
-   "Office commutes"
-  ],
-  "ideal_customer": "Two-wheeler riders",
-  "how_to_use": "One pump on palms, run through dry hair.",
-  "careful": "For external use only. Contains almond. Wash hands before riding again.",
-  "key_ingredients": "Silicones + almond oil",
-  "top_ingredients": [
-   "20% cyclomethicone",
-   "15% dimethiconol",
-   "10% vitamin E",
-   "10% almond oil",
-   "8% octyl methoxycinnamate"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "30 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 395,
-    "mrp": 435,
-    "sku": "OM-50012-08"
-   },
-   {
-    "n": 2,
-    "price": 715,
-    "mrp": 870,
-    "sku": "OM-50012-08-P2"
-   },
-   {
-    "n": 3,
-    "price": 1005,
-    "mrp": 1305,
-    "sku": "OM-50012-08-P3"
-   }
-  ],
-  "pairs_with": "frizz-off",
-  "images": [
-   "/products/helmet-hair-fix/1.jpg",
-   "/products/helmet-hair-fix/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Helmet Hair Fix, post-ride smoothing serum, 30 ml, on an off-white background",
-   "OOMPH Helmet Hair Fix on a orchid purple set"
-  ],
-  "seo_title": "Helmet Hair Fix: Post-ride smoothing serum | OOMPH",
-  "seo_description": "Take off the helmet, one pump, done. Tames flat, fuzzy hair on the go. 30 ml, ₹395.",
-  "check_before_sale": "",
-  "concerns": [
-   "helmet-ruined-my-hair"
-  ],
-  "sort_order": 8,
-  "accent": "#D6A6FF"
- },
- {
-  "name": "Soft Beard",
-  "slug": "soft-beard",
-  "sku": "OM-50004-09",
-  "old_sku": "F50004",
-  "category": "beard",
-  "subtitle": "Beard and mooch oil",
-  "tagline": "Less scratch. Same attitude.",
-  "description": "Castor, sesame and bhringraj oil in a face-friendly size. Softens a scratchy beard and adds shine.",
-  "benefits": "Castor, sesame and bhringraj oils\nSoftens a scratchy beard and mooch\nAdds shine",
-  "for_chips": [
-   "Scratchy beards",
-   "Dry skin under beard",
-   "Mooch"
-  ],
-  "ideal_customer": "Dry, itchy, scratchy beards",
-  "how_to_use": "Three drops after a shower. Work through beard to skin.",
-  "careful": "For external use only. Avoid the eyes. Test the scent first.",
-  "key_ingredients": "Castor + sesame + bhringraj",
-  "top_ingredients": [
-   "10% caprylic/capric triglyceride",
-   "10% sesame oil",
-   "10% castor oil",
-   "8% onion extract",
-   "5% bhringraj extract"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "30 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 445,
-    "mrp": 495,
-    "sku": "OM-50004-09"
-   },
-   {
-    "n": 2,
-    "price": 805,
-    "mrp": 990,
-    "sku": "OM-50004-09-P2"
-   },
-   {
-    "n": 3,
-    "price": 1135,
-    "mrp": 1485,
-    "sku": "OM-50004-09-P3"
-   }
-  ],
-  "pairs_with": "helmet-hair-fix",
-  "images": [
-   "/products/soft-beard/1.jpg",
-   "/products/soft-beard/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Soft Beard, beard and mooch oil, 30 ml, on an off-white background",
-   "OOMPH Soft Beard on a matcha green set"
-  ],
-  "seo_title": "Soft Beard: Beard and mooch oil | OOMPH",
-  "seo_description": "Castor, sesame and bhringraj oil in a face-friendly size. Softens a scratchy beard and adds shine. 30 ml, ₹445.",
-  "check_before_sale": "",
-  "concerns": [
-   "my-beard-scratches"
-  ],
-  "sort_order": 9,
-  "accent": "#BEDB72"
- },
- {
-  "name": "Soft Heels",
-  "slug": "soft-heels",
-  "sku": "OM-50014-10",
-  "old_sku": "F50014",
-  "category": "feet",
-  "subtitle": "Heel and foot cream",
-  "tagline": "Heels that don't snag.",
-  "description": "A thick, simple cream for heels that catch on the bedsheet.",
-  "benefits": "Thick cream for dry, catchy heels\nMade for the night, pull on socks\nSimple enough for every night",
-  "for_chips": [
-   "Dry heels",
-   "Cracked-looking heels",
-   "Bedtime"
-  ],
-  "ideal_customer": "Dry, cracked-looking heels",
-  "how_to_use": "Apply at night on clean feet. Pull on socks.",
-  "careful": "For external use only. Not for deep or bleeding cracks. People with diabetes should ask a doctor first.",
-  "key_ingredients": "Glycerin + rich emollients",
-  "top_ingredients": [
-   "10% glycerin",
-   "8% liquid paraffin",
-   "7% cetearyl alcohol",
-   "5% cetyl alcohol",
-   "5% glyceryl stearate SE"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "100 g",
-  "packs": [
-   {
-    "n": 1,
-    "price": 495,
-    "mrp": 555,
-    "sku": "OM-50014-10"
-   },
-   {
-    "n": 2,
-    "price": 895,
-    "mrp": 1110,
-    "sku": "OM-50014-10-P2"
-   },
-   {
-    "n": 3,
-    "price": 1265,
-    "mrp": 1665,
-    "sku": "OM-50014-10-P3"
-   }
-  ],
-  "pairs_with": "soft-elbows",
-  "images": [
-   "/products/soft-heels/1.jpg",
-   "/products/soft-heels/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Soft Heels, heel and foot cream, 100 g, on an off-white background",
-   "OOMPH Soft Heels on a rose pink set"
-  ],
-  "seo_title": "Soft Heels: Heel and foot cream | OOMPH",
-  "seo_description": "A thick, simple cream for heels that catch on the bedsheet. 100 g, ₹495.",
-  "check_before_sale": "",
-  "concerns": [
-   "my-heels-snag"
-  ],
-  "sort_order": 10,
-  "accent": "#FF9BBC"
- },
- {
-  "name": "Tattoo Shine",
-  "slug": "tattoo-shine",
-  "sku": "OM-50006-11",
-  "old_sku": "F50006",
-  "category": "body",
-  "subtitle": "Tattoo shine lotion",
-  "tagline": "Old ink, fresh shine.",
-  "description": "Cocoa butter lotion that moisturises dry inked skin so the design looks fresh again.",
-  "benefits": "Cocoa butter lotion for healed tattoos\nMoisturises dry inked skin\nDesign looks fresh again",
-  "for_chips": [
-   "Healed tattoos",
-   "Dry skin",
-   "Dull-looking ink"
-  ],
-  "ideal_customer": "Healed tattoos that look dull",
-  "how_to_use": "Massage in daily once the tattoo has fully healed.",
-  "careful": "For external use only. Healed tattoos only. Never on new ink.",
-  "key_ingredients": "20% cocoa butter",
-  "top_ingredients": [
-   "20% cocoa butter",
-   "15% vitamin E",
-   "10% honey extract",
-   "10% glycerin",
-   "8% geranium oil"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "100 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 525,
-    "mrp": 585,
-    "sku": "OM-50006-11"
-   },
-   {
-    "n": 2,
-    "price": 945,
-    "mrp": 1170,
-    "sku": "OM-50006-11-P2"
-   },
-   {
-    "n": 3,
-    "price": 1335,
-    "mrp": 1755,
-    "sku": "OM-50006-11-P3"
-   }
-  ],
-  "pairs_with": "soft-elbows",
-  "images": [
-   "/products/tattoo-shine/1.jpg",
-   "/products/tattoo-shine/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Tattoo Shine, tattoo shine lotion, 100 ml, on an off-white background",
-   "OOMPH Tattoo Shine on a tangerine orange set"
-  ],
-  "seo_title": "Tattoo Shine: Tattoo shine lotion | OOMPH",
-  "seo_description": "Cocoa butter lotion that moisturises dry inked skin so the design looks fresh again. 100 ml, ₹525.",
-  "check_before_sale": "8% geranium oil: needs a skin-safety check before sale",
-  "concerns": [],
-  "sort_order": 11,
-  "accent": "#FF6A2C"
- },
- {
-  "name": "T-Zone Mask",
-  "slug": "t-zone-mask",
-  "sku": "OM-50015-12",
-  "old_sku": "F50015",
-  "category": "face",
-  "subtitle": "T-zone mask",
-  "tagline": "Nose, chin, forehead. Done.",
-  "description": "A charcoal mask made for the T-zone, not the whole face.",
-  "benefits": "Charcoal mask for nose, chin and forehead\nLifts oil where you get oily\nDone in 10 minutes",
-  "for_chips": [
-   "Oily nose",
-   "Oily forehead",
-   "Combination skin"
-  ],
-  "ideal_customer": "Oily nose, chin and forehead",
-  "how_to_use": "Thin layer on nose, chin and forehead. Ten minutes. Rinse.",
-  "careful": "For external use only. Avoid the eyes. Patch-test first.",
-  "key_ingredients": "10% activated charcoal",
-  "top_ingredients": [
-   "10% activated charcoal",
-   "8% aloe extract",
-   "7% sodium hyaluronate",
-   "5% panthenol",
-   "5% trehalose"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "50 g",
-  "packs": [
-   {
-    "n": 1,
-    "price": 445,
-    "mrp": 495,
-    "sku": "OM-50015-12"
-   },
-   {
-    "n": 2,
-    "price": 805,
-    "mrp": 990,
-    "sku": "OM-50015-12-P2"
-   },
-   {
-    "n": 3,
-    "price": 1135,
-    "mrp": 1485,
-    "sku": "OM-50015-12-P3"
-   }
-  ],
-  "pairs_with": "pore-blur",
-  "images": [
-   "/products/t-zone-mask/1.jpg",
-   "/products/t-zone-mask/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH T-Zone Mask, t-zone mask, 50 g, on an off-white background",
-   "OOMPH T-Zone Mask on a butter yellow set"
-  ],
-  "seo_title": "T-Zone Mask: T-zone mask | OOMPH",
-  "seo_description": "A charcoal mask made for the T-zone, not the whole face. 50 g, ₹445.",
-  "check_before_sale": "",
-  "concerns": [],
-  "sort_order": 12,
-  "accent": "#FFD95E"
- },
- {
-  "name": "Back Sweat Off",
-  "slug": "back-sweat-off",
-  "sku": "OM-50020-13",
-  "old_sku": "F50020",
-  "category": "body",
-  "subtitle": "Back and chest shower gel",
-  "tagline": "Your back wants a word.",
-  "description": "A minty tea tree gel for the post-gym shower. Your back will feel properly clean.",
-  "benefits": "Minty tea tree shower gel\nFor backs and chests after the gym\nBig 200 ml pump",
-  "for_chips": [
-   "Gym days",
-   "Sweaty backs",
-   "Summer"
-  ],
-  "ideal_customer": "Sweaty backs, gym-goers",
-  "how_to_use": "Lather on wet skin with a long brush. Rinse well.",
-  "careful": "For external use only. Avoid the eyes. Patch-test first. Not for intimate areas or children.",
-  "key_ingredients": "Tea tree + aloe",
-  "top_ingredients": [
-   "10% aloe juice",
-   "8% tea tree oil",
-   "7% peppermint oil",
-   "5% coconut oil",
-   "5% jojoba oil"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "200 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 465,
-    "mrp": 515,
-    "sku": "OM-50020-13"
-   },
-   {
-    "n": 2,
-    "price": 835,
-    "mrp": 1030,
-    "sku": "OM-50020-13-P2"
-   },
-   {
-    "n": 3,
-    "price": 1185,
-    "mrp": 1545,
-    "sku": "OM-50020-13-P3"
-   }
-  ],
-  "pairs_with": "back-facial",
-  "images": [
-   "/products/back-sweat-off/1.jpg",
-   "/products/back-sweat-off/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Back Sweat Off, back and chest shower gel, 200 ml, on an off-white background",
-   "OOMPH Back Sweat Off on a tangerine orange set"
-  ],
-  "seo_title": "Back Sweat Off: Back and chest shower gel | OOMPH",
-  "seo_description": "A minty tea tree gel for the post-gym shower. Your back will feel properly clean. 200 ml, ₹465.",
-  "check_before_sale": "tea tree and peppermint level: needs a skin-safety check before sale",
-  "concerns": [
-   "my-back-sweats"
-  ],
-  "sort_order": 13,
-  "accent": "#FF6A2C"
- },
- {
-  "name": "Scalp Champi Oil",
-  "slug": "scalp-champi-oil",
-  "sku": "OM-50004-14",
-  "old_sku": "F50004",
-  "category": "hair",
-  "subtitle": "Pre-wash scalp oil",
-  "tagline": "Sunday, sorted.",
-  "description": "Sesame, castor, onion and bhringraj oil for a proper Sunday champi.",
-  "benefits": "Sesame, castor, onion and bhringraj oils\nFor a proper Sunday champi\nLeave 30 to 60 minutes, then shampoo",
-  "for_chips": [
-   "Dry scalp",
-   "Sunday oiling",
-   "Long hair"
-  ],
-  "ideal_customer": "Sunday oiling, dry scalp",
-  "how_to_use": "Massage into scalp. Leave 30 to 60 minutes. Shampoo out.",
-  "careful": "For external use only. Avoid the eyes. Patch-test first. Has an onion scent.",
-  "key_ingredients": "Onion + bhringraj + castor",
-  "top_ingredients": [
-   "10% caprylic/capric triglyceride",
-   "10% sesame oil",
-   "10% castor oil",
-   "8% onion extract",
-   "5% bhringraj extract"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "100 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 545,
-    "mrp": 605,
-    "sku": "OM-50004-14"
-   },
-   {
-    "n": 2,
-    "price": 985,
-    "mrp": 1210,
-    "sku": "OM-50004-14-P2"
-   },
-   {
-    "n": 3,
-    "price": 1385,
-    "mrp": 1815,
-    "sku": "OM-50004-14-P3"
-   }
-  ],
-  "pairs_with": "colour-crush-shampoo",
-  "images": [
-   "/products/scalp-champi-oil/1.jpg",
-   "/products/scalp-champi-oil/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Scalp Champi Oil, pre-wash scalp oil, 100 ml, on an off-white background",
-   "OOMPH Scalp Champi Oil on a orchid purple set"
-  ],
-  "seo_title": "Scalp Champi Oil: Pre-wash scalp oil | OOMPH",
-  "seo_description": "Sesame, castor, onion and bhringraj oil for a proper Sunday champi. 100 ml, ₹545.",
-  "check_before_sale": "",
-  "concerns": [],
-  "sort_order": 14,
-  "accent": "#D6A6FF"
- },
- {
-  "name": "Vitamin C Glow",
-  "slug": "vitamin-c-glow",
-  "sku": "OM-50002-15",
-  "old_sku": "F50002",
-  "category": "face",
-  "subtitle": "Vitamin C serum",
-  "tagline": "Good lighting, bottled.",
-  "description": "Vitamin C, vitamin E and caffeine for fresher-looking skin.",
-  "benefits": "10% vitamin C with vitamin E\nFor fresher-looking skin\nFollow with sunscreen",
-  "for_chips": [
-   "Dull-looking skin",
-   "Mornings",
-   "Layering"
-  ],
-  "ideal_customer": "Dull-looking skin",
-  "how_to_use": "Three pumps on dry skin in the morning, then sunscreen.",
-  "careful": "For external use only. Avoid the eyes. Use sunscreen. Store away from sunlight.",
-  "key_ingredients": "10% vitamin C + 3% caffeine",
-  "top_ingredients": [
-   "10% vitamin C (L-ascorbic acid)",
-   "5% vitamin E",
-   "5% glycerin",
-   "3% caffeine",
-   "2% sodium hyaluronate"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "30 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 525,
-    "mrp": 585,
-    "sku": "OM-50002-15"
-   },
-   {
-    "n": 2,
-    "price": 945,
-    "mrp": 1170,
-    "sku": "OM-50002-15-P2"
-   },
-   {
-    "n": 3,
-    "price": 1335,
-    "mrp": 1755,
-    "sku": "OM-50002-15-P3"
-   }
-  ],
-  "pairs_with": "pore-blur",
-  "images": [
-   "/products/vitamin-c-glow/1.jpg",
-   "/products/vitamin-c-glow/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Vitamin C Glow, vitamin c serum, 30 ml, on an off-white background",
-   "OOMPH Vitamin C Glow on a butter yellow set"
-  ],
-  "seo_title": "Vitamin C Glow: Vitamin C serum | OOMPH",
-  "seo_description": "Vitamin C, vitamin E and caffeine for fresher-looking skin. 30 ml, ₹525.",
-  "check_before_sale": "needs a stability report",
-  "concerns": [],
-  "sort_order": 15,
-  "accent": "#FFD95E"
- },
- {
-  "name": "Charcoal Smile",
-  "slug": "charcoal-smile",
-  "sku": "OM-50017-16",
-  "old_sku": "F50017",
-  "category": "face",
-  "subtitle": "Charcoal tooth powder",
-  "tagline": "Chai happens.",
-  "description": "A minty charcoal powder that polishes away surface stains from chai, coffee and paan.",
-  "benefits": "Polishes away surface stains\nFor chai, coffee and paan people\nTwice a week, not daily",
-  "for_chips": [
-   "Chai drinkers",
-   "Coffee drinkers",
-   "Smiles"
-  ],
-  "ideal_customer": "Chai, coffee and paan stains",
-  "how_to_use": "Wet brush, dip, brush gently for a minute. Twice a week, not daily.",
-  "careful": "No fluoride listed: keep using your normal toothpaste. Not for sensitive teeth.",
-  "key_ingredients": "15% activated charcoal",
-  "top_ingredients": [
-   "15% activated charcoal",
-   "10% calcium carbonate",
-   "8% sorbitol",
-   "5% spearmint flavour",
-   "5% stevia"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "50 g",
-  "packs": [
-   {
-    "n": 1,
-    "price": 395,
-    "mrp": 435,
-    "sku": "OM-50017-16"
-   },
-   {
-    "n": 2,
-    "price": 715,
-    "mrp": 870,
-    "sku": "OM-50017-16-P2"
-   },
-   {
-    "n": 3,
-    "price": 1005,
-    "mrp": 1305,
-    "sku": "OM-50017-16-P3"
-   }
-  ],
-  "pairs_with": "t-zone-mask",
-  "images": [
-   "/products/charcoal-smile/1.jpg",
-   "/products/charcoal-smile/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Charcoal Smile, charcoal tooth powder, 50 g, on an off-white background",
-   "OOMPH Charcoal Smile on a butter yellow set"
-  ],
-  "seo_title": "Charcoal Smile: Charcoal tooth powder | OOMPH",
-  "seo_description": "A minty charcoal powder that polishes away surface stains from chai, coffee and paan. 50 g, ₹395.",
-  "check_before_sale": "needs an abrasiveness test; never say whitening",
-  "concerns": [
-   "chai-stained-my-teeth"
-  ],
-  "sort_order": 16,
-  "accent": "#FFD95E"
- },
- {
-  "name": "Frizz Off",
-  "slug": "frizz-off",
-  "sku": "OM-50012-17",
-  "old_sku": "F50012",
-  "category": "hair",
-  "subtitle": "Monsoon frizz serum",
-  "tagline": "Monsoon who?",
-  "description": "A light serum for the day the weather picks a fight with your hair.",
-  "benefits": "Light serum for humid days\nSmooths frizz on damp or dry hair\nBig 100 ml bottle",
-  "for_chips": [
-   "Monsoon",
-   "Humidity",
-   "Frizz"
-  ],
-  "ideal_customer": "Humidity, monsoon hair",
-  "how_to_use": "Two pumps on damp or dry lengths.",
-  "careful": "For external use only. Contains almond. Avoid the scalp.",
-  "key_ingredients": "Silicones + vitamin E",
-  "top_ingredients": [
-   "20% cyclomethicone",
-   "15% dimethiconol",
-   "10% vitamin E",
-   "10% almond oil",
-   "8% octyl methoxycinnamate"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "100 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 475,
-    "mrp": 525,
-    "sku": "OM-50012-17"
-   },
-   {
-    "n": 2,
-    "price": 855,
-    "mrp": 1050,
-    "sku": "OM-50012-17-P2"
-   },
-   {
-    "n": 3,
-    "price": 1215,
-    "mrp": 1575,
-    "sku": "OM-50012-17-P3"
-   }
-  ],
-  "pairs_with": "happy-curls",
-  "images": [
-   "/products/frizz-off/1.jpg",
-   "/products/frizz-off/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Frizz Off, monsoon frizz serum, 100 ml, on an off-white background",
-   "OOMPH Frizz Off on a orchid purple set"
-  ],
-  "seo_title": "Frizz Off: Monsoon frizz serum | OOMPH",
-  "seo_description": "A light serum for the day the weather picks a fight with your hair. 100 ml, ₹475.",
-  "check_before_sale": "",
-  "concerns": [
-   "my-hair-hates-rain"
-  ],
-  "sort_order": 17,
-  "accent": "#D6A6FF"
- },
- {
-  "name": "Soft Elbows",
-  "slug": "soft-elbows",
-  "sku": "OM-50009-18",
-  "old_sku": "F50009",
-  "category": "body",
-  "subtitle": "Elbow and knee cream",
-  "tagline": "Elbows, meet smooth.",
-  "description": "An overnight AHA cream that smooths thick, rough patches.",
-  "benefits": "Overnight AHA cream for elbows and knees\nSmooths thick, rough patches\nStart with twice a week",
-  "for_chips": [
-   "Rough elbows",
-   "Rough knees",
-   "Dry patches"
-  ],
-  "ideal_customer": "Rough elbows, knees and heels",
-  "how_to_use": "Thin layer at night, twice a week to start.",
-  "careful": "For external use only. Use sunscreen by day. Not with other acids or on broken skin.",
-  "key_ingredients": "10% glycolic acid",
-  "top_ingredients": [
-   "10% glycolic acid",
-   "8% green tea extract",
-   "7% avocado oil",
-   "5% algae extract",
-   "5% hyaluronic acid"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "50 g",
-  "packs": [
-   {
-    "n": 1,
-    "price": 445,
-    "mrp": 495,
-    "sku": "OM-50009-18"
-   },
-   {
-    "n": 2,
-    "price": 805,
-    "mrp": 990,
-    "sku": "OM-50009-18-P2"
-   },
-   {
-    "n": 3,
-    "price": 1135,
-    "mrp": 1485,
-    "sku": "OM-50009-18-P3"
-   }
-  ],
-  "pairs_with": "body-buff",
-  "images": [
-   "/products/soft-elbows/1.jpg",
-   "/products/soft-elbows/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Soft Elbows, elbow and knee cream, 50 g, on an off-white background",
-   "OOMPH Soft Elbows on a tangerine orange set"
-  ],
-  "seo_title": "Soft Elbows: Elbow and knee cream | OOMPH",
-  "seo_description": "An overnight AHA cream that smooths thick, rough patches. 50 g, ₹445.",
-  "check_before_sale": "10% glycolic acid: needs pH and patch-test report",
-  "concerns": [],
-  "sort_order": 18,
-  "accent": "#FF6A2C"
- },
- {
-  "name": "Soft After Wax",
-  "slug": "soft-after-wax",
-  "sku": "OM-50014-19",
-  "old_sku": "F50014",
-  "category": "body",
-  "subtitle": "After-wax cream",
-  "tagline": "Day-after softness.",
-  "description": "A simple cream for the day after waxing, when skin feels tight.",
-  "benefits": "For the day after waxing\nMoisturises tight-feeling skin\nPlain and simple",
-  "for_chips": [
-   "After waxing",
-   "Tight skin",
-   "Legs and arms"
-  ],
-  "ideal_customer": "Tight, dry skin after waxing",
-  "how_to_use": "Smooth on 24 hours after waxing, then daily.",
-  "careful": "For external use only. Not for broken or burning skin.",
-  "key_ingredients": "10% glycerin",
-  "top_ingredients": [
-   "10% glycerin",
-   "8% liquid paraffin",
-   "7% cetearyl alcohol",
-   "5% cetyl alcohol",
-   "5% glyceryl stearate SE"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "50 g",
-  "packs": [
-   {
-    "n": 1,
-    "price": 445,
-    "mrp": 495,
-    "sku": "OM-50014-19"
-   },
-   {
-    "n": 2,
-    "price": 805,
-    "mrp": 990,
-    "sku": "OM-50014-19-P2"
-   },
-   {
-    "n": 3,
-    "price": 1135,
-    "mrp": 1485,
-    "sku": "OM-50014-19-P3"
-   }
-  ],
-  "pairs_with": "body-buff",
-  "images": [
-   "/products/soft-after-wax/1.jpg",
-   "/products/soft-after-wax/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Soft After Wax, after-wax cream, 50 g, on an off-white background",
-   "OOMPH Soft After Wax on a tangerine orange set"
-  ],
-  "seo_title": "Soft After Wax: After-wax cream | OOMPH",
-  "seo_description": "A simple cream for the day after waxing, when skin feels tight. 50 g, ₹445.",
-  "check_before_sale": "",
-  "concerns": [],
-  "sort_order": 19,
-  "accent": "#FF6A2C"
- },
- {
-  "name": "Colour Crush Shampoo",
-  "slug": "colour-crush-shampoo",
-  "sku": "OM-50013-20",
-  "old_sku": "F50013",
-  "category": "hair",
-  "subtitle": "Shampoo for coloured hair",
-  "tagline": "For hair with a history.",
-  "description": "A softening keratin shampoo for hair that has been dyed, bleached and loved.",
-  "benefits": "Softening shampoo with 10% keratin\nFor dyed, bleached and highlighted hair\nNot a purple toning shampoo",
-  "for_chips": [
-   "Coloured hair",
-   "Highlights",
-   "Bleached hair"
-  ],
-  "ideal_customer": "Coloured, highlighted and bleached hair",
-  "how_to_use": "Wash two or three times a week in cool water.",
-  "careful": "For external use only. Avoid the eyes. Not a purple toning shampoo.",
-  "key_ingredients": "10% keratin + argan oil",
-  "top_ingredients": [
-   "10% hydrolysed keratin",
-   "5% lanolin derivative",
-   "5% polyquaternium-7",
-   "5% argan oil",
-   "3% sodium benzoate"
-  ],
-  "ingredients_raw": "",
-  "net_quantity": "200 ml",
-  "packs": [
-   {
-    "n": 1,
-    "price": 465,
-    "mrp": 515,
-    "sku": "OM-50013-20"
-   },
-   {
-    "n": 2,
-    "price": 835,
-    "mrp": 1030,
-    "sku": "OM-50013-20-P2"
-   },
-   {
-    "n": 3,
-    "price": 1185,
-    "mrp": 1545,
-    "sku": "OM-50013-20-P3"
-   }
-  ],
-  "pairs_with": "happy-curls",
-  "images": [
-   "/products/colour-crush-shampoo/1.jpg",
-   "/products/colour-crush-shampoo/2.jpg"
-  ],
-  "image_alt": [
-   "OOMPH Colour Crush Shampoo, for coloured hair, 200 ml, on an off-white background",
-   "OOMPH Colour Crush Shampoo on a orchid purple set"
-  ],
-  "seo_title": "Colour Crush Shampoo: Shampoo for coloured hair | OOMPH",
-  "seo_description": "A softening keratin shampoo for hair that has been dyed, bleached and loved. 200 ml, ₹465.",
-  "check_before_sale": "3% sodium benzoate: maker must confirm it is within the limit",
-  "concerns": [],
-  "sort_order": 20,
-  "accent": "#D6A6FF"
- }
+  {
+    "name": "Back Facial",
+    "slug": "back-facial",
+    "sku": "OM-50015-01",
+    "old_sku": "F50015",
+    "category": "body",
+    "subtitle": "Back and chest mask",
+    "tagline": "For the bit you can't see.",
+    "description": "A charcoal mask for the bits you cannot see. Lifts off oil and grime, leaves skin feeling clean.",
+    "benefits": "Charcoal mask made for backs and chests\nLifts off sweat, oil and grime\nRinses off in 10 minutes",
+    "for_chips": [
+      "Sweaty backs",
+      "Gym days",
+      "Backless plans"
+    ],
+    "ideal_customer": "Sweaty, clogged-feeling backs after gym",
+    "how_to_use": "Spread a thin layer on a damp back. Leave 10 minutes. Rinse. Twice a week.",
+    "careful": "For external use only. Avoid the eyes. Patch-test first. Can stain towels.",
+    "key_ingredients": "10% activated charcoal + aloe",
+    "top_ingredients": [
+      "10% activated charcoal",
+      "8% aloe extract",
+      "7% sodium hyaluronate",
+      "5% panthenol",
+      "5% trehalose"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 595,
+        "mrp": 665,
+        "sku": "OM-50015-01"
+      },
+      {
+        "n": 2,
+        "price": 1075,
+        "mrp": 1330,
+        "sku": "OM-50015-01-P2"
+      },
+      {
+        "n": 3,
+        "price": 1515,
+        "mrp": 1995,
+        "sku": "OM-50015-01-P3"
+      }
+    ],
+    "pairs_with": "back-sweat-off",
+    "images": [
+      "/products/back-facial/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Back Facial, back and chest mask, on an off-white background"
+    ],
+    "seo_title": "Back Facial: Back and chest mask | OOMPH",
+    "seo_description": "A charcoal mask for the bits you cannot see. Lifts off oil and grime, leaves skin feeling clean. 100 g, ₹595.",
+    "check_before_sale": "",
+    "concerns": [],
+    "sort_order": 1,
+    "accent": "#FF6A2C"
+  },
+  {
+    "name": "Chafe Off",
+    "slug": "chafe-off",
+    "sku": "OM-50008-02",
+    "old_sku": "F50008",
+    "category": "body",
+    "subtitle": "Anti-chafe lotion",
+    "tagline": "Rub less. Walk more.",
+    "description": "A silky lotion that helps skin slide instead of rub. Dries to a soft, dry finish.",
+    "benefits": "Helps skin slide instead of rub\nDries to a soft, dry finish\nSkirts, shorts, gym, long walks",
+    "for_chips": [
+      "Rubbing thighs",
+      "Hot days",
+      "Runners"
+    ],
+    "ideal_customer": "Thighs that rub: skirts, shorts, gym, long walks",
+    "how_to_use": "Smooth onto clean, dry skin before you head out. Top up when needed.",
+    "careful": "For external use only. Do not use on broken skin.",
+    "key_ingredients": "Silicones + corn starch",
+    "top_ingredients": [
+      "30% cyclopentasiloxane",
+      "25% dimethicone crosspolymer",
+      "20% vinyl dimethicone crosspolymer",
+      "15% corn starch",
+      "10% skin conditioners"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 495,
+        "mrp": 555,
+        "sku": "OM-50008-02"
+      },
+      {
+        "n": 2,
+        "price": 895,
+        "mrp": 1110,
+        "sku": "OM-50008-02-P2"
+      },
+      {
+        "n": 3,
+        "price": 1265,
+        "mrp": 1665,
+        "sku": "OM-50008-02-P3"
+      }
+    ],
+    "pairs_with": "soft-heels",
+    "images": [
+      "/products/chafe-off/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Chafe Off, anti-chafe lotion, on an off-white background"
+    ],
+    "seo_title": "Chafe Off: Anti-chafe lotion | OOMPH",
+    "seo_description": "A silky lotion that helps skin slide instead of rub. Dries to a soft, dry finish. 100 ml, ₹495.",
+    "check_before_sale": "",
+    "concerns": [
+      "my-thighs-rub"
+    ],
+    "sort_order": 2,
+    "accent": "#FF6A2C"
+  },
+  {
+    "name": "Body Buff",
+    "slug": "body-buff",
+    "sku": "OM-50011-03",
+    "old_sku": "F50011",
+    "category": "body",
+    "subtitle": "Body scrub",
+    "tagline": "Smooth out the rough bits.",
+    "description": "Coffee scrub that smooths rough patches and leaves skin soft before you shave or show some leg.",
+    "benefits": "Coffee scrub for arms and legs\nSmooths rough, bumpy-feeling patches\nLeaves skin soft before a shave or a short skirt",
+    "for_chips": [
+      "Rough arms",
+      "Bumpy legs",
+      "Pre-shave"
+    ],
+    "ideal_customer": "Rough, bumpy arms and strawberry-look legs",
+    "how_to_use": "Massage onto wet skin for a minute. Rinse. Two or three times a week.",
+    "careful": "For external use only. Not for the face or broken skin. Do not use right after shaving.",
+    "key_ingredients": "15% coffee + 8% jojoba oil",
+    "top_ingredients": [
+      "15% coffee extract",
+      "10% aloe extract",
+      "8% jojoba oil",
+      "6% vitamin E",
+      "5% activated charcoal"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 545,
+        "mrp": 605,
+        "sku": "OM-50011-03"
+      },
+      {
+        "n": 2,
+        "price": 985,
+        "mrp": 1210,
+        "sku": "OM-50011-03-P2"
+      },
+      {
+        "n": 3,
+        "price": 1385,
+        "mrp": 1815,
+        "sku": "OM-50011-03-P3"
+      }
+    ],
+    "pairs_with": "soft-after-wax",
+    "images": [
+      "/products/body-buff/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Body Buff, body scrub, on an off-white background"
+    ],
+    "seo_title": "Body Buff: Body scrub | OOMPH",
+    "seo_description": "Coffee scrub that smooths rough patches and leaves skin soft before you shave or show some leg. 100 g, ₹545.",
+    "check_before_sale": "",
+    "concerns": [],
+    "sort_order": 3,
+    "accent": "#FF6A2C"
+  },
+  {
+    "name": "Happy Curls",
+    "slug": "happy-curls",
+    "sku": "OM-50012-04",
+    "old_sku": "F50012",
+    "category": "hair",
+    "subtitle": "Curl and wave serum",
+    "tagline": "Curls that listen.",
+    "description": "Smooths frizz and adds shine so waves and curls look defined, not puffy.",
+    "benefits": "Adds shape and shine to waves and curls\nSmooths frizz\nScrunch in, no brushing",
+    "for_chips": [
+      "Wavy hair",
+      "Curly hair",
+      "Frizz"
+    ],
+    "ideal_customer": "Wavy and curly hair that frizzes",
+    "how_to_use": "Two or three pumps through damp ends. Scrunch. Do not brush.",
+    "careful": "For external use only. Contains silicones and almond. Avoid the scalp.",
+    "key_ingredients": "Silicones + almond oil",
+    "top_ingredients": [
+      "20% cyclomethicone",
+      "15% dimethiconol",
+      "10% vitamin E",
+      "10% almond oil",
+      "8% octyl methoxycinnamate"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 475,
+        "mrp": 525,
+        "sku": "OM-50012-04"
+      },
+      {
+        "n": 2,
+        "price": 855,
+        "mrp": 1050,
+        "sku": "OM-50012-04-P2"
+      },
+      {
+        "n": 3,
+        "price": 1215,
+        "mrp": 1575,
+        "sku": "OM-50012-04-P3"
+      }
+    ],
+    "pairs_with": "colour-crush-shampoo",
+    "images": [
+      "/products/happy-curls/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Happy Curls, curl and wave serum, on an off-white background"
+    ],
+    "seo_title": "Happy Curls: Curl and wave serum | OOMPH",
+    "seo_description": "Smooths frizz and adds shine so waves and curls look defined, not puffy. 100 ml, ₹475.",
+    "check_before_sale": "",
+    "concerns": [],
+    "sort_order": 4,
+    "accent": "#D6A6FF"
+  },
+  {
+    "name": "Pore Blur",
+    "slug": "pore-blur",
+    "sku": "OM-50008-05",
+    "old_sku": "F50008",
+    "category": "face",
+    "subtitle": "Blurring face primer",
+    "tagline": "Blur first. Post later.",
+    "description": "A silky primer that blurs the look of pores and takes down shine. Wear it under makeup or alone.",
+    "benefits": "Blurs the look of pores\nTakes down shine\nUnder makeup or alone",
+    "for_chips": [
+      "Shiny T-zone",
+      "Visible pores",
+      "Makeup days"
+    ],
+    "ideal_customer": "Shiny T-zones and visible pores, with or without makeup",
+    "how_to_use": "Press a pea-size amount over the T-zone after moisturiser.",
+    "careful": "For external use only. Avoid the eyes. Remove with a cleanser at night.",
+    "key_ingredients": "Silicone blur + corn starch",
+    "top_ingredients": [
+      "30% cyclopentasiloxane",
+      "25% dimethicone crosspolymer",
+      "20% vinyl dimethicone crosspolymer",
+      "15% corn starch",
+      "10% skin conditioners"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "30 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50008-05"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50008-05-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50008-05-P3"
+      }
+    ],
+    "pairs_with": "t-zone-mask",
+    "images": [
+      "/products/pore-blur/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Pore Blur, blurring face primer, on an off-white background"
+    ],
+    "seo_title": "Pore Blur: Blurring face primer | OOMPH",
+    "seo_description": "A silky primer that blurs the look of pores and takes down shine. Wear it under makeup or alone. 30 ml, ₹445.",
+    "check_before_sale": "",
+    "concerns": [
+      "my-nose-shines"
+    ],
+    "sort_order": 5,
+    "accent": "#FFD95E"
+  },
+  {
+    "name": "Slick Bun Oil",
+    "slug": "slick-bun-oil",
+    "sku": "OM-50018-06",
+    "old_sku": "F50018",
+    "category": "hair",
+    "subtitle": "Slick bun oil",
+    "tagline": "Bun on. Flyaways off.",
+    "description": "A light argan oil that smooths flyaways and gives a wet-look shine.",
+    "benefits": "Smooths flyaways and baby hairs\nWet-look shine for sleek buns\nTwo drops do it",
+    "for_chips": [
+      "Sleek buns",
+      "Flyaways",
+      "Festive hair"
+    ],
+    "ideal_customer": "Sleek buns, flyaways and baby hairs",
+    "how_to_use": "Two drops on palms, smooth over a tied bun.",
+    "careful": "For external use only. Avoid the eyes.",
+    "key_ingredients": "8% argan oil + vitamin E",
+    "top_ingredients": [
+      "8% argan oil",
+      "5% vitamin E",
+      "5% vitamin C",
+      "4% diphenyl dimethicone",
+      "3% cyclopentasiloxane"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "30 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 435,
+        "mrp": 485,
+        "sku": "OM-50018-06"
+      },
+      {
+        "n": 2,
+        "price": 785,
+        "mrp": 970,
+        "sku": "OM-50018-06-P2"
+      },
+      {
+        "n": 3,
+        "price": 1105,
+        "mrp": 1455,
+        "sku": "OM-50018-06-P3"
+      }
+    ],
+    "pairs_with": "scalp-champi-oil",
+    "images": [
+      "/products/slick-bun-oil/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Slick Bun Oil, slick bun oil, on an off-white background"
+    ],
+    "seo_title": "Slick Bun Oil: Slick bun oil | OOMPH",
+    "seo_description": "A light argan oil that smooths flyaways and gives a wet-look shine. 30 ml, ₹435.",
+    "check_before_sale": "",
+    "concerns": [],
+    "sort_order": 6,
+    "accent": "#D6A6FF"
+  },
+  {
+    "name": "Soft Pits",
+    "slug": "soft-pits",
+    "sku": "OM-50016-07",
+    "old_sku": "F50016",
+    "category": "body",
+    "subtitle": "Underarm softening cream",
+    "tagline": "Arms up. No fuss.",
+    "description": "A plain, rich cream that softens shaved or waxed underarms.",
+    "benefits": "Rich, plain cream for dry underarms\nSoftens skin that is shaved or waxed often\nNot a deodorant, wear yours as usual",
+    "for_chips": [
+      "Dry underarms",
+      "After shaving",
+      "Sleeveless days"
+    ],
+    "ideal_customer": "Dry, rough underarms after shaving or waxing",
+    "how_to_use": "Apply at night on clean, dry underarms.",
+    "careful": "For external use only. Wait 24 hours after shaving or waxing. Not a deodorant.",
+    "key_ingredients": "10% glycerin",
+    "top_ingredients": [
+      "10% glycerin",
+      "8% liquid paraffin",
+      "7% cetearyl alcohol",
+      "5% cetyl alcohol",
+      "5% glyceryl stearate SE"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "50 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50016-07"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50016-07-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50016-07-P3"
+      }
+    ],
+    "pairs_with": "soft-after-wax",
+    "images": [
+      "/products/soft-pits/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Soft Pits, underarm softening cream, on an off-white background"
+    ],
+    "seo_title": "Soft Pits: Underarm softening cream | OOMPH",
+    "seo_description": "A plain, rich cream that softens shaved or waxed underarms. 50 g, ₹445.",
+    "check_before_sale": "",
+    "concerns": [],
+    "sort_order": 7,
+    "accent": "#FF6A2C"
+  },
+  {
+    "name": "Helmet Hair Fix",
+    "slug": "helmet-hair-fix",
+    "sku": "OM-50012-08",
+    "old_sku": "F50012",
+    "category": "hair",
+    "subtitle": "Post-ride smoothing serum",
+    "tagline": "Ride first. Fix later.",
+    "description": "Take off the helmet, one pump, done. Tames flat, fuzzy hair on the go.",
+    "benefits": "One pump after the ride\nTames flat, fuzzy hair\nSmall enough for a helmet bag",
+    "for_chips": [
+      "Riders",
+      "Flat hair",
+      "Office commutes"
+    ],
+    "ideal_customer": "Two-wheeler riders",
+    "how_to_use": "One pump on palms, run through dry hair.",
+    "careful": "For external use only. Contains almond. Wash hands before riding again.",
+    "key_ingredients": "Silicones + almond oil",
+    "top_ingredients": [
+      "20% cyclomethicone",
+      "15% dimethiconol",
+      "10% vitamin E",
+      "10% almond oil",
+      "8% octyl methoxycinnamate"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "30 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 395,
+        "mrp": 435,
+        "sku": "OM-50012-08"
+      },
+      {
+        "n": 2,
+        "price": 715,
+        "mrp": 870,
+        "sku": "OM-50012-08-P2"
+      },
+      {
+        "n": 3,
+        "price": 1005,
+        "mrp": 1305,
+        "sku": "OM-50012-08-P3"
+      }
+    ],
+    "pairs_with": "frizz-off",
+    "images": [
+      "/products/helmet-hair-fix/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Helmet Hair Fix, post-ride smoothing serum, on an off-white background"
+    ],
+    "seo_title": "Helmet Hair Fix: Post-ride smoothing serum | OOMPH",
+    "seo_description": "Take off the helmet, one pump, done. Tames flat, fuzzy hair on the go. 30 ml, ₹395.",
+    "check_before_sale": "",
+    "concerns": [
+      "helmet-ruined-my-hair"
+    ],
+    "sort_order": 8,
+    "accent": "#D6A6FF"
+  },
+  {
+    "name": "Soft Beard",
+    "slug": "soft-beard",
+    "sku": "OM-50004-09",
+    "old_sku": "F50004",
+    "category": "beard",
+    "subtitle": "Beard and mooch oil",
+    "tagline": "Less scratch. Same attitude.",
+    "description": "Castor, sesame and bhringraj oil in a face-friendly size. Softens a scratchy beard and adds shine.",
+    "benefits": "Castor, sesame and bhringraj oils\nSoftens a scratchy beard and mooch\nAdds shine",
+    "for_chips": [
+      "Scratchy beards",
+      "Dry skin under beard",
+      "Mooch"
+    ],
+    "ideal_customer": "Dry, itchy, scratchy beards",
+    "how_to_use": "Three drops after a shower. Work through beard to skin.",
+    "careful": "For external use only. Avoid the eyes. Test the scent first.",
+    "key_ingredients": "Castor + sesame + bhringraj",
+    "top_ingredients": [
+      "10% caprylic/capric triglyceride",
+      "10% sesame oil",
+      "10% castor oil",
+      "8% onion extract",
+      "5% bhringraj extract"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "30 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50004-09"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50004-09-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50004-09-P3"
+      }
+    ],
+    "pairs_with": "helmet-hair-fix",
+    "images": [
+      "/products/soft-beard/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Soft Beard, beard and mooch oil, on an off-white background"
+    ],
+    "seo_title": "Soft Beard: Beard and mooch oil | OOMPH",
+    "seo_description": "Castor, sesame and bhringraj oil in a face-friendly size. Softens a scratchy beard and adds shine. 30 ml, ₹445.",
+    "check_before_sale": "",
+    "concerns": [
+      "my-beard-scratches"
+    ],
+    "sort_order": 9,
+    "accent": "#BEDB72"
+  },
+  {
+    "name": "Soft Heels",
+    "slug": "soft-heels",
+    "sku": "OM-50014-10",
+    "old_sku": "F50014",
+    "category": "feet",
+    "subtitle": "Heel and foot cream",
+    "tagline": "Heels that don't snag.",
+    "description": "A thick, simple cream for heels that catch on the bedsheet.",
+    "benefits": "Thick cream for dry, catchy heels\nMade for the night, pull on socks\nSimple enough for every night",
+    "for_chips": [
+      "Dry heels",
+      "Cracked-looking heels",
+      "Bedtime"
+    ],
+    "ideal_customer": "Dry, cracked-looking heels",
+    "how_to_use": "Apply at night on clean feet. Pull on socks.",
+    "careful": "For external use only. Not for deep or bleeding cracks. People with diabetes should ask a doctor first.",
+    "key_ingredients": "Glycerin + rich emollients",
+    "top_ingredients": [
+      "10% glycerin",
+      "8% liquid paraffin",
+      "7% cetearyl alcohol",
+      "5% cetyl alcohol",
+      "5% glyceryl stearate SE"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 495,
+        "mrp": 555,
+        "sku": "OM-50014-10"
+      },
+      {
+        "n": 2,
+        "price": 895,
+        "mrp": 1110,
+        "sku": "OM-50014-10-P2"
+      },
+      {
+        "n": 3,
+        "price": 1265,
+        "mrp": 1665,
+        "sku": "OM-50014-10-P3"
+      }
+    ],
+    "pairs_with": "soft-elbows",
+    "images": [
+      "/products/soft-heels/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Soft Heels, heel and foot cream, on an off-white background"
+    ],
+    "seo_title": "Soft Heels: Heel and foot cream | OOMPH",
+    "seo_description": "A thick, simple cream for heels that catch on the bedsheet. 100 g, ₹495.",
+    "check_before_sale": "",
+    "concerns": [
+      "my-heels-snag"
+    ],
+    "sort_order": 10,
+    "accent": "#FF9BBC"
+  },
+  {
+    "name": "Tattoo Shine",
+    "slug": "tattoo-shine",
+    "sku": "OM-50006-11",
+    "old_sku": "F50006",
+    "category": "body",
+    "subtitle": "Tattoo shine lotion",
+    "tagline": "Old ink, fresh shine.",
+    "description": "Cocoa butter lotion that moisturises dry inked skin so the design looks fresh again.",
+    "benefits": "Cocoa butter lotion for healed tattoos\nMoisturises dry inked skin\nDesign looks fresh again",
+    "for_chips": [
+      "Healed tattoos",
+      "Dry skin",
+      "Dull-looking ink"
+    ],
+    "ideal_customer": "Healed tattoos that look dull",
+    "how_to_use": "Massage in daily once the tattoo has fully healed.",
+    "careful": "For external use only. Healed tattoos only. Never on new ink.",
+    "key_ingredients": "20% cocoa butter",
+    "top_ingredients": [
+      "20% cocoa butter",
+      "15% vitamin E",
+      "10% honey extract",
+      "10% glycerin",
+      "8% geranium oil"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 525,
+        "mrp": 585,
+        "sku": "OM-50006-11"
+      },
+      {
+        "n": 2,
+        "price": 945,
+        "mrp": 1170,
+        "sku": "OM-50006-11-P2"
+      },
+      {
+        "n": 3,
+        "price": 1335,
+        "mrp": 1755,
+        "sku": "OM-50006-11-P3"
+      }
+    ],
+    "pairs_with": "soft-elbows",
+    "images": [
+      "/products/tattoo-shine/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Tattoo Shine, tattoo shine lotion, on an off-white background"
+    ],
+    "seo_title": "Tattoo Shine: Tattoo shine lotion | OOMPH",
+    "seo_description": "Cocoa butter lotion that moisturises dry inked skin so the design looks fresh again. 100 ml, ₹525.",
+    "check_before_sale": "8% geranium oil: needs a skin-safety check before sale",
+    "concerns": [],
+    "sort_order": 11,
+    "accent": "#FF6A2C"
+  },
+  {
+    "name": "T-Zone Mask",
+    "slug": "t-zone-mask",
+    "sku": "OM-50015-12",
+    "old_sku": "F50015",
+    "category": "face",
+    "subtitle": "T-zone mask",
+    "tagline": "Nose, chin, forehead. Done.",
+    "description": "A charcoal mask made for the T-zone, not the whole face.",
+    "benefits": "Charcoal mask for nose, chin and forehead\nLifts oil where you get oily\nDone in 10 minutes",
+    "for_chips": [
+      "Oily nose",
+      "Oily forehead",
+      "Combination skin"
+    ],
+    "ideal_customer": "Oily nose, chin and forehead",
+    "how_to_use": "Thin layer on nose, chin and forehead. Ten minutes. Rinse.",
+    "careful": "For external use only. Avoid the eyes. Patch-test first.",
+    "key_ingredients": "10% activated charcoal",
+    "top_ingredients": [
+      "10% activated charcoal",
+      "8% aloe extract",
+      "7% sodium hyaluronate",
+      "5% panthenol",
+      "5% trehalose"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "50 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50015-12"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50015-12-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50015-12-P3"
+      }
+    ],
+    "pairs_with": "pore-blur",
+    "images": [
+      "/products/t-zone-mask/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH T-Zone Mask, t-zone mask, on an off-white background"
+    ],
+    "seo_title": "T-Zone Mask: T-zone mask | OOMPH",
+    "seo_description": "A charcoal mask made for the T-zone, not the whole face. 50 g, ₹445.",
+    "check_before_sale": "",
+    "concerns": [],
+    "sort_order": 12,
+    "accent": "#FFD95E"
+  },
+  {
+    "name": "Back Sweat Off",
+    "slug": "back-sweat-off",
+    "sku": "OM-50020-13",
+    "old_sku": "F50020",
+    "category": "body",
+    "subtitle": "Back and chest shower gel",
+    "tagline": "Your back wants a word.",
+    "description": "A minty tea tree gel for the post-gym shower. Your back will feel properly clean.",
+    "benefits": "Minty tea tree shower gel\nFor backs and chests after the gym\nBig 200 ml pump",
+    "for_chips": [
+      "Gym days",
+      "Sweaty backs",
+      "Summer"
+    ],
+    "ideal_customer": "Sweaty backs, gym-goers",
+    "how_to_use": "Lather on wet skin with a long brush. Rinse well.",
+    "careful": "For external use only. Avoid the eyes. Patch-test first. Not for intimate areas or children.",
+    "key_ingredients": "Tea tree + aloe",
+    "top_ingredients": [
+      "10% aloe juice",
+      "8% tea tree oil",
+      "7% peppermint oil",
+      "5% coconut oil",
+      "5% jojoba oil"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "200 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 465,
+        "mrp": 515,
+        "sku": "OM-50020-13"
+      },
+      {
+        "n": 2,
+        "price": 835,
+        "mrp": 1030,
+        "sku": "OM-50020-13-P2"
+      },
+      {
+        "n": 3,
+        "price": 1185,
+        "mrp": 1545,
+        "sku": "OM-50020-13-P3"
+      }
+    ],
+    "pairs_with": "back-facial",
+    "images": [
+      "/products/back-sweat-off/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Back Sweat Off, back and chest shower gel, on an off-white background"
+    ],
+    "seo_title": "Back Sweat Off: Back and chest shower gel | OOMPH",
+    "seo_description": "A minty tea tree gel for the post-gym shower. Your back will feel properly clean. 200 ml, ₹465.",
+    "check_before_sale": "tea tree and peppermint level: needs a skin-safety check before sale",
+    "concerns": [
+      "my-back-sweats"
+    ],
+    "sort_order": 13,
+    "accent": "#FF6A2C"
+  },
+  {
+    "name": "Scalp Champi Oil",
+    "slug": "scalp-champi-oil",
+    "sku": "OM-50004-14",
+    "old_sku": "F50004",
+    "category": "hair",
+    "subtitle": "Pre-wash scalp oil",
+    "tagline": "Sunday, sorted.",
+    "description": "Sesame, castor, onion and bhringraj oil for a proper Sunday champi.",
+    "benefits": "Sesame, castor, onion and bhringraj oils\nFor a proper Sunday champi\nLeave 30 to 60 minutes, then shampoo",
+    "for_chips": [
+      "Dry scalp",
+      "Sunday oiling",
+      "Long hair"
+    ],
+    "ideal_customer": "Sunday oiling, dry scalp",
+    "how_to_use": "Massage into scalp. Leave 30 to 60 minutes. Shampoo out.",
+    "careful": "For external use only. Avoid the eyes. Patch-test first. Has an onion scent.",
+    "key_ingredients": "Onion + bhringraj + castor",
+    "top_ingredients": [
+      "10% caprylic/capric triglyceride",
+      "10% sesame oil",
+      "10% castor oil",
+      "8% onion extract",
+      "5% bhringraj extract"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 545,
+        "mrp": 605,
+        "sku": "OM-50004-14"
+      },
+      {
+        "n": 2,
+        "price": 985,
+        "mrp": 1210,
+        "sku": "OM-50004-14-P2"
+      },
+      {
+        "n": 3,
+        "price": 1385,
+        "mrp": 1815,
+        "sku": "OM-50004-14-P3"
+      }
+    ],
+    "pairs_with": "colour-crush-shampoo",
+    "images": [
+      "/products/scalp-champi-oil/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Scalp Champi Oil, pre-wash scalp oil, on an off-white background"
+    ],
+    "seo_title": "Scalp Champi Oil: Pre-wash scalp oil | OOMPH",
+    "seo_description": "Sesame, castor, onion and bhringraj oil for a proper Sunday champi. 100 ml, ₹545.",
+    "check_before_sale": "",
+    "concerns": [],
+    "sort_order": 14,
+    "accent": "#D6A6FF"
+  },
+  {
+    "name": "Vitamin C Glow",
+    "slug": "vitamin-c-glow",
+    "sku": "OM-50002-15",
+    "old_sku": "F50002",
+    "category": "face",
+    "subtitle": "Vitamin C serum",
+    "tagline": "Good lighting, bottled.",
+    "description": "Vitamin C, vitamin E and caffeine for fresher-looking skin.",
+    "benefits": "10% vitamin C with vitamin E\nFor fresher-looking skin\nFollow with sunscreen",
+    "for_chips": [
+      "Dull-looking skin",
+      "Mornings",
+      "Layering"
+    ],
+    "ideal_customer": "Dull-looking skin",
+    "how_to_use": "Three pumps on dry skin in the morning, then sunscreen.",
+    "careful": "For external use only. Avoid the eyes. Use sunscreen. Store away from sunlight.",
+    "key_ingredients": "10% vitamin C + 3% caffeine",
+    "top_ingredients": [
+      "10% vitamin C (L-ascorbic acid)",
+      "5% vitamin E",
+      "5% glycerin",
+      "3% caffeine",
+      "2% sodium hyaluronate"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "30 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 525,
+        "mrp": 585,
+        "sku": "OM-50002-15"
+      },
+      {
+        "n": 2,
+        "price": 945,
+        "mrp": 1170,
+        "sku": "OM-50002-15-P2"
+      },
+      {
+        "n": 3,
+        "price": 1335,
+        "mrp": 1755,
+        "sku": "OM-50002-15-P3"
+      }
+    ],
+    "pairs_with": "pore-blur",
+    "images": [
+      "/products/vitamin-c-glow/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Vitamin C Glow, vitamin c serum, on an off-white background"
+    ],
+    "seo_title": "Vitamin C Glow: Vitamin C serum | OOMPH",
+    "seo_description": "Vitamin C, vitamin E and caffeine for fresher-looking skin. 30 ml, ₹525.",
+    "check_before_sale": "needs a stability report",
+    "concerns": [],
+    "sort_order": 15,
+    "accent": "#FFD95E"
+  },
+  {
+    "name": "Charcoal Smile",
+    "slug": "charcoal-smile",
+    "sku": "OM-50017-16",
+    "old_sku": "F50017",
+    "category": "face",
+    "subtitle": "Charcoal tooth powder",
+    "tagline": "Chai happens.",
+    "description": "A minty charcoal powder that polishes away surface stains from chai, coffee and paan.",
+    "benefits": "Polishes away surface stains\nFor chai, coffee and paan people\nTwice a week, not daily",
+    "for_chips": [
+      "Chai drinkers",
+      "Coffee drinkers",
+      "Smiles"
+    ],
+    "ideal_customer": "Chai, coffee and paan stains",
+    "how_to_use": "Wet brush, dip, brush gently for a minute. Twice a week, not daily.",
+    "careful": "No fluoride listed: keep using your normal toothpaste. Not for sensitive teeth.",
+    "key_ingredients": "15% activated charcoal",
+    "top_ingredients": [
+      "15% activated charcoal",
+      "10% calcium carbonate",
+      "8% sorbitol",
+      "5% spearmint flavour",
+      "5% stevia"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "50 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 395,
+        "mrp": 435,
+        "sku": "OM-50017-16"
+      },
+      {
+        "n": 2,
+        "price": 715,
+        "mrp": 870,
+        "sku": "OM-50017-16-P2"
+      },
+      {
+        "n": 3,
+        "price": 1005,
+        "mrp": 1305,
+        "sku": "OM-50017-16-P3"
+      }
+    ],
+    "pairs_with": "t-zone-mask",
+    "images": [
+      "/products/charcoal-smile/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Charcoal Smile, charcoal tooth powder, on an off-white background"
+    ],
+    "seo_title": "Charcoal Smile: Charcoal tooth powder | OOMPH",
+    "seo_description": "A minty charcoal powder that polishes away surface stains from chai, coffee and paan. 50 g, ₹395.",
+    "check_before_sale": "needs an abrasiveness test; never say whitening",
+    "concerns": [
+      "chai-stained-my-teeth"
+    ],
+    "sort_order": 16,
+    "accent": "#FFD95E"
+  },
+  {
+    "name": "Frizz Off",
+    "slug": "frizz-off",
+    "sku": "OM-50012-17",
+    "old_sku": "F50012",
+    "category": "hair",
+    "subtitle": "Monsoon frizz serum",
+    "tagline": "Monsoon who?",
+    "description": "A light serum for the day the weather picks a fight with your hair.",
+    "benefits": "Light serum for humid days\nSmooths frizz on damp or dry hair\nBig 100 ml bottle",
+    "for_chips": [
+      "Monsoon",
+      "Humidity",
+      "Frizz"
+    ],
+    "ideal_customer": "Humidity, monsoon hair",
+    "how_to_use": "Two pumps on damp or dry lengths.",
+    "careful": "For external use only. Contains almond. Avoid the scalp.",
+    "key_ingredients": "Silicones + vitamin E",
+    "top_ingredients": [
+      "20% cyclomethicone",
+      "15% dimethiconol",
+      "10% vitamin E",
+      "10% almond oil",
+      "8% octyl methoxycinnamate"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 475,
+        "mrp": 525,
+        "sku": "OM-50012-17"
+      },
+      {
+        "n": 2,
+        "price": 855,
+        "mrp": 1050,
+        "sku": "OM-50012-17-P2"
+      },
+      {
+        "n": 3,
+        "price": 1215,
+        "mrp": 1575,
+        "sku": "OM-50012-17-P3"
+      }
+    ],
+    "pairs_with": "happy-curls",
+    "images": [
+      "/products/frizz-off/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Frizz Off, monsoon frizz serum, on an off-white background"
+    ],
+    "seo_title": "Frizz Off: Monsoon frizz serum | OOMPH",
+    "seo_description": "A light serum for the day the weather picks a fight with your hair. 100 ml, ₹475.",
+    "check_before_sale": "",
+    "concerns": [
+      "my-hair-hates-rain"
+    ],
+    "sort_order": 17,
+    "accent": "#D6A6FF"
+  },
+  {
+    "name": "Soft Elbows",
+    "slug": "soft-elbows",
+    "sku": "OM-50009-18",
+    "old_sku": "F50009",
+    "category": "body",
+    "subtitle": "Elbow and knee cream",
+    "tagline": "Elbows, meet smooth.",
+    "description": "An overnight AHA cream that smooths thick, rough patches.",
+    "benefits": "Overnight AHA cream for elbows and knees\nSmooths thick, rough patches\nStart with twice a week",
+    "for_chips": [
+      "Rough elbows",
+      "Rough knees",
+      "Dry patches"
+    ],
+    "ideal_customer": "Rough elbows, knees and heels",
+    "how_to_use": "Thin layer at night, twice a week to start.",
+    "careful": "For external use only. Use sunscreen by day. Not with other acids or on broken skin.",
+    "key_ingredients": "10% glycolic acid",
+    "top_ingredients": [
+      "10% glycolic acid",
+      "8% green tea extract",
+      "7% avocado oil",
+      "5% algae extract",
+      "5% hyaluronic acid"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "50 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50009-18"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50009-18-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50009-18-P3"
+      }
+    ],
+    "pairs_with": "body-buff",
+    "images": [
+      "/products/soft-elbows/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Soft Elbows, elbow and knee cream, on an off-white background"
+    ],
+    "seo_title": "Soft Elbows: Elbow and knee cream | OOMPH",
+    "seo_description": "An overnight AHA cream that smooths thick, rough patches. 50 g, ₹445.",
+    "check_before_sale": "10% glycolic acid: needs pH and patch-test report",
+    "concerns": [],
+    "sort_order": 18,
+    "accent": "#FF6A2C"
+  },
+  {
+    "name": "Soft After Wax",
+    "slug": "soft-after-wax",
+    "sku": "OM-50014-19",
+    "old_sku": "F50014",
+    "category": "body",
+    "subtitle": "After-wax cream",
+    "tagline": "Day-after softness.",
+    "description": "A simple cream for the day after waxing, when skin feels tight.",
+    "benefits": "For the day after waxing\nMoisturises tight-feeling skin\nPlain and simple",
+    "for_chips": [
+      "After waxing",
+      "Tight skin",
+      "Legs and arms"
+    ],
+    "ideal_customer": "Tight, dry skin after waxing",
+    "how_to_use": "Smooth on 24 hours after waxing, then daily.",
+    "careful": "For external use only. Not for broken or burning skin.",
+    "key_ingredients": "10% glycerin",
+    "top_ingredients": [
+      "10% glycerin",
+      "8% liquid paraffin",
+      "7% cetearyl alcohol",
+      "5% cetyl alcohol",
+      "5% glyceryl stearate SE"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "50 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50014-19"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50014-19-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50014-19-P3"
+      }
+    ],
+    "pairs_with": "body-buff",
+    "images": [
+      "/products/soft-after-wax/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Soft After Wax, after-wax cream, on an off-white background"
+    ],
+    "seo_title": "Soft After Wax: After-wax cream | OOMPH",
+    "seo_description": "A simple cream for the day after waxing, when skin feels tight. 50 g, ₹445.",
+    "check_before_sale": "",
+    "concerns": [],
+    "sort_order": 19,
+    "accent": "#FF6A2C"
+  },
+  {
+    "name": "Colour Crush Shampoo",
+    "slug": "colour-crush-shampoo",
+    "sku": "OM-50013-20",
+    "old_sku": "F50013",
+    "category": "hair",
+    "subtitle": "Shampoo for coloured hair",
+    "tagline": "For hair with a history.",
+    "description": "A softening keratin shampoo for hair that has been dyed, bleached and loved.",
+    "benefits": "Softening shampoo with 10% keratin\nFor dyed, bleached and highlighted hair\nNot a purple toning shampoo",
+    "for_chips": [
+      "Coloured hair",
+      "Highlights",
+      "Bleached hair"
+    ],
+    "ideal_customer": "Coloured, highlighted and bleached hair",
+    "how_to_use": "Wash two or three times a week in cool water.",
+    "careful": "For external use only. Avoid the eyes. Not a purple toning shampoo.",
+    "key_ingredients": "10% keratin + argan oil",
+    "top_ingredients": [
+      "10% hydrolysed keratin",
+      "5% lanolin derivative",
+      "5% polyquaternium-7",
+      "5% argan oil",
+      "3% sodium benzoate"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "200 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 465,
+        "mrp": 515,
+        "sku": "OM-50013-20"
+      },
+      {
+        "n": 2,
+        "price": 835,
+        "mrp": 1030,
+        "sku": "OM-50013-20-P2"
+      },
+      {
+        "n": 3,
+        "price": 1185,
+        "mrp": 1545,
+        "sku": "OM-50013-20-P3"
+      }
+    ],
+    "pairs_with": "happy-curls",
+    "images": [
+      "/products/colour-crush-shampoo/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Colour Crush Shampoo, shampoo for coloured hair, on an off-white background"
+    ],
+    "seo_title": "Colour Crush Shampoo: Shampoo for coloured hair | OOMPH",
+    "seo_description": "A softening keratin shampoo for hair that has been dyed, bleached and loved. 200 ml, ₹465.",
+    "check_before_sale": "3% sodium benzoate: maker must confirm it is within the limit",
+    "concerns": [],
+    "sort_order": 20,
+    "accent": "#D6A6FF"
+  }
 ]

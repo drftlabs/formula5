@@ -1,0 +1,21 @@
+-- Show only the first product image until the others are added. Safe to re-run.
+update public.products set images=array['/products/back-facial/1.jpg'], image_alt=array['OOMPH Back Facial, back and chest mask, on an off-white background'] where slug='back-facial';
+update public.products set images=array['/products/chafe-off/1.jpg'], image_alt=array['OOMPH Chafe Off, anti-chafe lotion, on an off-white background'] where slug='chafe-off';
+update public.products set images=array['/products/body-buff/1.jpg'], image_alt=array['OOMPH Body Buff, body scrub, on an off-white background'] where slug='body-buff';
+update public.products set images=array['/products/happy-curls/1.jpg'], image_alt=array['OOMPH Happy Curls, curl and wave serum, on an off-white background'] where slug='happy-curls';
+update public.products set images=array['/products/pore-blur/1.jpg'], image_alt=array['OOMPH Pore Blur, blurring face primer, on an off-white background'] where slug='pore-blur';
+update public.products set images=array['/products/slick-bun-oil/1.jpg'], image_alt=array['OOMPH Slick Bun Oil, slick bun oil, on an off-white background'] where slug='slick-bun-oil';
+update public.products set images=array['/products/soft-pits/1.jpg'], image_alt=array['OOMPH Soft Pits, underarm softening cream, on an off-white background'] where slug='soft-pits';
+update public.products set images=array['/products/helmet-hair-fix/1.jpg'], image_alt=array['OOMPH Helmet Hair Fix, post-ride smoothing serum, on an off-white background'] where slug='helmet-hair-fix';
+update public.products set images=array['/products/soft-beard/1.jpg'], image_alt=array['OOMPH Soft Beard, beard and mooch oil, on an off-white background'] where slug='soft-beard';
+update public.products set images=array['/products/soft-heels/1.jpg'], image_alt=array['OOMPH Soft Heels, heel and foot cream, on an off-white background'] where slug='soft-heels';
+update public.products set images=array['/products/tattoo-shine/1.jpg'], image_alt=array['OOMPH Tattoo Shine, tattoo shine lotion, on an off-white background'] where slug='tattoo-shine';
+update public.products set images=array['/products/t-zone-mask/1.jpg'], image_alt=array['OOMPH T-Zone Mask, t-zone mask, on an off-white background'] where slug='t-zone-mask';
+update public.products set images=array['/products/back-sweat-off/1.jpg'], image_alt=array['OOMPH Back Sweat Off, back and chest shower gel, on an off-white background'] where slug='back-sweat-off';
+update public.products set images=array['/products/scalp-champi-oil/1.jpg'], image_alt=array['OOMPH Scalp Champi Oil, pre-wash scalp oil, on an off-white background'] where slug='scalp-champi-oil';
+update public.products set images=array['/products/vitamin-c-glow/1.jpg'], image_alt=array['OOMPH Vitamin C Glow, vitamin c serum, on an off-white background'] where slug='vitamin-c-glow';
+update public.products set images=array['/products/charcoal-smile/1.jpg'], image_alt=array['OOMPH Charcoal Smile, charcoal tooth powder, on an off-white background'] where slug='charcoal-smile';
+update public.products set images=array['/products/frizz-off/1.jpg'], image_alt=array['OOMPH Frizz Off, monsoon frizz serum, on an off-white background'] where slug='frizz-off';
+update public.products set images=array['/products/soft-elbows/1.jpg'], image_alt=array['OOMPH Soft Elbows, elbow and knee cream, on an off-white background'] where slug='soft-elbows';
+update public.products set images=array['/products/soft-after-wax/1.jpg'], image_alt=array['OOMPH Soft After Wax, after-wax cream, on an off-white background'] where slug='soft-after-wax';
+update public.products set images=array['/products/colour-crush-shampoo/1.jpg'], image_alt=array['OOMPH Colour Crush Shampoo, shampoo for coloured hair, on an off-white background'] where slug='colour-crush-shampoo';
