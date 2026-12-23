@@ -22,6 +22,14 @@ const Slide = ({ s, product, k, big, active, alt, pills }) => (
 export default function PdpGallery({ images = [], product, alts = [], pills = [] }) {
   const ref = useRef(), z = useRef({ s: 1, x: 0, y: 0, d0: 0, s0: 1, px: 0, py: 0 }), last = useRef(0);
   const touch = () => { last.current = Date.now(); };
+  const hold = useRef({ t: 0, x: 0, y: 0, el: null });
+  const holdEnd = () => { const h = hold.current; clearTimeout(h.t); if (h.el) { h.el.classList.remove("holdzoom"); h.el = null; setZoomed(false); } };
+  const holdStart = (e) => {
+    touch(); const h = hold.current; holdEnd(); h.x = e.clientX; h.y = e.clientY;
+    const slide = e.target.closest?.(".pg-slide"), img = slide?.querySelector("img"); if (!img || z.current.s > 1) return;
+    h.t = setTimeout(() => { const r = img.getBoundingClientRect(); img.style.transformOrigin = `${((h.x - r.left) / r.width) * 100}% ${((h.y - r.top) / r.height) * 100}%`; img.classList.add("holdzoom"); h.el = img; setZoomed(true); }, 380);
+  };
+  const holdMove = (e) => { const h = hold.current; if (Math.hypot(e.clientX - h.x, e.clientY - h.y) > 10) { if (!h.el) clearTimeout(h.t); } if (h.el) { const r = h.el.getBoundingClientRect(); h.el.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; } };
   const [i, setI] = useState(0), [zoomed, setZoomed] = useState(false), [box, setBox] = useState(false), [hover, setHover] = useState(false);
   const slides = images.length ? images.map((src) => ({ src: isVideo(src) ? src : opt(src, 1080), raw: src })) : [{ art: "ph" }];
   const n = slides.length;
@@ -78,7 +86,7 @@ export default function PdpGallery({ images = [], product, alts = [], pills = []
   return (
     <div className="pg" role="region" aria-roledescription="carousel" aria-label="Product images" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <div className="pg-main">
-        <div className={"pg-track" + (zoomed ? " zoomed" : "")} ref={ref} onScroll={upd} tabIndex={0} onKeyDown={key} onPointerDown={() => { touch(); }}>
+        <div className={"pg-track" + (zoomed ? " zoomed" : "")} ref={ref} onScroll={upd} tabIndex={0} onKeyDown={key} onPointerDown={holdStart} onPointerMove={holdMove} onPointerUp={holdEnd} onPointerCancel={holdEnd} onPointerLeave={holdEnd}>
           {slides.map((s, k) => <div className="pg-slide" key={k} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`}><Slide s={s} product={product} k={k} active={k === i} alt={alts[k]} pills={pills} /></div>)}
         </div>
         <button className="pg-zoom" aria-label="Open photos full screen" onClick={() => { touch(); setBox(true); }}><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2M11 8v6M8 11h6" /></svg></button>

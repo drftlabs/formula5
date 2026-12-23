@@ -12,7 +12,9 @@ const nextConfig = {
   poweredByHeader: false,
   // www / non-www redirect is handled in Vercel > Domains, not here (a second redirect here caused a loop).
   async headers() {
+    const longCache = { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" };
     return [
+      ...["products", "combos", "banners", "hero", "brand"].map((d) => ({ source: `/${d}/:path*`, headers: [longCache] })),
       {
         source: "/(.*)",
         headers: [

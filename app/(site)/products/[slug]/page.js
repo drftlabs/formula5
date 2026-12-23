@@ -1,4 +1,7 @@
 import { PRODUCT_STATS } from "@/lib/productStats";
+import CountUp from "@/components/CountUp";
+import BeforeAfter from "@/components/BeforeAfter";
+import { BEFORE_AFTER } from "@/lib/beforeAfter";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, getProducts, sortBundles, getCategories, getSettings, packsOf, getProductReviews, topReviews } from "@/lib/data";
@@ -98,7 +101,7 @@ export default async function ProductPage({ params, searchParams }) {
       <div className="om-wrap om-pd-grid">
         <div className="om-pd-media"><PdpGallery images={p.images || []} product={p} alts={p.image_alt || []} pills={[]} /></div>
         <div className="om-pd-info">
-          {bought > 0 && <p className="om-bought"><i aria-hidden="true" />{bought.toLocaleString("en-IN")}+ bought this week</p>}
+          {bought > 0 && <p className="om-bought"><i aria-hidden="true" /><CountUp text={bought.toLocaleString("en-IN") + "+"} /> bought this week</p>}
           <h1 className="om-pdname">{short}</h1>
           {p.subtitle && <p className="om-pdsub">{p.subtitle}</p>}
           {p.use_case && <p className="om-use om-use-pd">{p.use_case}</p>}
@@ -118,7 +121,8 @@ export default async function ProductPage({ params, searchParams }) {
           <ul className="om-claims" aria-label="Our promise">{[["Vegan", "M12 21c-5-3-8-7-8-12 4 0 7 1 8 4 1-3 4-4 8-4 0 5-3 9-8 12z"], ["Cruelty free", "M4 14c3-6 8-8 16-8-1 8-5 13-12 13M4 20c2-4 5-7 9-9"], ["Lab tested", "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"]].map(([t, d]) => <li key={t}><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></i><span>{t}</span></li>)}</ul>
         </div>
       </div>
-      {statRows.length > 0 && <section className="om-sec om-stats"><div className="om-wrap"><h2 className="om-h2">{(settings.stats_title || "The numbers").split(" ").slice(0, -1).join(" ")} <em>{(settings.stats_title || "The numbers").split(" ").slice(-1)[0]}</em></h2><ul className="om-stat-row">{statRows.map(([n, t]) => <li key={n + t}><b>{n}</b><span>{t}</span></li>)}</ul>{settings.stats_note && !/test figures/i.test(settings.stats_note) && <p className="om-stat-note">{settings.stats_note}</p>}</div></section>}
+      {BEFORE_AFTER[p.slug] && <BeforeAfter {...BEFORE_AFTER[p.slug]} />}
+      {statRows.length > 0 && <section className="om-sec om-stats"><div className="om-wrap"><h2 className="om-h2">{(settings.stats_title || "The numbers").split(" ").slice(0, -1).join(" ")} <em>{(settings.stats_title || "The numbers").split(" ").slice(-1)[0]}</em></h2><ul className="om-stat-row">{statRows.map(([n, t]) => <li key={n + t}><CountUp as="b" text={n} /><span>{t}</span></li>)}</ul>{settings.stats_note && !/test figures/i.test(settings.stats_note) && <p className="om-stat-note">{settings.stats_note}</p>}</div></section>}
       <div className="om-mqband" aria-hidden="true"><div className="om-mq">{[0, 1, 2].map((k) => <ul key={k} className="om-mq-row">{["vegan", "cruelty free", "lab tested", "key ingredients on the front", "full list on the back", "cash on delivery"].map((t) => <li key={t}>{t}<i /></li>)}</ul>)}</div></div>
       {together.length > 0 ? <Reveal as="section" className="om-sec om-combos" id="combos" aria-label="Goes together in"><div className="om-wrap"><h2 className="om-h2">Goes together in</h2><ProductGrid products={together} /></div></Reveal> : <section className="om-combos" id="combos" aria-hidden="true" />}
       {rv.count > 0 && <Reviews data={rv} name={short} slug={p.slug} top={topReviews(rv.list)} />}

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 // Home banner slider. Pictures carry no text: headings and buttons are HTML on top so they stay sharp and readable.
 const SLIDES = [
   { id: "everything", h: "The bits you forgot, sorted.", p: "Skin and hair care for body, hair, face, beard and feet. One job per product.", alt: "Six OOMPH products on an orange set",
-    cta: [["Shop by category", "/#ranges", false], ["Find my fix", "/#problems", true]] },
+    cta: [["Shop by category", "/#ranges", false], ["Find my fix", "/find-my-fix", true]] },
   { id: "hair", h: "Hair that behaves.", p: "For curls, buns, colour and Sunday champi.", alt: "OOMPH hair range on a lilac set",
     cta: [["Shop hair", "/categories/hair", false]] },
   { id: "pack-of-3", h: "Three is cheaper.", p: "Pick a pack of 3 and save 15%.", alt: "Three tubs of OOMPH Back Facial stacked on a peach set",
@@ -20,6 +20,11 @@ export default function HeroSlider() {
     const on = () => setI(Math.round(el.scrollLeft / (el.clientWidth || 1)));
     el.addEventListener("scroll", on, { passive: true });
     return () => el.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => {
+    const el = box.current?.parentElement; if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let f = 0; const on = () => { cancelAnimationFrame(f); f = requestAnimationFrame(() => el.style.setProperty("--hy", Math.min(70, Math.max(0, scrollY) * 0.1).toFixed(1))); };
+    addEventListener("scroll", on, { passive: true }); return () => { removeEventListener("scroll", on); cancelAnimationFrame(f); };
   }, []);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

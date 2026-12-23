@@ -4,6 +4,22 @@ import Link from "next/link";
 import { useShop } from "./ShopProvider";
 import { inr, pctOff, packName } from "@/lib/format";
 import { Stars } from "./Star";
+import NotifyMe from "./NotifyMe";
+
+// Flies a copy of the product picture into the bag icon.
+function fly() {
+  try {
+    const bag = document.querySelector("[data-bag]"); if (!bag || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const imgs = [...document.querySelectorAll(".pg-track .pg-slide img")]; const src = imgs.find((i) => { const r = i.getBoundingClientRect(); return r.width > 0 && r.right > 0 && r.left < innerWidth; }) || imgs[0]; if (!src) return;
+    const a = src.getBoundingClientRect(), b = bag.getBoundingClientRect(), s = 96;
+    const c = document.createElement("img"); c.src = src.currentSrc || src.src; c.alt = ""; c.className = "om-fly";
+    c.style.cssText = `position:fixed;z-index:9999;left:${a.left + a.width / 2 - s / 2}px;top:${Math.max(70, a.top + a.height / 2 - s / 2)}px;width:${s}px;height:${s}px;border-radius:18px;object-fit:cover;pointer-events:none;box-shadow:0 0 0 3px #FF6A2C`;
+    document.body.appendChild(c);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - Math.max(70, a.top + a.height / 2 - s / 2) - s / 2;
+    const an = c.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${dx * 0.55}px,${dy * 0.35 - 40}px) scale(.8)`, opacity: 1, offset: 0.5 }, { transform: `translate(${dx}px,${dy}px) scale(.12)`, opacity: .2 }], { duration: 760, easing: "cubic-bezier(.5,0,.3,1)" });
+    an.onfinish = () => c.remove();
+  } catch {}
+}
 
 // Pack picker (Pack of 3 first, Pack of 1 selected unless the link says ?pack=2 or ?pack=3), Add to cart, Buy now,
 // and a sticky bar on phones that appears once the Add to cart button has scrolled away.
@@ -20,13 +36,13 @@ export default function PdpBuy({ p, packs, sold, rating, chips = [], keyIng = ""
   const k = packs[i], off = pctOff(k.price, k.mrp), one = packs.find((x) => x.n === 1) || packs[0];
   const order = [...packs].sort((a, b) => a.n - b.n);
   const line = () => ({ ...p, price: k.price });
-  const addBag = () => { add(line(), String(k.n), 1, false); setJust(true); setTimeout(() => setJust(false), 1600); };
+  const addBag = () => { fly(); add(line(), String(k.n), 1, false); setJust(true); setTimeout(() => setJust(false), 1600); };
   const buyNow = () => { add(line(), String(k.n), 1, true); setQc(true); };
   const save = (x) => Math.max(0, one.price * x.n - x.price);
   return (
     <div className="om-buy">
       {rating?.count > 0 && <a className="om-rate" href="#reviews" aria-label={`Rated ${rating.avg} out of 5 from ${rating.count} reviews`}><Stars value={rating.avg} /><b>{rating.avg.toFixed(1)}</b><small>({rating.count} {rating.count === 1 ? "review" : "reviews"})</small></a>}
-      <div className="om-pdprice"><b>{inr(k.price)}</b>{k.mrp > k.price && <s>{inr(k.mrp)}</s>}{bundle && k.mrp > k.price && <small className="om-sep">if bought separately</small>}{!bundle && off > 0 && <em>{off}% off</em>}<small>Inclusive of all taxes</small></div>
+      <div className="om-pdprice"><b key={"p" + k.n} className="om-pop">{inr(k.price)}</b>{k.mrp > k.price && <s>{inr(k.mrp)}</s>}{bundle && k.mrp > k.price && <small className="om-sep">if bought separately</small>}{!bundle && off > 0 && <em>{off}% off</em>}<small>Inclusive of all taxes</small></div>
       {packs.length > 1 && <h3 className="om-sech">Select pack</h3>}
       {packs.length > 1 && <div className="om-packs" role="radiogroup" aria-label="Choose a pack">
         {order.map((x) => {
@@ -52,6 +68,7 @@ export default function PdpBuy({ p, packs, sold, rating, chips = [], keyIng = ""
         <button className="btn om-add" disabled={sold} onClick={addBag}>{sold ? "Sold out" : just ? "Added" : `Add to cart, ${inr(k.price)}`}</button>
         {!sold && <button className="btn alt om-now" onClick={buyNow}>Buy now</button>}
       </div>
+      {sold && <NotifyMe slug={p.slug} name={short} />}
       {!sold && <div className="om-sticky show" role="region" aria-label="Buy">
         <div className="om-st-info">
           <b className="om-st-name">{short}</b>
@@ -61,7 +78,7 @@ export default function PdpBuy({ p, packs, sold, rating, chips = [], keyIng = ""
             </select>
           ) : <span className="om-st-one">{inr(k.price)}</span>}
         </div>
-        <button className="btn om-buy" onClick={buyNow}>Buy now <i aria-hidden="true">·</i> {inr(k.price)}</button>
+        <button className="btn om-buy" onClick={buyNow}>Buy now <i aria-hidden="true">·</i> <span key={"s" + k.n} className="om-flip">{inr(k.price)}</span></button>
       </div>}
     </div>
   );

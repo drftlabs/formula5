@@ -26,6 +26,7 @@ export default function Footer({ settings, categories = [] }) {
             )}
           </div>
         </div>
+        <ul className="om-pay" aria-label="Payment options"><li>UPI</li><li>Cards</li><li>Net banking</li><li>Wallets</li><li>Cash on delivery</li></ul>
         <div className="om-foot-bot">
           <div>© {new Date().getFullYear()} {settings.business_name || "OOMPH"}. All rights reserved.{co ? " " + co + "." : ""}{settings.gst_number ? " GST " + settings.gst_number + "." : ""}</div>
           <div>{settings.contact_email && <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a>}{settings.contact_email && settings.contact_phone ? " · " : ""}{settings.contact_phone}{(settings.contact_email || settings.contact_phone) ? " · " : ""}UPI, cards, netbanking and cash on delivery · India · ₹</div>

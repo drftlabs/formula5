@@ -6,6 +6,7 @@ import MetaPixel from "@/components/MetaPixel";
 import Analytics from "@/components/Analytics";
 import Ticker from "@/components/Ticker";
 import Footer from "@/components/Footer";
+import ReturnStrip from "@/components/ReturnStrip";
 import CartDrawer from "@/components/CartDrawer";
 import QuickCheckout from "@/components/QuickCheckout";
 import TrackModal from "@/components/TrackModal";
@@ -27,6 +28,7 @@ export default async function SiteLayout({ children }) {
       <Ticker items={settings.ticker} freeMin={settings.free_shipping_min} />
       <Header categories={categories} />
       <main id="main">{children}</main>
+      <ReturnStrip freeMin={settings.free_shipping_min} />
       <Footer settings={settings} categories={categories} />
       <CartDrawer />
       <QuickCheckout />

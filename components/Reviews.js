@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "./Reveal";
 import ReviewCard from "./ReviewCard";
 import { Star } from "./Star";
 // d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : "";
@@ -7,7 +8,7 @@ export default function Reviews({ data, name, slug, top = [] }) {
   const { list, count, avg } = data;
   const dist = [5, 4, 3, 2, 1].map((n) => [n, list.filter((r) => r.rating === n).length]);
   return (
-    <section className="om-sec pd-rv" aria-label={`Reviews for ${name}`} id="reviews">
+    <Reveal as="section" className="om-sec pd-rv" aria-label={`Reviews for ${name}`} id="reviews">
       <div className="om-wrap">
         <div className="om-head"><div><p className="om-eyebrow">Reviews</p><h2 className="om-h2">What people <em>say.</em></h2></div></div>
         <div className="rv-grid">
@@ -23,6 +24,6 @@ export default function Reviews({ data, name, slug, top = [] }) {
           </div>
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }

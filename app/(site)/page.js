@@ -4,7 +4,7 @@ import { getCategories, getProducts, getReviews, sortBundles } from "@/lib/data"
 import { PROBLEMS } from "@/lib/problems";
 import ProductGrid from "@/components/ProductGrid";
 import PairCard from "@/components/PairCard";
-import Eyes from "@/components/Eyes";
+import Tile from "@/components/Tile";
 import Reveal from "@/components/Reveal";
 import Newsletter from "@/components/Newsletter";
 import { Stars } from "@/components/Star";
@@ -13,7 +13,8 @@ export const dynamic = "force-dynamic";
 
 const START = ["back-facial", "chafe-off", "body-buff", "happy-curls", "pore-blur", "slick-bun-oil", "soft-pits", "soft-beard"];
 const PAIRS = [["back-facial", "back-sweat-off"], ["happy-curls", "colour-crush-shampoo"], ["pore-blur", "t-zone-mask"]];
-const TILE = { body: "Skin with a bit of oomph.", hair: "Hair that behaves.", face: "Face things.", beard: "Less scratch.", feet: "The far ends.", shave: "Close, calm, done." };
+const TILE = { body: "Skin with a bit of oomph.", hair: "Hair that behaves.", face: "Face things.", beard: "Less scratch.", feet: "The far ends of you.", shave: "Close, calm, done." };
+const VARIANT = { body: "", hair: "happy", face: "sleepy", beard: "squint", feet: "", shave: "wink" };
 const LOOK = [[-9, -4], [9, -6], [-6, 8], [10, 6], [0, 10]];
 
 export default async function Home() {
@@ -31,10 +32,7 @@ export default async function Home() {
           <h2 className="om-h2" id="h-ranges">What needs help?</h2>
           <div className="om-tiles">
             {categories.map((c, i) => (
-              <Link key={c.id} href={`/categories/${c.slug}`} className="om-tile" data-range={c.slug}>
-                <Eyes width={88} look={LOOK[i % 5]} />
-                <b>{({ body: "Body", hair: "Hair", face: "Face", beard: "Beard", feet: "Feet", shave: "Shave" })[c.slug] || c.name}</b><span>{TILE[c.slug] || c.description}</span>
-              </Link>
+              <Tile key={c.id} href={`/categories/${c.slug}`} range={c.slug} look={LOOK[i % 5]} variant={VARIANT[c.slug] || ""} title={({ body: "Body", hair: "Hair", face: "Face", beard: "Beard", feet: "Feet", shave: "Shave" })[c.slug] || c.name} text={TILE[c.slug] || c.description} />
             ))}
           </div>
         </div>
@@ -50,7 +48,11 @@ export default async function Home() {
       <Reveal as="section" className="om-sec om-problems" id="problems" aria-labelledby="h-prob" data-range="body">
         <div className="om-wrap">
           <h2 className="om-h2" id="h-prob">Pick your problem</h2>
-          <div className="om-chips">{PROBLEMS.filter((c) => by[c.product]).map((c) => <Link key={c.slug} href={`/products/${c.product}`} data-range={by[c.product].category}>{c.label}</Link>)}</div>
+          <div className="om-chips om-mqc" aria-label="Problems we fix">
+            {[0, 1].map((r) => { const l = PROBLEMS.filter((c) => by[c.product]).filter((_, n) => n % 2 === r); return (
+              <div className={"om-mqc-row" + (r ? " rev" : "")} key={r}><div className="om-mqc-t">{[0, 1].map((k) => <span className="om-mqc-g" key={k} aria-hidden={k ? "true" : undefined}>{l.map((c) => <Link key={c.slug} href={`/products/${c.product}`} tabIndex={k ? -1 : undefined} data-range={by[c.product].category}>{c.label}</Link>)}</span>)}</div></div>
+            ); })}
+          </div>
         </div>
       </Reveal>
 
