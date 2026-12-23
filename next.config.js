@@ -10,10 +10,7 @@ const nextConfig = {
   },
   eslint: { ignoreDuringBuilds: true },
   poweredByHeader: false,
-  async redirects() {
-    // www.myoomph.in goes to myoomph.in
-    return [{ source: "/:path*", has: [{ type: "host", value: "www.myoomph.in" }], destination: "https://myoomph.in/:path*", permanent: true }];
-  },
+  // www / non-www redirect is handled in Vercel > Domains, not here (a second redirect here caused a loop).
   async headers() {
     return [
       {
