@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { opt, srcSet, pics } from "@/lib/img";
+import { opt, srcSet, pics, imgFallback } from "@/lib/img";
 import { useShop } from "./ShopProvider";
 import { inr, splitName, pctOff } from "@/lib/format";
 import { WishButton } from "./Wish";
@@ -22,8 +22,8 @@ export default function ProductCard({ p }) {
   return (
     <article className={"om-card" + (sold ? " is-sold" : "")} data-range={p.category}>
       <Link className="om-ph" href={`/products/${p.slug}`} aria-label={`${short}, ${inr(pack.price)}`}>
-        {im[0] && !bad ? <img className="a" src={opt(im[0], 640)} srcSet={srcSet(im[0], [256, 384, 640, 828])} sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw" alt={alts[0] || `${short}, ${p.subtitle || ""}`} loading="lazy" decoding="async" onError={() => setBad(true)} /> : <span className="om-ph-name" aria-hidden="true">{short}</span>}
-        {im[1] && !bad2 && <img className="b" src={opt(im[1], 640)} srcSet={srcSet(im[1], [256, 384, 640, 828])} sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw" alt="" loading="lazy" decoding="async" onError={() => setBad2(true)} />}
+        {im[0] && !bad ? <img className="a" src={opt(im[0], 640)} srcSet={srcSet(im[0], [256, 384, 640, 828])} sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw" alt={alts[0] || `${short}, ${p.subtitle || ""}`} loading="lazy" decoding="async" onError={(e) => { imgFallback(e) || setBad(true); }} /> : <span className="om-ph-name" aria-hidden="true">{short}</span>}
+        {im[1] && !bad2 && <img className="b" src={opt(im[1], 640)} srcSet={srcSet(im[1], [256, 384, 640, 828])} sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw" alt="" loading="lazy" decoding="async" onError={(e) => { imgFallback(e) || setBad2(true); }} />}
                 {sold && <span className="om-soldtag">Sold out</span>}
         {!sold && p.badge && <span className={"om-badge b-" + p.badge}>{p.badge === "new" ? "New" : "Bestseller"}</span>}
       </Link>

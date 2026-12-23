@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { getProductBySlug, getProducts, sortBundles, getCategories, getSettings, packsOf, getProductReviews, topReviews } from "@/lib/data";
 import Reviews from "@/components/Reviews";
 import PdpGallery from "@/components/PdpGallery";
+import FbImg from "@/components/FbImg";
 import PdpBuy from "@/components/PdpBuy";
 import ProductGrid from "@/components/ProductGrid";
 import PinCheck from "@/components/PinCheck";
@@ -130,7 +131,7 @@ export default async function ProductPage({ params, searchParams }) {
       <div className="om-mqband" aria-hidden="true"><div className="om-mq">{[0, 1, 2].map((k) => <ul key={k} className="om-mq-row">{["vegan", "cruelty free", "lab tested", "key ingredients on the front", "full list on the back", "cash on delivery"].map((t) => <li key={t}>{t}<i /></li>)}</ul>)}</div></div>
       {together.length > 0 ? <Reveal as="section" className="om-sec om-combos" id="combos" aria-label="Goes together in"><div className="om-wrap"><h2 className="om-h2">Goes together in</h2><ProductGrid products={together} /></div></Reveal> : <section className="om-combos" id="combos" aria-hidden="true" />}
       {rv.count > 0 && <Reviews data={rv} name={short} slug={p.slug} top={topReviews(rv.list)} />}
-      {allImgs[3] && <section className="om-sec om-fourth" aria-label="Product effect"><div className="om-wrap"><img src={opt(allImgs[3], 1400)} alt={(p.image_alt || [])[3] || `${short}, product effect`} loading="lazy" decoding="async" /></div></section>}
+      {allImgs[3] && <section className="om-sec om-fourth" aria-label="Product effect"><div className="om-wrap"><FbImg src={opt(allImgs[3], 1400)} alt={(p.image_alt || [])[3] || `${short}, product effect`} loading="lazy" decoding="async" /></div></section>}
       {goes.length > 0 && <Reveal as="section" className="om-sec"><div className="om-wrap"><h2 className="om-h2">Goes well with</h2><ProductGrid products={goes} /></div></Reveal>}
       <RecentlyViewed slug={p.slug} />
     </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, useEffect, useCallback } from "react";
-import { isVideo, opt } from "@/lib/img";
+import { isVideo, opt, imgFallback } from "@/lib/img";
 
 // Product image slider. Auto-advances until someone touches it. Pinch-to-zoom works on the image only (page zoom is off).
 // A zoom button opens a full-screen viewer. Built for JPEGs that carry their own background; placeholders stand in until photos exist.
@@ -13,7 +13,7 @@ function Clip({ src, active }) {
 const Slide = ({ s, product, k, big, active, alt, pills }) => (
   <>
     {s.src && isVideo(s.src) ? <Clip src={s.src} active={active} />
-      : s.src ? <img onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} src={s.src} alt={alt || `${product.name}, view ${k + 1}`} loading={k && !big ? "lazy" : "eager"} decoding="async" draggable="false" />
+      : s.src ? <img onError={imgFallback} src={s.src} alt={alt || `${product.name}, view ${k + 1}`} loading={k && !big ? "lazy" : "eager"} decoding="async" draggable="false" />
       : <div className="pg-ph"><b>{product.name}</b></div>}
     {k === 1 && pills.length > 0 && <ul className="pg-pills">{pills.slice(0, 3).map((t) => <li key={t}>{t}</li>)}</ul>}
   </>
@@ -97,7 +97,7 @@ export default function PdpGallery({ images = [], product, alts = [], pills = []
           <button className="pg-arr r" aria-label="Next image" onClick={() => { touch(); go(i + 1); }}><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
         </>}
       </div>
-      {n > 1 && <div className="pg-thumbs" role="tablist" aria-label="Choose image" ref={tref}>{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }}>{s.raw && !isVideo(s.raw) ? <img src={opt(s.raw, 160)} alt="" loading="lazy" decoding="async" /> : <span>{k + 1}</span>}</button>)}</div>}
+      {n > 1 && <div className="pg-thumbs" role="tablist" aria-label="Choose image" ref={tref}>{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }}>{s.raw && !isVideo(s.raw) ? <img src={opt(s.raw, 160)} alt="" loading="lazy" decoding="async" onError={imgFallback} /> : <span>{k + 1}</span>}</button>)}</div>}
       {box && (
         <div className="pg-lb" role="dialog" aria-modal="true" aria-label="Product photos" onClick={(e) => e.target === e.currentTarget && setBox(false)}>
           <button className="pg-x" aria-label="Close" onClick={() => setBox(false)}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
