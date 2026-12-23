@@ -19,12 +19,12 @@ export const metadata = {
   openGraph: { siteName: "OOMPH", type: "website", locale: "en_IN", url: SITE_URL, title: "OOMPH | Skin with a bit of oomph", description: DESC, images: [{ url: "/brand/share-1200x630.png", width: 1200, height: 630, alt: "OOMPH" }] },
   twitter: { card: "summary_large_image", images: ["/brand/share-1200x630.png"] },
 };
-export const viewport = { themeColor: "#0B0A09", colorScheme: "dark", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport = { themeColor: "#131210", colorScheme: "dark", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${baloo.variable} ${dm.variable}`}>
-      <body style={{ background: "#0B0A09", color: "#FFF9F1" }}>{children}</body>
+      <body style={{ background: "#131210", color: "#FFF9F1" }}>{children}</body>
     </html>
   );
 }

@@ -67,7 +67,7 @@ export default function ShopProvider({ children, shipping }) {
     setItems((cur) => {
       const f = cur.find((i) => same(i, p.id, size, cs));
       if (f) return cur.map((i) => (i === f ? { ...i, qty: Math.min(10, i.qty + qty), combo: combo || i.combo || "" } : i));
-      return [...cur, { id: p.id, slug: p.slug, name: p.name, price: p.price, image: pics(p.images)[0] || "", size: String(size), qty, color: cs, colorName: color?.name || "", combo }];
+      return [...cur, { id: p.id, slug: p.slug, name: p.name, price: p.price, image: pics(p.images)[0] || "", size: String(size), qty, color: cs, colorName: color?.name || "", combo, bundle: p.bundle_type || "" }];
     });
     if (!silent) { say(`${p.name} · ${/^\d+$/.test(String(size)) ? "Pack " + size : size}${color?.name ? " · " + color.name : ""} added`, true); setPulse((n) => n + 1); fly(from, pics(p.images)[0]); }
   };

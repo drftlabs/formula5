@@ -4,6 +4,7 @@ import { useState } from "react";
 import { opt, srcSet, pics } from "@/lib/img";
 import { useShop } from "./ShopProvider";
 import { inr, splitName, pctOff } from "@/lib/format";
+import { WishButton } from "./Wish";
 
 export const totalStock = (p) => Object.values(p.sizes || {}).reduce((t, n) => t + (Number(n) || 0), 0);
 
@@ -24,7 +25,9 @@ export default function ProductCard({ p }) {
         {im[0] && !bad ? <img className="a" src={opt(im[0], 640)} srcSet={srcSet(im[0], [256, 384, 640, 828])} sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw" alt={alts[0] || `${short}, ${p.subtitle || ""}`} loading="lazy" decoding="async" onError={() => setBad(true)} /> : <span className="om-ph-name" aria-hidden="true">{short}</span>}
         {im[1] && !bad2 && <img className="b" src={opt(im[1], 640)} srcSet={srcSet(im[1], [256, 384, 640, 828])} sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw" alt="" loading="lazy" decoding="async" onError={() => setBad2(true)} />}
                 {sold && <span className="om-soldtag">Sold out</span>}
+        {!sold && p.badge && <span className={"om-badge b-" + p.badge}>{p.badge === "new" ? "New" : "Bestseller"}</span>}
       </Link>
+      <WishButton slug={p.slug} name={short} className="card" />
       {!sold && <button className="om-plus" aria-label={`Add ${short} to bag`} onClick={quick}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>}
       <div className="om-info">
         <h3 className="om-name"><Link href={`/products/${p.slug}`}>{short}</Link></h3>

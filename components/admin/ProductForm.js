@@ -51,6 +51,7 @@ export default function ProductForm({ product, collections, tags, sizeKeys, cate
           <Field f={{ name: "tagline", label: "Tagline (shown after the price)", type: "text" }} value={p.tagline} onChange={set("tagline")} />
           <Field f={{ name: "description", label: "Description (shown under the five things to know)", type: "textarea", full: true }} value={p.description} onChange={set("description")} />
           <Field f={{ name: "active", label: "Visible in the store (untick to keep as draft)", type: "checkbox" }} value={p.active} onChange={set("active")} />
+          <Field f={{ name: "badge", label: "Tag on the product card", type: "select", options: [["", "No tag"], ["new", "New"], ["bestseller", "Bestseller"]] }} value={p.badge || ""} onChange={set("badge")} />
           <Field f={{ name: "featured", label: "Featured (shown first in lists)", type: "checkbox" }} value={p.featured} onChange={set("featured")} />
         </div>
       </div>

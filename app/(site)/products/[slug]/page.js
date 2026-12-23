@@ -62,7 +62,8 @@ export default async function ProductPage({ params, searchParams }) {
   const pending = /^\s*pending\s*$/i.test(p.ingredients_raw || ""); // ingredient list not received yet: show no ingredients section
   const benefits = lines(p.benefits), chips = (p.for_chips || []).filter(Boolean), top = pending ? [] : (p.top_ingredients || []).map((t) => String(t).replace(/\s*\((maker|ask)[^)]*\)/i, "").trim()).filter((t) => t && !/ask the maker|maker to confirm|^rest of/i.test(t));
   const full = pending || ASK.test(p.ingredients_raw || "") ? "" : p.ingredients_raw;
-  const im = pics(p.images);
+  const allImgs = [...(p.images || []), ...(p.extra_images || [])].filter((u, k, a) => u && a.indexOf(u) === k);
+  const im = pics(allImgs);
   const ld = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku, description: p.description, image: im.map((u) => (u.startsWith("/") ? SITE_URL + u : u)),
     brand: { "@type": "Brand", name: "OOMPH" },
@@ -73,14 +74,15 @@ export default async function ProductPage({ params, searchParams }) {
   const inrf = (n) => "₹" + Number(n).toLocaleString("en-IN");
   const p3 = packs.find((x) => x.n === 3), p1 = packs.find((x) => x.n === 1) || packs[0];
   const save3 = p3 && p1 ? Math.round((1 - p3.price / (p1.price * 3)) * 100) : 0;
+  const od = cfg.online || {}, pp1 = cfg.plans?.p1 || {};
   const offers = [
-    { i: "+", t: "Free shipping", d: "On orders above ₹399" },
-    cfg.codEnabled && { i: "%", t: "10% off on COD", d: "Pay 10% online, the rest on delivery" },
-    save3 > 0 && { i: "%", t: `Travel combo saves ${save3}%`, d: "Cheaper per piece" },
-    cfg.online?.type === "percent" && cfg.online.value > 0 && { i: "₹", t: `${cfg.online.value}% off online`, d: "When you pay online" },
-    cfg.online?.type === "flat" && cfg.online.value > 0 && { i: "₹", t: `${inrf(cfg.online.value)} off online`, d: "When you pay online" },
-    cfg.codEnabled && { i: "₹", t: "Cash on delivery", d: "Pay when it arrives" },
-  ].filter(Boolean).slice(0, 5);
+    od.type === "percent" && od.value > 0 && { i: "%", t: `${od.value}% off on prepaid orders`, d: od.shipMode === "free" ? "Pay online. Free shipping too" : "Pay online, applied at checkout" },
+    od.type === "flat" && od.value > 0 && { i: "₹", t: `${inrf(od.value)} off on prepaid orders`, d: od.shipMode === "free" ? "Free shipping too" : "Applied at checkout" },
+    cfg.codEnabled && pp1.pct > 0 && { i: "₹", t: `Pay ${pp1.pct}% now, rest on delivery`, d: [pp1.freeShip && "Free shipping", pp1.waiveCod && "no COD charge"].filter(Boolean).join(", ").replace(/^./, (c) => c.toUpperCase()) || "Part cash on delivery" },
+    { i: "+", t: "Free shipping", d: `On orders above ${inrf(cfg.min || 399)}` },
+    save3 > 0 && { i: "3x", t: `Teen Tigada saves ${save3}%`, d: "Cheaper per piece" },
+    cfg.codEnabled && cfg.codFullEnabled && { i: "₹", t: "Cash on delivery", d: `Pay everything when it arrives (${inrf(cfg.codFee)} COD charge)` },
+  ].filter(Boolean).slice(0, 6);
   const steps = String(p.how_to_use || "").split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
   const faqs = [
     p.how_to_use && { q: `How do I use ${short}?`, a: steps.join(" ") },
@@ -99,24 +101,26 @@ export default async function ProductPage({ params, searchParams }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="om-wrap"><nav className="om-crumbs om-crumbs-top" aria-label="Breadcrumb"><Link href="/collections/all">Shop</Link>{cat && <Link href={`/categories/${cat.slug}`}>{cat.name}</Link>}<span aria-current="page">{short}</span></nav></div>
       <div className="om-wrap om-pd-grid">
-        <div className="om-pd-media"><PdpGallery images={p.images || []} product={p} alts={p.image_alt || []} pills={[]} /></div>
+        <div className="om-pd-media"><PdpGallery images={allImgs} product={p} alts={p.image_alt || []} pills={[]} /></div>
         <div className="om-pd-info">
           {bought > 0 && <p className="om-bought"><i aria-hidden="true" /><CountUp text={bought.toLocaleString("en-IN") + "+"} /> bought this week</p>}
+          {p.badge && <span className={"om-badge pd b-" + p.badge}>{p.badge === "new" ? "New" : "Bestseller"}</span>}
           <h1 className="om-pdname">{short}</h1>
           {p.subtitle && <p className="om-pdsub">{p.subtitle}</p>}
           {p.use_case && <p className="om-use om-use-pd">{p.use_case}</p>}
           <ReadMore text={p.description} />
           <PdpBuy p={p} packs={packs} sold={sold} rating={{ avg: rv.avg, count: rv.count }} chips={chips} net={p.net_quantity || ""} short={short} initialPack={initialPack} top={top} bundle={isBundle} />
+          {(() => { const n = String(settings.whatsapp || "").replace(/\D/g, ""); if (n.length < 10) return null; const num = n.length === 10 ? "91" + n : n; return <a className="btn alt om-wa-q" target="_blank" rel="noopener" href={`https://wa.me/${num}?text=${encodeURIComponent(`Hi OOMPH, I have a question about ${short}.`)}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20Z" /></svg>Ask us on WhatsApp</a>; })()}
           <PinCheck days={settings.delivery_days} cod={cfg.codEnabled} etaMin={cfg.etaMin} etaMax={cfg.etaMax} />
           <OfferStrip items={offers} />
           {isBundle && <Inside items={p.inside || []} gift={p.free_gift || ""} />}
           <div className="om-acc">
             {!isBundle && <details open><summary>How to use</summary><div>{steps.length > 1 && steps.every((t) => t.split(" ").length >= 3) ? <ol className="om-steps">{steps.map((t, n) => <li key={n}><i>{n + 1}</i><span>{t}</span></li>)}</ol> : <p>{p.how_to_use}</p>}</div></details>}
-            <details><summary>Product details</summary><div>{p.tagline && <p><b>{p.tagline}</b></p>}<p>{p.description}</p>{p.net_quantity && <p><b>Net quantity:</b> {p.net_quantity}</p>}{p.careful && <p><b>Careful:</b> {p.careful}</p>}</div></details>
+            <details><summary>Product details</summary><div>{p.tagline && <p><b>{p.tagline}</b></p>}<p>{p.description}</p>{p.net_quantity && <p><b>Net quantity:</b> {p.net_quantity}</p>}{p.careful && <p><b>Careful:</b> {p.careful}</p>}{maker.map((m) => <p key={m}><small>{m}</small></p>)}</div></details>
             {!isBundle && <details><summary>Benefits</summary><div>{benefits.length > 0 && <ul className="om-bnf">{benefits.map((b) => <li key={b}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>{b}</span></li>)}</ul>}</div></details>}
-            {!pending && <details><summary>Ingredients</summary><div>{top.length > 0 && <ul className="om-kcards">{top.slice(0, 3).map((t) => { const m = String(t).match(/^\s*([\d.]+%)\s*(.*)$/); return <li key={t}><b>{m ? m[1] : "•"}</b><span>{m ? m[2] : t}</span></li>; })}</ul>}{p.key_ingredients && <p><b>Key:</b> {p.key_ingredients}</p>}<p><b>Full list:</b> {full || "On the back of the pack."}</p></div></details>}
+            {!pending && <details><summary>Ingredients</summary><div>{top.length > 0 && <ul className="om-kcards">{top.slice(0, 3).map((t) => { const m = String(t).match(/^\s*([\d.]+%)\s*(.*)$/); return <li key={t}><b>{m ? m[1] : "•"}</b><span>{m ? m[2] : t}</span></li>; })}</ul>}{p.key_ingredients && <p><b>Key:</b> {p.key_ingredients}</p>}<p><b>All ingredients:</b> {full || (top.length ? top.join(", ") + ". The complete list is on the back of the pack." : "On the back of the pack.")}</p></div></details>}
             <details><summary>FAQs</summary><div className="om-faqs">{faqs.map((f) => <div key={f.q}><b>{f.q}</b><p>{f.a}</p></div>)}</div></details>
-            <details><summary>Additional information</summary><div>{p.net_quantity && <p><b>Net quantity:</b> {p.net_quantity}</p>}{maker.map((m) => <p key={m}>{m}</p>)}{p.sku && <p><b>SKU:</b> {p.sku}</p>}</div></details>
+            {p.net_quantity && <p className="om-netq"><b>Net quantity:</b> {p.net_quantity}</p>}
           </div>
           <ul className="om-claims" aria-label="Our promise">{[["Vegan", "M12 21c-5-3-8-7-8-12 4 0 7 1 8 4 1-3 4-4 8-4 0 5-3 9-8 12z"], ["Cruelty free", "M4 14c3-6 8-8 16-8-1 8-5 13-12 13M4 20c2-4 5-7 9-9"], ["Lab tested", "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"]].map(([t, d]) => <li key={t}><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></i><span>{t}</span></li>)}</ul>
         </div>
@@ -126,7 +130,7 @@ export default async function ProductPage({ params, searchParams }) {
       <div className="om-mqband" aria-hidden="true"><div className="om-mq">{[0, 1, 2].map((k) => <ul key={k} className="om-mq-row">{["vegan", "cruelty free", "lab tested", "key ingredients on the front", "full list on the back", "cash on delivery"].map((t) => <li key={t}>{t}<i /></li>)}</ul>)}</div></div>
       {together.length > 0 ? <Reveal as="section" className="om-sec om-combos" id="combos" aria-label="Goes together in"><div className="om-wrap"><h2 className="om-h2">Goes together in</h2><ProductGrid products={together} /></div></Reveal> : <section className="om-combos" id="combos" aria-hidden="true" />}
       {rv.count > 0 && <Reviews data={rv} name={short} slug={p.slug} top={topReviews(rv.list)} />}
-      {(p.images || [])[3] && <section className="om-sec om-fourth" aria-label="Product effect"><div className="om-wrap"><img src={opt(p.images[3], 1400)} alt={(p.image_alt || [])[3] || `${short}, product effect`} loading="lazy" decoding="async" /></div></section>}
+      {allImgs[3] && <section className="om-sec om-fourth" aria-label="Product effect"><div className="om-wrap"><img src={opt(allImgs[3], 1400)} alt={(p.image_alt || [])[3] || `${short}, product effect`} loading="lazy" decoding="async" /></div></section>}
       {goes.length > 0 && <Reveal as="section" className="om-sec"><div className="om-wrap"><h2 className="om-h2">Goes well with</h2><ProductGrid products={goes} /></div></Reveal>}
       <RecentlyViewed slug={p.slug} />
     </div>

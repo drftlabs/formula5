@@ -3,6 +3,7 @@ import Eyes from "@/components/Eyes";
 import ClearCart from "@/components/ClearCart";
 import TrackOpen from "@/components/TrackOpen";
 import OrderSummary from "@/components/OrderSummary";
+import Confetti from "@/components/Confetti";
 import PixelEvent from "@/components/PixelEvent";
 import { Arrow } from "@/components/Media";
 import { getSettings } from "@/lib/data";
@@ -41,6 +42,7 @@ export default async function Success({ searchParams }) {
           <div className={"ok-row " + (due > 0 ? "cod" : "paid")}><span>{due > 0 ? "Pending: pay on delivery" : "Pending"}</span><b>{due > 0 ? inr(due) : "₹0, fully paid"}</b></div>
           <div className="ok-row"><span>Estimated delivery</span><b>{etaRange(cfg.etaMin, cfg.etaMax)}</b></div>
         </div>
+        <Confetti />
         <OrderSummary order={o} />
         {cod && due > 0 && <p className="ok-note">{total > due ? "Your advance is paid. " : ""}Please keep <b>{inr(due)}</b> ready for the delivery partner. We will call you only if the address needs a quick check.</p>}
         <ol className="ok-steps">{steps.map(([t, d], i) => <li key={t} className={i === 0 ? "on" : ""}><i>{i + 1}</i><div><b>{t}</b><span>{d}</span></div></li>)}</ol>

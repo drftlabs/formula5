@@ -74,7 +74,7 @@ export default function PdpBuy({ p, packs, sold, rating, chips = [], keyIng = ""
           <b className="om-st-name">{short}</b>
           {order.length > 1 ? (
             <select className="om-st-pack" aria-label="Choose pack" value={k.n} onChange={(e) => setI(packs.findIndex((x) => x.n === Number(e.target.value)))}>
-              {order.map((x) => <option key={x.n} value={x.n}>{packName(x.n)} · {inr(x.price)}</option>)}
+              {order.map((x) => <option key={x.n} value={x.n}>{packName(x.n)}</option>)}
             </select>
           ) : <span className="om-st-one">{inr(k.price)}</span>}
         </div>

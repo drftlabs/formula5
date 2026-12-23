@@ -22,6 +22,7 @@ const Slide = ({ s, product, k, big, active, alt, pills }) => (
 export default function PdpGallery({ images = [], product, alts = [], pills = [] }) {
   const ref = useRef(), z = useRef({ s: 1, x: 0, y: 0, d0: 0, s0: 1, px: 0, py: 0 }), last = useRef(0);
   const touch = () => { last.current = Date.now(); };
+  const tref = useRef();
   const hold = useRef({ t: 0, x: 0, y: 0, el: null });
   const holdEnd = () => { const h = hold.current; clearTimeout(h.t); if (h.el) { h.el.classList.remove("holdzoom"); h.el = null; setZoomed(false); } };
   const holdStart = (e) => {
@@ -33,6 +34,7 @@ export default function PdpGallery({ images = [], product, alts = [], pills = []
   const [i, setI] = useState(0), [zoomed, setZoomed] = useState(false), [box, setBox] = useState(false), [hover, setHover] = useState(false);
   const slides = images.length ? images.map((src) => ({ src: isVideo(src) ? src : opt(src, 1080), raw: src })) : [{ art: "ph" }];
   const n = slides.length;
+  useEffect(() => { const t = tref.current, b = t?.children[i]; if (t && b) t.scrollTo({ left: b.offsetLeft - (t.clientWidth - b.clientWidth) / 2, behavior: "smooth" }); }, [i]);
   const upd = useCallback(() => { const el = ref.current; if (el) setI(Math.round(el.scrollLeft / el.clientWidth)); }, []);
   const go = (k) => { const el = ref.current; if (el) el.scrollTo({ left: ((k % n) + n) % n * el.clientWidth, behavior: "smooth" }); };
 
@@ -95,8 +97,7 @@ export default function PdpGallery({ images = [], product, alts = [], pills = []
           <button className="pg-arr r" aria-label="Next image" onClick={() => { touch(); go(i + 1); }}><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
         </>}
       </div>
-      {n > 1 && <div className="pg-thumbs" role="tablist" aria-label="Choose image">{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }}>{s.raw && !isVideo(s.raw) ? <img src={opt(s.raw, 160)} alt="" loading="lazy" decoding="async" /> : <span>{k + 1}</span>}</button>)}</div>}
-      {n > 1 && <div className="pg-bar" role="tablist">{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }} />)}</div>}
+      {n > 1 && <div className="pg-thumbs" role="tablist" aria-label="Choose image" ref={tref}>{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }}>{s.raw && !isVideo(s.raw) ? <img src={opt(s.raw, 160)} alt="" loading="lazy" decoding="async" /> : <span>{k + 1}</span>}</button>)}</div>}
       {box && (
         <div className="pg-lb" role="dialog" aria-modal="true" aria-label="Product photos" onClick={(e) => e.target === e.currentTarget && setBox(false)}>
           <button className="pg-x" aria-label="Close" onClick={() => setBox(false)}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>

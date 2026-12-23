@@ -179,6 +179,13 @@ export default function CheckoutForm({ modal = false, onClose }) {
   const chip = (pl) => { const q = quoteFor(pl); return pl === "online" ? (q.planSaving > 0 ? `Save ${inr(q.planSaving)}` : q.shipping === 0 ? "Free shipping" : "") : pl === "full" ? `${inr(cfg.codFee)} COD charge` : [q.planSaving > 0 ? `Save ${inr(q.planSaving)}` : "", q.shipping === 0 ? "Free delivery" : "", q.codCharge === 0 ? "No COD charge" : ""].filter(Boolean).join(" · "); };
   const label = busy ? (method === "cod" ? "Confirming your order…" : "Opening payment…") : plan === "online" ? <>Pay {inr(price.payNow)} <Arrow /></> : price.payNow > 0 ? <>Pay {inr(price.payNow)} now &amp; confirm COD <Arrow /></> : needWA ? <>Confirm on WhatsApp <Arrow /></> : <>Confirm order <Arrow /></>;
 
+  const trust = (
+          <ul className="om-tm" aria-label="Our promises">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.500 7-10V6l-7-3Z" /><path d="m9 12 2.200 2.200L15 10" /></svg><span><b>Secure payment</b>Encrypted, through Razorpay</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700M3 4v5h5" /></svg><span><b>7-day returns</b>Not right? Send it back</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="18" r="1.600" /><circle cx="17" cy="18" r="1.600" /></svg><span><b>{eta ? `Arrives ${eta}` : "Tracked delivery"}</b>{cfg.min > 0 ? `Free shipping above ${inr(cfg.min)}` : "Tracked to your door"}</span></li>
+    </ul>
+  );
   return (
     <form className={"co2" + (modal ? " in-modal" : "")} onSubmit={pay} noValidate>
       <section className="co-step">
@@ -207,13 +214,13 @@ export default function CheckoutForm({ modal = false, onClose }) {
         </div>
       </section>
 
-      {!addrOk ? <p className="co-wait"><span aria-hidden="true">⬆</span> Fill in your PIN code and address to see your order summary and payment options.</p> : (
+      {!addrOk ? <><p className="co-wait"><span aria-hidden="true">⬆</span> Fill in your PIN code and address to see your order summary and payment options.</p>{trust}</> : (
         <>
           <section className="co-step reveal">
             <h2>Order summary</h2>
             {eta && <p className="co-eta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17" r="1.6" /><circle cx="17" cy="17" r="1.6" /></svg><span>Estimated delivery: <b>{eta}</b></span></p>}
             <div className="co-sum">
-              {items.map((i) => <div className="li" key={i.id + i.size + (i.color || "")}><div className="thumb">{i.image && <img src={opt(i.image, 128)} alt={i.name} loading="lazy" decoding="async" />}</div><div><h3>{i.name}</h3><small>{/^\d+$/.test(i.size) ? packName(i.size) : i.size}{i.colorName ? ` · ${i.colorName}` : ""}</small>
+              {items.map((i) => <div className="li" key={i.id + i.size + (i.color || "")}><div className="thumb">{i.image && <img src={opt(i.image, 128)} alt={i.name} loading="lazy" decoding="async" />}</div><div><h3>{i.name}</h3><small>{i.bundle ? (i.bundle === "kit" ? "Kit" : "Combo") : /^\d+$/.test(i.size) ? packName(i.size) : i.size}{i.colorName ? ` · ${i.colorName}` : ""}</small>
                 <div className="co-qty"><button type="button" aria-label="Decrease quantity" onClick={() => setQty(i.id, i.size, i.qty - 1, i.color)}>−</button><span>{i.qty}</span><button type="button" aria-label="Increase quantity" onClick={() => setQty(i.id, i.size, Math.min(10, i.qty + 1), i.color)}>+</button><button type="button" className="rm" onClick={() => remove(i.id, i.size, i.color)}>Remove</button></div></div><b>{inr(i.price * i.qty)}</b></div>)}
               <div className="code-row">{rule ? <div className="code-ok"><b>{rule.code}</b> applied <button type="button" onClick={() => { setRule(null); setCode(""); setCodeMsg(null); }}>Remove</button></div> : <><input aria-label="Discount code" placeholder="Discount code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} /><button type="button" className="btn alt" onClick={applyCode}>Apply</button></>}</div>
               {codeMsg && <p className={"hint" + (codeMsg.ok ? " ok" : " bad")}>{codeMsg.t}</p>}
@@ -284,6 +291,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
           )}
           <button className={"btn co-pay " + (plan === "online" ? "co-pay-online" : "co-pay-cod")} type="submit" disabled={busy || wa.open || !plans.length}>{label}</button>
           <div className="secure-row"><span>Secure payment by Razorpay</span><span>Your card details never touch our server</span></div>
+          {trust}
           <p className="secure">By ordering you agree to our <Link className="link" href="/policies/terms" style={{ fontSize: 12 }} onClick={onClose}>Terms</Link>.</p>
         </>
       )}
