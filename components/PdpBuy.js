@@ -27,6 +27,7 @@ export default function PdpBuy({ p, packs, sold, rating, chips = [], keyIng = ""
     <div className="om-buy">
       {rating?.count > 0 && <a className="om-rate" href="#reviews" aria-label={`Rated ${rating.avg} out of 5 from ${rating.count} reviews`}><Stars value={rating.avg} /><b>{rating.avg.toFixed(1)}</b><small>({rating.count} {rating.count === 1 ? "review" : "reviews"})</small></a>}
       <div className="om-pdprice"><b>{inr(k.price)}</b>{k.mrp > k.price && <s>{inr(k.mrp)}</s>}{off > 0 && <em>{off}% off</em>}<small>Inclusive of all taxes</small></div>
+      <h3 className="om-sech">Select pack</h3>
       <div className="om-packs" role="radiogroup" aria-label="Choose a pack">
         {order.map((x) => {
           const n = packs.indexOf(x), on = n === i;
@@ -45,22 +46,13 @@ export default function PdpBuy({ p, packs, sold, rating, chips = [], keyIng = ""
         {k.n === 2 && <>You get 2 x {short}{net ? `, ${net} each` : ""}. One to use, one spare{save(k) > 0 ? `, and you save ${inr(save(k))}` : ""}. {inr(Math.round(k.price / 2))} each.</>}
         {k.n === 3 && <>You get 3 x {short}{net ? `, ${net} each` : ""}. Stock up or share{save(k) > 0 ? `, and you save ${inr(save(k))}` : ""}. {inr(Math.round(k.price / 3))} each. Our best value.</>}
       </p>
-      {chips.length > 0 && <div className="om-good"><span>Good for:</span>{chips.map((c) => <em key={c}>{c}</em>)}</div>}
-      {(keyIng || top.length > 0) && (
-        <div className="om-ing">
-          <span className="om-ing-h">Main ingredients</span>
-          {keyIng && <p className="om-ing-k">{keyIng}</p>}
-          {top.length > 0 && <ul>{top.slice(0, 5).map((t) => <li key={t}>{t}</li>)}</ul>}
-          <a href="#ingredients-full" onClick={(e) => { const d = document.querySelector(".om-acc details:nth-of-type(4)"); if (d) { d.open = true; } }}>See the full list</a>
-        </div>
-      )}
+      {chips.length > 0 && <div className="om-good"><span>For:</span>{chips.map((c) => <em key={c}>{c}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></em>)}</div>}
       <div className="om-act" ref={btn}>
         <button className="btn om-add" disabled={sold} onClick={addBag}>{sold ? "Sold out" : just ? "Added" : `Add to cart, ${inr(k.price)}`}</button>
         {!sold && <button className="btn alt om-now" onClick={buyNow}>Buy now</button>}
       </div>
-      {!sold && <div className={"om-sticky" + (away ? " show" : "")} role="region" aria-label="Buy" inert={away ? undefined : ""}>
-        <div><b>{p.name}</b><span>Pack of {k.n}, {inr(k.price)}</span></div>
-        <button className="btn om-buy" onClick={buyNow}>Buy now</button>
+      {!sold && <div className="om-sticky show" role="region" aria-label="Buy">
+        <button className="btn om-buy" onClick={buyNow}>Buy now <i aria-hidden="true">·</i> {inr(k.price)}</button>
       </div>}
     </div>
   );

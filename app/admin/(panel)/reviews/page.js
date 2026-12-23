@@ -1,4 +1,5 @@
 import { serviceClient } from "@/lib/supabase/server";
+import ReviewTools from "@/components/admin/ReviewTools";
 import ResourceManager from "@/components/admin/ResourceManager";
 
 const fields = [
@@ -15,6 +16,7 @@ const fields = [
 ];
 export default async function Page() {
   const { data } = await serviceClient().from("reviews").select("*").order("created_at", { ascending: false }).limit(300);
-  return <><h1>Reviews</h1><p className="sub">Only approved reviews appear on the store. Add only real customer reviews. Nothing here is shown until you tick Approved.</p>
+  const demo = (data || []).filter((r) => r.demo).length;
+  return <><h1>Reviews</h1><ReviewTools demo={demo} total={(data || []).length} /><p className="sub">Only approved reviews appear on the store. Add only real customer reviews. Nothing here is shown until you tick Approved.</p>
     <ResourceManager table="reviews" rows={data || []} fields={fields} titleKey="name" blank={{ product_slug: "", name: "", rating: 5, title: "", body: "", verified: false, approved: false, featured: false }} /></>;
 }

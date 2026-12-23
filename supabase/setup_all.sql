@@ -651,3 +651,8 @@ on conflict (slug) do update set name=excluded.name, sku=excluded.sku, old_sku=e
 
 -- No reviews are loaded. Reviews appear only after real customers write them and you approve them.
 update public.products set range = category where range is null or range = '';
+
+-- Demo (test) reviews can be removed in one click from Admin > Reviews.
+alter table public.reviews add column if not exists demo boolean not null default false;
+alter table public.reviews add column if not exists review_date date;
+alter table public.reviews add column if not exists reply text default '';
