@@ -1254,5 +1254,369 @@
     "concerns": [],
     "sort_order": 20,
     "accent": "#D6A6FF"
+  },
+  {
+    "name": "Glow Wash",
+    "slug": "glow-wash",
+    "sku": "OM-50022-21",
+    "old_sku": "F50022",
+    "category": "face",
+    "subtitle": "Foaming face wash",
+    "tagline": "Glow before the photos.",
+    "description": "Vitamin C foam with a built-in brush. Cleans dull skin before the photos.",
+    "benefits": "Foam with a built-in brush\n10% vitamin C with aloe\nClean, fresh-looking skin",
+    "for_chips": [
+      "Dull-looking skin",
+      "Big days",
+      "Mornings"
+    ],
+    "ideal_customer": "Dull skin before a big day",
+    "how_to_use": "Two pumps, brush in circles for 30 seconds, rinse.",
+    "careful": "For external use only. Avoid the eyes. Patch-test first. Clean the brush weekly.",
+    "key_ingredients": "10% vitamin C + aloe",
+    "top_ingredients": [
+      "10% vitamin C (L-ascorbic acid)",
+      "8% aloe juice",
+      "7% lemon extract",
+      "5% vitamin E",
+      "5% glycerin"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "100 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50022-21"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50022-21-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50022-21-P3"
+      }
+    ],
+    "pairs_with": "vitamin-c-glow",
+    "images": [
+      "/products/glow-wash/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Glow Wash, foaming face wash, 100 ml, on tiles with three callouts"
+    ],
+    "seo_title": "Glow Wash: Foaming face wash | OOMPH",
+    "seo_description": "Vitamin C foam with a built-in brush. Cleans dull skin before the photos. 100 ml, ₹445.",
+    "check_before_sale": "vitamin C turns brown over time: needs a stability report",
+    "concerns": [],
+    "sort_order": 21,
+    "accent": "#FFD95E"
+  },
+  {
+    "name": "Tired Eyes Roll-On",
+    "slug": "tired-eyes-roll-on",
+    "sku": "OM-50005-22",
+    "old_sku": "F50005",
+    "category": "face",
+    "subtitle": "Under-eye roll-on",
+    "tagline": "Close the laptop. Maybe.",
+    "description": "A cool, hydrating roll-on for eyes that have seen too many tabs.",
+    "benefits": "Cool roller for under the eyes\nHydrates dry-looking skin\nFits in a laptop bag",
+    "for_chips": [
+      "Late nights",
+      "Laptop days",
+      "Dry under-eyes"
+    ],
+    "ideal_customer": "Late nights and long laptop days",
+    "how_to_use": "Roll under the eyes, pat in. Morning or night.",
+    "careful": "For external use only. Keep out of the eyes. Stop if it stings.",
+    "key_ingredients": "Hyaluronate + rosemary",
+    "top_ingredients": [
+      "10% sodium hyaluronate",
+      "10% rosemary extract",
+      "10% propylene glycol",
+      "5% carbomer",
+      "5% glycerin"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "10 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 395,
+        "mrp": 435,
+        "sku": "OM-50005-22"
+      },
+      {
+        "n": 2,
+        "price": 715,
+        "mrp": 870,
+        "sku": "OM-50005-22-P2"
+      },
+      {
+        "n": 3,
+        "price": 1005,
+        "mrp": 1305,
+        "sku": "OM-50005-22-P3"
+      }
+    ],
+    "pairs_with": "vitamin-c-glow",
+    "images": [
+      "/products/tired-eyes-roll-on/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Tired Eyes Roll-On, under-eye roll-on, 10 ml, on tiles with three callouts"
+    ],
+    "seo_title": "Tired Eyes Roll-On: Under-eye roll-on | OOMPH",
+    "seo_description": "A cool, hydrating roll-on for eyes that have seen too many tabs. 10 ml, ₹395.",
+    "check_before_sale": "percentages are from the old label: maker must confirm them and that it is safe near the eyes",
+    "concerns": [],
+    "sort_order": 22,
+    "accent": "#FFD95E"
+  },
+  {
+    "name": "Overnight Smooth",
+    "slug": "overnight-smooth",
+    "sku": "OM-50009-23",
+    "old_sku": "F50009",
+    "category": "face",
+    "subtitle": "AHA night cream",
+    "tagline": "Works while you don't.",
+    "description": "A glycolic night cream that smooths while you sleep.",
+    "benefits": "Smooths rough-feeling skin\n10% glycolic acid\nTwo nights a week to start",
+    "for_chips": [
+      "Rough skin",
+      "Uneven feel",
+      "Night routine"
+    ],
+    "ideal_customer": "Rough, uneven-feeling skin",
+    "how_to_use": "Thin layer, two nights a week to start.",
+    "careful": "For external use only. Use sunscreen by day. Not with other acids or on sensitive skin.",
+    "key_ingredients": "10% glycolic acid",
+    "top_ingredients": [
+      "10% glycolic acid",
+      "8% green tea extract",
+      "7% avocado oil",
+      "5% algae extract",
+      "5% hyaluronic acid"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "50 g",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50009-23"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50009-23-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50009-23-P3"
+      }
+    ],
+    "pairs_with": "vitamin-c-glow",
+    "images": [
+      "/products/overnight-smooth/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Overnight Smooth, aha night cream, 50 g, on tiles with three callouts"
+    ],
+    "seo_title": "Overnight Smooth: AHA night cream | OOMPH",
+    "seo_description": "A glycolic night cream that smooths while you sleep. 50 g, ₹445.",
+    "check_before_sale": "10% glycolic acid: needs pH and patch-test report",
+    "concerns": [],
+    "sort_order": 23,
+    "accent": "#FFD95E"
+  },
+  {
+    "name": "Hairline Roll-On",
+    "slug": "hairline-roll-on",
+    "sku": "OM-50019-24",
+    "old_sku": "F50019",
+    "category": "hair",
+    "subtitle": "Scalp oil roll-on",
+    "tagline": "Temples get care too.",
+    "description": "A precise roller for daily scalp care at the temples.",
+    "benefits": "Roller for the temples and hairline\nRosemary and jojoba oil\nNo drip, no mess",
+    "for_chips": [
+      "Hairline care",
+      "Scalp massage",
+      "Night routine"
+    ],
+    "ideal_customer": "Men who fuss over the hairline",
+    "how_to_use": "Roll on temples at night. Massage for a minute.",
+    "careful": "For external use only. Avoid the eyes. Patch-test first.",
+    "key_ingredients": "Rosemary + jojoba oil",
+    "top_ingredients": [
+      "hemp seed oil (maker to confirm type and level)",
+      "jojoba oil",
+      "rosemary extract"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "10 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 445,
+        "mrp": 495,
+        "sku": "OM-50019-24"
+      },
+      {
+        "n": 2,
+        "price": 805,
+        "mrp": 990,
+        "sku": "OM-50019-24-P2"
+      },
+      {
+        "n": 3,
+        "price": 1135,
+        "mrp": 1485,
+        "sku": "OM-50019-24-P3"
+      }
+    ],
+    "pairs_with": "scalp-champi-oil",
+    "images": [
+      "/products/hairline-roll-on/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Hairline Roll-On, scalp oil roll-on, 10 ml, on tiles with three callouts"
+    ],
+    "seo_title": "Hairline Roll-On: Scalp oil roll-on | OOMPH",
+    "seo_description": "A precise roller for daily scalp care at the temples. 10 ml, ₹445.",
+    "check_before_sale": "contains hemp (sheet says 10%, old label says 1%): maker must confirm type, level and legal status before sale or ads; never claim hair growth",
+    "concerns": [],
+    "sort_order": 24,
+    "accent": "#D6A6FF"
+  },
+  {
+    "name": "Soft Lips",
+    "slug": "soft-lips",
+    "sku": "OM-50001-25",
+    "old_sku": "F50001",
+    "category": "feet",
+    "subtitle": "Lip oil roll-on",
+    "tagline": "All talk. All soft.",
+    "description": "An olive-based lip oil with a cool roller.",
+    "benefits": "Softens dry lips\n30% olive oil\nCool roller, no sticky fingers",
+    "for_chips": [
+      "Dry lips",
+      "AC rooms",
+      "Winter"
+    ],
+    "ideal_customer": "Dry AC and winter lips",
+    "how_to_use": "Roll on whenever lips feel dry.",
+    "careful": "For external use only. Stop if it stings.",
+    "key_ingredients": "30% olive oil",
+    "top_ingredients": [
+      "30% olive oil",
+      "rest of the list: ask the maker"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "10 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 345,
+        "mrp": 385,
+        "sku": "OM-50001-25"
+      },
+      {
+        "n": 2,
+        "price": 625,
+        "mrp": 770,
+        "sku": "OM-50001-25-P2"
+      },
+      {
+        "n": 3,
+        "price": 875,
+        "mrp": 1155,
+        "sku": "OM-50001-25-P3"
+      }
+    ],
+    "pairs_with": "soft-cuticles",
+    "images": [
+      "/products/soft-lips/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Soft Lips, lip oil roll-on, 10 ml, on tiles with three callouts"
+    ],
+    "seo_title": "Soft Lips: Lip oil roll-on | OOMPH",
+    "seo_description": "An olive-based lip oil with a cool roller. 10 ml, ₹345.",
+    "check_before_sale": "old label is blurred: maker must confirm the ingredient list and that it is safe for lips; no lightening claims",
+    "concerns": [],
+    "sort_order": 25,
+    "accent": "#FF9BBC"
+  },
+  {
+    "name": "Soft Cuticles",
+    "slug": "soft-cuticles",
+    "sku": "OM-50001-26",
+    "old_sku": "F50001",
+    "category": "feet",
+    "subtitle": "Cuticle and nail oil",
+    "tagline": "Tiny job. Big shine.",
+    "description": "An oil roller for your nails. Softens dry cuticles in one swipe.",
+    "benefits": "Softens dry cuticles\n30% olive oil\nRoll on, rub in, done",
+    "for_chips": [
+      "Dry cuticles",
+      "Gel-nail fans",
+      "Desk drawer"
+    ],
+    "ideal_customer": "Dry cuticles, gel-nail fans",
+    "how_to_use": "Roll around each nail. Rub in.",
+    "careful": "For external use only. Do not use on broken skin.",
+    "key_ingredients": "30% olive oil",
+    "top_ingredients": [
+      "30% olive oil",
+      "rest of the list: ask the maker"
+    ],
+    "ingredients_raw": "",
+    "net_quantity": "10 ml",
+    "packs": [
+      {
+        "n": 1,
+        "price": 345,
+        "mrp": 385,
+        "sku": "OM-50001-26"
+      },
+      {
+        "n": 2,
+        "price": 625,
+        "mrp": 770,
+        "sku": "OM-50001-26-P2"
+      },
+      {
+        "n": 3,
+        "price": 875,
+        "mrp": 1155,
+        "sku": "OM-50001-26-P3"
+      }
+    ],
+    "pairs_with": "soft-lips",
+    "images": [
+      "/products/soft-cuticles/1.jpg"
+    ],
+    "image_alt": [
+      "OOMPH Soft Cuticles, cuticle and nail oil, 10 ml, on tiles with three callouts"
+    ],
+    "seo_title": "Soft Cuticles: Cuticle and nail oil | OOMPH",
+    "seo_description": "An oil roller for your nails. Softens dry cuticles in one swipe. 10 ml, ₹345.",
+    "check_before_sale": "old label is blurred: maker must confirm the ingredient list",
+    "concerns": [],
+    "sort_order": 26,
+    "accent": "#FF9BBC"
   }
 ]
