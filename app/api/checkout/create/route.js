@@ -43,15 +43,23 @@ export async function POST(req) {
   }
 
   const ids = [...new Set(req_items.map((i) => i.id))];
-  const { data: prods } = await sb.from("products").select("id,slug,name,price,packs,images,sizes,active,colors").in("id", ids);
+  let { data: prods, error: pe } = await sb.from("products").select("id,slug,name,price,packs,images,sizes,active,colors,bundle_type,bundle_items").in("id", ids);
+  if (pe) ({ data: prods } = await sb.from("products").select("id,slug,name,price,packs,images,sizes,active,colors").in("id", ids)); // migration 18 not run yet
   const byId = Object.fromEntries((prods || []).map((p) => [p.id, p]));
   const { data: cl } = await sb.from("colors").select("slug,name");
   const cname = Object.fromEntries((cl || []).map((c) => [c.slug, c.name]));
+  // kits and combos: stock is the stock of each product inside
+  const innerSlugs = [...new Set((prods || []).flatMap((p) => (p.bundle_type && Array.isArray(p.bundle_items) ? p.bundle_items.map((b) => b.slug) : [])))];
+  const { data: innerRows } = innerSlugs.length ? await sb.from("products").select("slug,name,sizes,active").in("slug", innerSlugs) : { data: [] };
+  const inner = Object.fromEntries((innerRows || []).map((r) => [r.slug, r]));
   const items = [];
   for (const it of req_items) {
     const p = byId[it.id]; const qty = Math.max(1, Math.min(10, parseInt(it.qty) || 1)); const size = String(it.size);
     if (!p || !p.active) return NextResponse.json({ error: "An item in your bag is no longer available." }, { status: 409 });
-    if ((Number(p.sizes?.[size]) || 0) < qty) return NextResponse.json({ error: `${p.name} (Pack ${size}) is out of stock or has fewer left than you asked for.` }, { status: 409 });
+    if (p.bundle_type && Array.isArray(p.bundle_items) && p.bundle_items.length) {
+      const bad = p.bundle_items.find((b) => !inner[b.slug] || inner[b.slug].active === false || (Number(inner[b.slug].sizes?.["1"]) || 0) < qty);
+      if (bad) return NextResponse.json({ error: `${p.name} is sold out right now (${bad.name} has run out).` }, { status: 409 });
+    } else if ((Number(p.sizes?.[size]) || 0) < qty) return NextResponse.json({ error: `${p.name} (Pack ${size}) is out of stock or has fewer left than you asked for.` }, { status: 409 });
     const col = p.colors?.includes(it.color) ? it.color : p.colors?.[0] || "";
     const pk = Array.isArray(p.packs) ? p.packs.find((x) => String(x.n) === size) : null;
     items.push({ id: p.id, name: p.name, size, qty, price: pk ? Number(pk.price) : Number(p.price), image: pics(p.images)[0] || "", color: cname[col] || col, slug: p.slug, combo: /^[a-z0-9-]+(\|[a-z0-9-]+){1,2}$/.test(String(it.combo || "")) ? String(it.combo) : "" });

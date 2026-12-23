@@ -4,7 +4,7 @@ import { opt } from "@/lib/img";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useShop } from "./ShopProvider";
-import { inr } from "@/lib/format";
+import { inr, packName } from "@/lib/format";
 import { Arrow } from "./Media";
 
 export default function CartDrawer() {
@@ -32,7 +32,7 @@ export default function CartDrawer() {
               {items.map((i) => (
                 <div className="li" key={i.id + i.size + (i.color || "")}>
                   <div className="thumb">{i.image && <img src={opt(i.image, 128)} alt={i.name} loading="lazy" decoding="async" />}</div>
-                  <div><h3><Link href={`/products/${i.slug}`} onClick={() => setDrawer(false)}>{i.name}</Link></h3><small>{/^\d+$/.test(i.size) ? `Pack ${i.size}` : i.size}{i.colorName ? ` · ${i.colorName}` : ""}</small>
+                  <div><h3><Link href={`/products/${i.slug}`} onClick={() => setDrawer(false)}>{i.name}</Link></h3><small>{/^\d+$/.test(i.size) ? packName(i.size) : i.size}{i.colorName ? ` · ${i.colorName}` : ""}</small>
                     <div className="qty"><button aria-label="Decrease quantity" onClick={() => setQty(i.id, i.size, i.qty - 1, i.color)}>−</button><span aria-live="polite">{i.qty}</span><button aria-label="Increase quantity" onClick={() => setQty(i.id, i.size, Math.min(10, i.qty + 1), i.color)}>+</button></div></div>
                   <div><div className="pr">{inr(i.price * i.qty)}</div><button className="rm" onClick={() => remove(i.id, i.size, i.color)} aria-label={`Remove ${i.name}`}>Remove</button></div>
                 </div>

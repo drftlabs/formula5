@@ -3,7 +3,7 @@ import { POLICY_LIST } from "@/lib/legalDefaults";
 import { SITE_URL } from "@/lib/format";
 export const dynamic = "force-dynamic";
 export default async function sitemap() {
-  const [p, c] = await Promise.all([getProducts(), getCategories()]);
+  const [p, c] = await Promise.all([getProducts({ bundles: "include" }), getCategories()]);
   const now = new Date();
   return [
     ...["", "/collections/all", "/our-story", "/contact", "/complaint", "/track"].map((u) => ({ url: SITE_URL + u, lastModified: now })),

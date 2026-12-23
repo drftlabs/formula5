@@ -19,7 +19,7 @@ export default function Footer({ settings, categories = [] }) {
           <div className="om-foot-cols">
             {cols ? cols.map((c) => <div key={c.title}><h4>{c.title}</h4>{(c.links || []).map((l) => <Link key={l.href + l.label} href={l.href}>{l.label}</Link>)}</div>) : (
               <>
-                <div><h4>Shop</h4><Link href="/collections/all">Everything</Link>{categories.map((c) => <Link key={c.id} href={`/categories/${c.slug}`}>{c.name}</Link>)}</div>
+                <div><h4>Shop</h4><Link href="/collections/all">Everything</Link><Link href="/kits-and-combos">Kits and combos</Link>{categories.map((c) => <Link key={c.id} href={`/categories/${c.slug}`}>{c.name}</Link>)}</div>
                 <div><h4>OOMPH</h4><Link href="/our-story">Our story</Link><Link href="/contact">Contact</Link><Link href="/complaint">Raise a complaint</Link><TrackOpen className="om-tracklink">Where is my stuff?</TrackOpen></div>
                 <div><h4>Policies</h4>{POLICY_LIST.filter((p) => !["returns", "exchange"].includes(p.slug)).map((p) => <Link key={p.slug} href={`/policies/${p.slug}`}>{p.title}</Link>)}</div>
               </>

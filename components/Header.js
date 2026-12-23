@@ -2,15 +2,17 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 import { useShop } from "./ShopProvider";
 import Logo from "./Logo";
 
-const RANGES = [["body", "Body"], ["hair", "Hair"], ["face", "Face"], ["beard", "Beard"], ["feet", "Feet"]];
+const RANGES = [["body", "Body"], ["hair", "Hair"], ["face", "Face"], ["beard", "Beard"], ["feet", "Feet"], ["shave", "Shave"]];
 
 export default function Header({ categories = [] }) {
   const { count, setDrawer, pulse } = useShop();
-  const [menu, setMenu] = useState(false), [search, setSearch] = useState(false), [ping, setPing] = useState(false), [small, setSmall] = useState(false), [wide, setWide] = useState(true);
+  const [mounted, setMounted] = useState(false), [menu, setMenu] = useState(false), [search, setSearch] = useState(false), [ping, setPing] = useState(false), [small, setSmall] = useState(false), [wide, setWide] = useState(true);
   const router = useRouter();
+  useEffect(() => setMounted(true), []);
   useEffect(() => { if (!pulse) return; setPing(true); const t = setTimeout(() => setPing(false), 600); return () => clearTimeout(t); }, [pulse]);
   useEffect(() => {
     const s = () => setSmall(scrollY > 40), w = () => setWide(innerWidth >= 900);
@@ -27,7 +29,7 @@ export default function Header({ categories = [] }) {
             {menu ? <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg> : <svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" /></svg>}
           </button>
           <nav className="om-nav" aria-label="Primary">
-            <Link href="/collections/all">Shop</Link>{RANGES.map(([s, n]) => <Link key={s} href={`/categories/${s}`}>{n}</Link>)}
+            <Link href="/collections/all">Shop</Link><Link href="/kits-and-combos">Kits and combos</Link>{RANGES.map(([s, n]) => <Link key={s} href={`/categories/${s}`}>{n}</Link>)}
           </nav>
         </div>
         <Link className="om-logo" href="/" aria-label="OOMPH, home"><Logo width={small ? (wide ? 58 : 47) : full} compact={small} follow={wide} alive /></Link>
@@ -43,13 +45,17 @@ export default function Header({ categories = [] }) {
         <label className="sr" htmlFor="q">Search products</label>
         {search && <input id="q" name="q" type="search" placeholder="What is bugging you?" autoComplete="off" autoFocus />}
       </form>
-      <div id="ommenu" className={"om-menu" + (menu ? " open" : "")} onClick={() => setMenu(false)} inert={menu ? undefined : ""}>
+      {mounted && createPortal(
+        <div id="ommenu" className={"om-menu" + (menu ? " open" : "")} onClick={() => setMenu(false)} inert={menu ? undefined : ""}>
+        <button className="om-menu-x" aria-label="Close menu" onClick={() => setMenu(false)}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
         <div className="big">
           <Link href="/collections/all">Shop all</Link>
+          <Link href="/kits-and-combos">Kits and combos</Link>
           {categories.map((c) => <Link key={c.id} href={`/categories/${c.slug}`} data-range={c.slug}><i />{c.name}</Link>)}
         </div>
         <div className="small"><Link href="/our-story">Our story</Link><Link href="/track">Where is my stuff?</Link><Link href="/account">Account</Link><Link href="/contact">Contact</Link></div>
-      </div>
+      </div>,
+        document.body)}
     </div>
   );
 }

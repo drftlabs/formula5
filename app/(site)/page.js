@@ -1,5 +1,6 @@
+import HeroSlider from "@/components/HeroSlider";
 import Link from "next/link";
-import { getCategories, getProducts, getReviews } from "@/lib/data";
+import { getCategories, getProducts, getReviews, sortBundles } from "@/lib/data";
 import { PROBLEMS } from "@/lib/problems";
 import ProductGrid from "@/components/ProductGrid";
 import PairCard from "@/components/PairCard";
@@ -12,26 +13,18 @@ export const dynamic = "force-dynamic";
 
 const START = ["back-facial", "chafe-off", "body-buff", "happy-curls", "pore-blur", "slick-bun-oil", "soft-pits", "soft-beard"];
 const PAIRS = [["back-facial", "back-sweat-off"], ["happy-curls", "colour-crush-shampoo"], ["pore-blur", "t-zone-mask"]];
-const TILE = { body: "Skin with a bit of oomph.", hair: "Hair that behaves.", face: "Face things.", beard: "Less scratch.", feet: "The far ends." };
+const TILE = { body: "Skin with a bit of oomph.", hair: "Hair that behaves.", face: "Face things.", beard: "Less scratch.", feet: "The far ends.", shave: "Close, calm, done." };
 const LOOK = [[-9, -4], [9, -6], [-6, 8], [10, 6], [0, 10]];
 
 export default async function Home() {
-  const [categories, all, reviews] = await Promise.all([getCategories(), getProducts(), getReviews()]);
+  const [categories, all, reviews, bund] = await Promise.all([getCategories(), getProducts(), getReviews(), getProducts({ bundles: "only" })]);
+  const bundles = sortBundles(bund).slice(0, 4);
   const by = Object.fromEntries(all.map((p) => [p.slug, p]));
   const start = START.map((s) => by[s]).filter(Boolean);
   const pairs = PAIRS.map(([a, b]) => [by[a], by[b]]).filter(([a, b]) => a && b);
   return (
     <>
-      <section className="om-hero" aria-label="OOMPH">
-        <div className="om-wrap om-hero-top">
-          <h1 className="om-hero-h">Your back called. It wants a facial.</h1>
-          <div className="om-hero-copy">
-            <p>Skin and hair care for the bits everyone has and nobody talks about.</p>
-            <div className="om-hero-cta"><Link className="btn" href="/collections/all">Shop the launch 20</Link><a className="btn alt" href="#problems">Find my fix</a></div>
-          </div>
-        </div>
-        <img className="om-hero-img" src="/hero/group.jpg" width="1600" height="1000" alt="Five OOMPH products on an orange set" fetchPriority="high" decoding="async" />
-      </section>
+      <HeroSlider />
 
       <Reveal as="section" className="om-sec" id="ranges" aria-labelledby="h-ranges">
         <div className="om-wrap">
@@ -40,7 +33,7 @@ export default async function Home() {
             {categories.map((c, i) => (
               <Link key={c.id} href={`/categories/${c.slug}`} className="om-tile" data-range={c.slug}>
                 <Eyes width={88} look={LOOK[i % 5]} />
-                <b>{({ body: "Body", hair: "Hair", face: "Face", beard: "Beard", feet: "Feet" })[c.slug] || c.name}</b><span>{TILE[c.slug] || c.description}</span>
+                <b>{({ body: "Body", hair: "Hair", face: "Face", beard: "Beard", feet: "Feet", shave: "Shave" })[c.slug] || c.name}</b><span>{TILE[c.slug] || c.description}</span>
               </Link>
             ))}
           </div>
@@ -61,16 +54,12 @@ export default async function Home() {
         </div>
       </Reveal>
 
-      {pairs.length > 0 && <Reveal as="section" className="om-sec" aria-labelledby="h-pairs">
+      {bundles.length > 0 ? <Reveal as="section" className="om-sec om-combos" id="combos" aria-labelledby="h-combos">
         <div className="om-wrap">
-          <h2 className="om-h2" id="h-pairs">Two for the same mess</h2>
-          <div className="om-pairs">{pairs.map(([a, b]) => <PairCard key={a.id} a={a} b={b} />)}</div>
+          <div className="om-sec-head"><h2 className="om-h2" id="h-combos">Kits and combos</h2><Link className="om-link" href="/kits-and-combos">See all</Link></div>
+          <ProductGrid products={bundles} />
         </div>
-      </Reveal>}
-
-      <section className="om-promise" aria-label="What is in it">
-        <div className="om-wrap"><h2 className="sr">What is in it</h2><ul><li>Key ingredients on the front</li><li>Full list on the back</li><li>How to use in one line</li><li>COD available</li></ul></div>
-      </section>
+      </Reveal> : <section className="om-combos" id="combos" aria-hidden="true" />}
 
       {reviews.length > 0 && <Reveal as="section" className="om-sec" aria-labelledby="h-rev">
         <div className="om-wrap">

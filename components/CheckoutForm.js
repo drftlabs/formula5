@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useShop } from "./ShopProvider";
-import { inr, STATES, etaRange } from "@/lib/format";
+import { packName, inr, STATES, etaRange } from "@/lib/format";
 import { track } from "@/lib/track";
 import { ping, ids } from "@/lib/analytics";
 import { priceOrder, availablePlans } from "@/lib/pricing";
@@ -27,7 +27,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
   const [f, setF] = useState(EMPTY), [areas, setAreas] = useState([]), [pinMsg, setPinMsg] = useState("");
   const ONLINE = !!process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID; // online payments appear once Razorpay keys are added
   const plans = useMemo(() => availablePlans(cfg, { onlineReady: ONLINE }), [cfg, ONLINE]);
-  const [plan, setPlan] = useState(ONLINE ? "online" : "p2"), [code, setCode] = useState(""), [rule, setRule] = useState(null), [codeMsg, setCodeMsg] = useState(null);
+  const [plan, setPlan] = useState("online"), [code, setCode] = useState(""), [rule, setRule] = useState(null), [codeMsg, setCodeMsg] = useState(null);
   const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [touched, setTouched] = useState({}), [token, setToken] = useState(0), [sug, setSug] = useState([]), [geoBusy, setGeoBusy] = useState(false), [showCS, setShowCS] = useState(false);
   const idem = useRef("");
   // keep the customer's choice; only move it if that option is no longer offered (never snap back to the first one)
@@ -213,7 +213,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
             <h2>Order summary</h2>
             {eta && <p className="co-eta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17" r="1.6" /><circle cx="17" cy="17" r="1.6" /></svg><span>Estimated delivery: <b>{eta}</b></span></p>}
             <div className="co-sum">
-              {items.map((i) => <div className="li" key={i.id + i.size + (i.color || "")}><div className="thumb">{i.image && <img src={opt(i.image, 128)} alt={i.name} loading="lazy" decoding="async" />}</div><div><h3>{i.name}</h3><small>Pack {i.size}{i.colorName ? ` · ${i.colorName}` : ""}</small>
+              {items.map((i) => <div className="li" key={i.id + i.size + (i.color || "")}><div className="thumb">{i.image && <img src={opt(i.image, 128)} alt={i.name} loading="lazy" decoding="async" />}</div><div><h3>{i.name}</h3><small>{/^\d+$/.test(i.size) ? packName(i.size) : i.size}{i.colorName ? ` · ${i.colorName}` : ""}</small>
                 <div className="co-qty"><button type="button" aria-label="Decrease quantity" onClick={() => setQty(i.id, i.size, i.qty - 1, i.color)}>−</button><span>{i.qty}</span><button type="button" aria-label="Increase quantity" onClick={() => setQty(i.id, i.size, Math.min(10, i.qty + 1), i.color)}>+</button><button type="button" className="rm" onClick={() => remove(i.id, i.size, i.color)}>Remove</button></div></div><b>{inr(i.price * i.qty)}</b></div>)}
               <div className="code-row">{rule ? <div className="code-ok"><b>{rule.code}</b> applied <button type="button" onClick={() => { setRule(null); setCode(""); setCodeMsg(null); }}>Remove</button></div> : <><input aria-label="Discount code" placeholder="Discount code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} /><button type="button" className="btn alt" onClick={applyCode}>Apply</button></>}</div>
               {codeMsg && <p className={"hint" + (codeMsg.ok ? " ok" : " bad")}>{codeMsg.t}</p>}

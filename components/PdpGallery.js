@@ -29,6 +29,18 @@ export default function PdpGallery({ images = [], product, alts = [], pills = []
   const go = (k) => { const el = ref.current; if (el) el.scrollTo({ left: ((k % n) + n) % n * el.clientWidth, behavior: "smooth" }); };
 
 
+  // Auto-advance every 3 seconds, loops from the last image back to the first. Pauses on hover, touch, zoom and full screen.
+  useEffect(() => {
+    if (n < 2 || typeof window === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => {
+      if (hover || zoomed || box || document.visibilityState !== "visible" || Date.now() - last.current < 5000) return;
+      const el = ref.current; if (!el) return;
+      const cur = Math.round(el.scrollLeft / el.clientWidth);
+      el.scrollTo({ left: ((cur + 1) % n) * el.clientWidth, behavior: "smooth" });
+    }, 3000);
+    return () => clearInterval(t);
+  }, [n, hover, zoomed, box]);
+
   // pinch to zoom, on the image only
   useEffect(() => {
     const el = ref.current; if (!el) return;
@@ -75,6 +87,7 @@ export default function PdpGallery({ images = [], product, alts = [], pills = []
           <button className="pg-arr r" aria-label="Next image" onClick={() => { touch(); go(i + 1); }}><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
         </>}
       </div>
+      {n > 1 && <div className="pg-thumbs" role="tablist" aria-label="Choose image">{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }}>{s.raw && !isVideo(s.raw) ? <img src={opt(s.raw, 160)} alt="" loading="lazy" decoding="async" /> : <span>{k + 1}</span>}</button>)}</div>}
       {n > 1 && <div className="pg-bar" role="tablist">{slides.map((s, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={k === i ? "on" : ""} onClick={() => { touch(); go(k); }} />)}</div>}
       {box && (
         <div className="pg-lb" role="dialog" aria-modal="true" aria-label="Product photos" onClick={(e) => e.target === e.currentTarget && setBox(false)}>

@@ -1,6 +1,7 @@
+import { PRODUCT_STATS } from "@/lib/productStats";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProductBySlug, getProducts, getCategories, getSettings, packsOf, getProductReviews, topReviews } from "@/lib/data";
+import { getProductBySlug, getProducts, sortBundles, getCategories, getSettings, packsOf, getProductReviews, topReviews } from "@/lib/data";
 import Reviews from "@/components/Reviews";
 import PdpGallery from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
@@ -9,11 +10,12 @@ import PinCheck from "@/components/PinCheck";
 import ReadMore from "@/components/ReadMore";
 import OfferStrip from "@/components/OfferStrip";
 import Reveal from "@/components/Reveal";
+import Inside from "@/components/Inside";
 import PixelEvent from "@/components/PixelEvent";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { serviceClient } from "@/lib/supabase/server";
 import { shippingCfg } from "@/lib/pricing";
-import { pics } from "@/lib/img";
+import { pics, opt } from "@/lib/img";
 import { SITE_URL, splitName } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -51,9 +53,12 @@ export default async function ProductPage({ params, searchParams }) {
   const all = await getProducts({ excludeId: p.id });
   const first = all.find((x) => x.slug === p.pairs_with);
   const same = all.filter((x) => x.category === p.category && x.slug !== p.pairs_with);
+  const isBundle = !!p.bundle_type;
+  const together = isBundle ? [] : sortBundles((await getProducts({ bundles: "only" })).filter((b) => (b.bundle_items || []).some((i) => i.slug === p.slug))).slice(0, 4);
   const goes = [first, ...same].filter(Boolean).slice(0, 4);
-  const benefits = lines(p.benefits), chips = (p.for_chips || []).filter(Boolean), top = (p.top_ingredients || []).filter(Boolean);
-  const full = ASK.test(p.ingredients_raw || "") ? "" : p.ingredients_raw;
+  const pending = /^\s*pending\s*$/i.test(p.ingredients_raw || ""); // ingredient list not received yet: show no ingredients section
+  const benefits = lines(p.benefits), chips = (p.for_chips || []).filter(Boolean), top = pending ? [] : (p.top_ingredients || []).map((t) => String(t).replace(/\s*\((maker|ask)[^)]*\)/i, "").trim()).filter((t) => t && !/ask the maker|maker to confirm|^rest of/i.test(t));
+  const full = pending || ASK.test(p.ingredients_raw || "") ? "" : p.ingredients_raw;
   const im = pics(p.images);
   const ld = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku, description: p.description, image: im.map((u) => (u.startsWith("/") ? SITE_URL + u : u)),
@@ -66,23 +71,24 @@ export default async function ProductPage({ params, searchParams }) {
   const p3 = packs.find((x) => x.n === 3), p1 = packs.find((x) => x.n === 1) || packs[0];
   const save3 = p3 && p1 ? Math.round((1 - p3.price / (p1.price * 3)) * 100) : 0;
   const offers = [
-    cfg.min > 0 && { i: "+", t: "Free shipping", d: `On orders above ${inrf(cfg.min)}` },
-    save3 > 0 && { i: "%", t: `Pack of 3 saves ${save3}%`, d: "Cheaper per piece" },
+    { i: "+", t: "Free shipping", d: "On orders above ₹399" },
+    cfg.codEnabled && { i: "%", t: "10% off on COD", d: "Pay 10% online, the rest on delivery" },
+    save3 > 0 && { i: "%", t: `Travel combo saves ${save3}%`, d: "Cheaper per piece" },
     cfg.online?.type === "percent" && cfg.online.value > 0 && { i: "₹", t: `${cfg.online.value}% off online`, d: "When you pay online" },
     cfg.online?.type === "flat" && cfg.online.value > 0 && { i: "₹", t: `${inrf(cfg.online.value)} off online`, d: "When you pay online" },
     cfg.codEnabled && { i: "₹", t: "Cash on delivery", d: "Pay when it arrives" },
-  ].filter(Boolean).slice(0, 4);
-  const steps = String(p.how_to_use || "").split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+  ].filter(Boolean).slice(0, 5);
+  const steps = String(p.how_to_use || "").split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
   const faqs = [
-    p.how_to_use && { q: `How do I use ${short}?`, a: p.how_to_use },
+    p.how_to_use && { q: `How do I use ${short}?`, a: steps.join(" ") },
     p.ideal_customer && { q: "Who is it for?", a: p.ideal_customer + "." },
     p.careful && { q: "Is there anything I should know first?", a: p.careful },
-    p.key_ingredients && { q: "What is in it?", a: `${p.key_ingredients}. ${full ? "Full list: " + full : "The full list is on the back of the pack."}` },
+    p.key_ingredients && !pending && !isBundle && { q: "What is in it?", a: `${p.key_ingredients}. ${full ? "Full list: " + full : "The full list is on the back of the pack."}` },
     { q: "How long does delivery take?", a: `Usually ${settings.delivery_days || "3 to 5 business days"}. Put your pin code in the box above to see the date for your area.` },
     cfg.codEnabled && { q: "Can I pay on delivery?", a: "Yes. Choose cash on delivery at checkout. You can also pay a small part online and the rest when it arrives." },
   ].filter(Boolean);
-  const bought = await boughtThisWeek(p, settings);
-  const statRows = settings.stats_on ? String(settings.stats_rows || "").split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((r) => r[0] && r[1]).slice(0, 4).map((r, i) => { const m = r[0].match(/^(\d+)(%?)$/); if (!m || settings.stats_vary === false) return r; const v = Math.min(99, Math.max(40, Number(m[1]) + ((hash(p.slug + i) % 9) - 4))); return [v + m[2], r[1]]; }) : [];
+  const bought = isBundle ? 0 : await boughtThisWeek(p, settings);
+  const statRows = isBundle ? [] : settings.stats_on && PRODUCT_STATS[p.slug] ? PRODUCT_STATS[p.slug] : settings.stats_on ? String(settings.stats_rows || "").split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((r) => r[0] && r[1]).slice(0, 4).map((r, i) => { const m = r[0].match(/^(\d+)(%?)$/); if (!m || settings.stats_vary === false) return r; const v = Math.min(99, Math.max(40, Number(m[1]) + ((hash(p.slug + i) % 9) - 4))); return [v + m[2], r[1]]; }) : [];
   const initialPack = ["2", "3"].includes(String(searchParams?.pack)) ? Number(searchParams.pack) : 1;
   return (
     <div className="om-pd" data-range={p.category}>
@@ -90,31 +96,34 @@ export default async function ProductPage({ params, searchParams }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="om-wrap"><nav className="om-crumbs om-crumbs-top" aria-label="Breadcrumb"><Link href="/collections/all">Shop</Link>{cat && <Link href={`/categories/${cat.slug}`}>{cat.name}</Link>}<span aria-current="page">{short}</span></nav></div>
       <div className="om-wrap om-pd-grid">
-        <div className="om-pd-media"><PdpGallery images={p.images || []} product={p} alts={p.image_alt || []} pills={benefits} /></div>
+        <div className="om-pd-media"><PdpGallery images={p.images || []} product={p} alts={p.image_alt || []} pills={[]} /></div>
         <div className="om-pd-info">
           {bought > 0 && <p className="om-bought"><i aria-hidden="true" />{bought.toLocaleString("en-IN")}+ bought this week</p>}
           <h1 className="om-pdname">{short}</h1>
           {p.subtitle && <p className="om-pdsub">{p.subtitle}</p>}
+          {p.use_case && <p className="om-use om-use-pd">{p.use_case}</p>}
           <ReadMore text={p.description} />
-          <PdpBuy p={p} packs={packs} sold={sold} rating={{ avg: rv.avg, count: rv.count }} chips={chips} net={p.net_quantity || ""} short={short} initialPack={initialPack} />
+          <PdpBuy p={p} packs={packs} sold={sold} rating={{ avg: rv.avg, count: rv.count }} chips={chips} net={p.net_quantity || ""} short={short} initialPack={initialPack} top={top} bundle={isBundle} />
           <PinCheck days={settings.delivery_days} cod={cfg.codEnabled} etaMin={cfg.etaMin} etaMax={cfg.etaMax} />
           <OfferStrip items={offers} />
+          {isBundle && <Inside items={p.inside || []} gift={p.free_gift || ""} />}
           <div className="om-acc">
-            <details open><summary>How to use</summary><div>{steps.length > 1 && steps.every((t) => t.split(" ").length >= 3) ? <ol className="om-steps">{steps.map((t, n) => <li key={n}><i>{n + 1}</i><span>{t}</span></li>)}</ol> : <p>{p.how_to_use}</p>}</div></details>
+            {!isBundle && <details open><summary>How to use</summary><div>{steps.length > 1 && steps.every((t) => t.split(" ").length >= 3) ? <ol className="om-steps">{steps.map((t, n) => <li key={n}><i>{n + 1}</i><span>{t}</span></li>)}</ol> : <p>{p.how_to_use}</p>}</div></details>}
             <details><summary>Product details</summary><div>{p.tagline && <p><b>{p.tagline}</b></p>}<p>{p.description}</p>{p.net_quantity && <p><b>Net quantity:</b> {p.net_quantity}</p>}{p.careful && <p><b>Careful:</b> {p.careful}</p>}</div></details>
-            <details><summary>Benefits</summary><div>{benefits.length > 0 && <ul className="om-bnf">{benefits.map((b) => <li key={b}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>{b}</span></li>)}</ul>}</div></details>
-            <details><summary>Ingredients</summary><div>{top.length > 0 && <ul className="om-kcards">{top.slice(0, 3).map((t) => { const m = String(t).match(/^\s*([\d.]+%)\s*(.*)$/); return <li key={t}><b>{m ? m[1] : "•"}</b><span>{m ? m[2] : t}</span></li>; })}</ul>}{p.key_ingredients && <p><b>Key:</b> {p.key_ingredients}</p>}<p><b>Full list:</b> {full || "On the back of the pack."}</p></div></details>
+            {!isBundle && <details><summary>Benefits</summary><div>{benefits.length > 0 && <ul className="om-bnf">{benefits.map((b) => <li key={b}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>{b}</span></li>)}</ul>}</div></details>}
+            {!pending && <details><summary>Ingredients</summary><div>{top.length > 0 && <ul className="om-kcards">{top.slice(0, 3).map((t) => { const m = String(t).match(/^\s*([\d.]+%)\s*(.*)$/); return <li key={t}><b>{m ? m[1] : "•"}</b><span>{m ? m[2] : t}</span></li>; })}</ul>}{p.key_ingredients && <p><b>Key:</b> {p.key_ingredients}</p>}<p><b>Full list:</b> {full || "On the back of the pack."}</p></div></details>}
             <details><summary>FAQs</summary><div className="om-faqs">{faqs.map((f) => <div key={f.q}><b>{f.q}</b><p>{f.a}</p></div>)}</div></details>
             <details><summary>Additional information</summary><div>{p.net_quantity && <p><b>Net quantity:</b> {p.net_quantity}</p>}{maker.map((m) => <p key={m}>{m}</p>)}{p.sku && <p><b>SKU:</b> {p.sku}</p>}</div></details>
           </div>
           <ul className="om-claims" aria-label="Our promise">{[["Vegan", "M12 21c-5-3-8-7-8-12 4 0 7 1 8 4 1-3 4-4 8-4 0 5-3 9-8 12z"], ["Cruelty free", "M4 14c3-6 8-8 16-8-1 8-5 13-12 13M4 20c2-4 5-7 9-9"], ["Lab tested", "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"]].map(([t, d]) => <li key={t}><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></i><span>{t}</span></li>)}</ul>
-          <ul className="om-prom">{[["Key ingredients", "on the front"], ["Full list", "on the back"], ["How to use", "in one line"]].map(([a, b]) => <li key={a}><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></i><span><b>{a}</b>{b}</span></li>)}</ul>
         </div>
       </div>
       {statRows.length > 0 && <section className="om-sec om-stats"><div className="om-wrap"><h2 className="om-h2">{(settings.stats_title || "The numbers").split(" ").slice(0, -1).join(" ")} <em>{(settings.stats_title || "The numbers").split(" ").slice(-1)[0]}</em></h2><ul className="om-stat-row">{statRows.map(([n, t]) => <li key={n + t}><b>{n}</b><span>{t}</span></li>)}</ul>{settings.stats_note && !/test figures/i.test(settings.stats_note) && <p className="om-stat-note">{settings.stats_note}</p>}</div></section>}
       <div className="om-mqband" aria-hidden="true"><div className="om-mq">{[0, 1, 2].map((k) => <ul key={k} className="om-mq-row">{["vegan", "cruelty free", "lab tested", "key ingredients on the front", "full list on the back", "cash on delivery"].map((t) => <li key={t}>{t}<i /></li>)}</ul>)}</div></div>
-      {goes.length > 0 && <Reveal as="section" className="om-sec"><div className="om-wrap"><h2 className="om-h2">Goes well with</h2><ProductGrid products={goes} /></div></Reveal>}
+      {together.length > 0 ? <Reveal as="section" className="om-sec om-combos" id="combos" aria-label="Goes together in"><div className="om-wrap"><h2 className="om-h2">Goes together in</h2><ProductGrid products={together} /></div></Reveal> : <section className="om-combos" id="combos" aria-hidden="true" />}
       {rv.count > 0 && <Reviews data={rv} name={short} slug={p.slug} top={topReviews(rv.list)} />}
+      {(p.images || [])[3] && <section className="om-sec om-fourth" aria-label="Product effect"><div className="om-wrap"><img src={opt(p.images[3], 1400)} alt={(p.image_alt || [])[3] || `${short}, product effect`} loading="lazy" decoding="async" /></div></section>}
+      {goes.length > 0 && <Reveal as="section" className="om-sec"><div className="om-wrap"><h2 className="om-h2">Goes well with</h2><ProductGrid products={goes} /></div></Reveal>}
       <RecentlyViewed slug={p.slug} />
     </div>
   );

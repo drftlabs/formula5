@@ -23,13 +23,13 @@ export default function ProductCard({ p }) {
       <Link className="om-ph" href={`/products/${p.slug}`} aria-label={`${short}, ${inr(pack.price)}`}>
         {im[0] && !bad ? <img className="a" src={opt(im[0], 640)} srcSet={srcSet(im[0], [256, 384, 640, 828])} sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw" alt={alts[0] || `${short}, ${p.subtitle || ""}`} loading="lazy" decoding="async" onError={() => setBad(true)} /> : <span className="om-ph-name" aria-hidden="true">{short}</span>}
         {im[1] && !bad2 && <img className="b" src={opt(im[1], 640)} srcSet={srcSet(im[1], [256, 384, 640, 828])} sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw" alt="" loading="lazy" decoding="async" onError={() => setBad2(true)} />}
-        {chip && <span className="om-chip">{chip}</span>}
-        {sold && <span className="om-soldtag">Sold out</span>}
+                {sold && <span className="om-soldtag">Sold out</span>}
       </Link>
       {!sold && <button className="om-plus" aria-label={`Add ${short} to bag`} onClick={quick}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>}
       <div className="om-info">
         <h3 className="om-name"><Link href={`/products/${p.slug}`}>{short}</Link></h3>
         {p.subtitle && <p className="om-sub">{p.subtitle}</p>}
+        {p.use_case && <p className="om-use">{p.use_case}</p>}
         {(p.tagline || p.benefits) && <p className="om-what">{p.tagline || String(p.benefits).split("\n")[0]}</p>}
         <div className="om-price"><b>{inr(pack.price)}</b>{pack.mrp > pack.price && <s>{inr(pack.mrp)}</s>}{off > 0 && <em>{off}% off</em>}{sold && <em className="sold">Sold out</em>}</div>
       </div>
