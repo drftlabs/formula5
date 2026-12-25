@@ -1,5 +1,6 @@
 import { serviceClient } from "@/lib/supabase/server";
 import { inr } from "@/lib/format";
+import { isDataCentre } from "@/lib/botFilter";
 import { resolveRange, loadOrders, loadEvents, orderStats, eventStats, sliceOrders, sliceEvents, dayStart, addDays, pct, fmtDur, istDay, diffDays, dayLabel } from "@/lib/stats";
 import { Kpi, RangeBar, Funnel, BarList, ColBars } from "@/components/admin/Bits";
 
@@ -14,13 +15,14 @@ export default async function Analytics({ searchParams }) {
   const [ev, orders, liveQ, recentQ] = await Promise.all([
     loadEvents(sb, dayStart(evFrom).toISOString(), dayStart(addDays(evTo, 1)).toISOString()),
     loadOrders(sb, dayStart(evFrom).toISOString()),
-    sb.from("site_events").select("sid,path,city").eq("type", "view").gte("created_at", new Date(Date.now() - 5 * 60e3).toISOString()),
-    sb.from("site_events").select("created_at,path,city,region,device,source,duration,type").order("created_at", { ascending: false }).limit(40),
+    sb.from("site_events").select("sid,path,city,country").eq("type", "view").gte("created_at", new Date(Date.now() - 5 * 60e3).toISOString()),
+    sb.from("site_events").select("created_at,path,city,country,region,device,source,duration,type,placement").order("created_at", { ascending: false }).limit(40),
   ]);
+  if (recentQ.error) { const rr = await sb.from("site_events").select("created_at,path,city,country,region,device,source,duration,type").order("created_at", { ascending: false }).limit(40); recentQ.data = rr.data; }
   if (ev.missing) return <><h1>Traffic &amp; analytics</h1><p className="flash err">Traffic tracking isn&apos;t set up yet. Run <code>supabase/migration_7.sql</code> in Supabase → SQL Editor, then visits will start appearing here.</p></>;
   const e = eventStats(sliceEvents(ev.rows, r.from, r.to)), pe = r.cmp ? eventStats(sliceEvents(ev.rows, r.cmp.from, r.cmp.to)) : null;
   const o = orderStats(sliceOrders(orders, r.from, r.to)), po = r.cmp ? orderStats(sliceOrders(orders, r.cmp.from, r.cmp.to)) : null;
-  const live = new Map(); for (const x of liveQ.data || []) live.set(x.sid, x);
+  const live = new Map(); for (const x of (liveQ.data || []).filter((v) => !isDataCentre(v.city, v.country))) live.set(x.sid, x);
   const livePages = new Map(); for (const x of live.values()) livePages.set(x.path, (livePages.get(x.path) || 0) + 1);
   // visits per day
   const perDay = new Map(); const seen = new Set();
@@ -66,7 +68,7 @@ export default async function Analytics({ searchParams }) {
 
       <div className="two">
         <div className="panel"><h2 style={{ marginTop: 0 }}>Top cities</h2><BarList items={e.cities} /></div>
-        <div className="panel"><h2 style={{ marginTop: 0 }}>Where visitors came from</h2><BarList items={e.sources} /><h2>Devices</h2><BarList items={e.devices} /></div>
+        <div className="panel"><h2 style={{ marginTop: 0 }}>Where visitors came from</h2><BarList items={e.sources} /><h2>Devices</h2><BarList items={e.devices} /><h2>Ad placement</h2><BarList items={e.placements} empty="No ad visits with a placement yet. Add utm_term={{placement}} to your ad links." /></div>
       </div>
 
       <h2>Top pages</h2>
@@ -76,11 +78,11 @@ export default async function Analytics({ searchParams }) {
       </tbody></table></div>
 
       <h2>Latest visits</h2>
-      <div className="tblwrap"><table className="tbl compact"><thead><tr><th>Time</th><th>City</th><th>Did</th><th>Page</th><th>Device</th><th>From</th><th>Time on page</th></tr></thead><tbody>
-        {(recentQ.data || []).map((x, i) => <tr key={i}><td className="mut">{timeFmt(x.created_at)}</td><td>{x.city || "–"}{x.region ? <span className="mut">, {x.region}</span> : ""}</td><td>{x.type === "cart" ? "Added to bag" : x.type === "checkout" ? "Opened checkout" : "Viewed"}</td><td>{shortPath(x.path || "")}</td><td className="mut">{x.device || "–"}</td><td className="mut">{x.source || "Direct"}</td><td className="mut">{x.type === "view" ? fmtDur(x.duration) : ""}</td></tr>)}
-        {!recentQ.data?.length && <tr><td colSpan="7" className="mut">No visits recorded yet.</td></tr>}
+      <div className="tblwrap"><table className="tbl compact"><thead><tr><th>Time</th><th>City</th><th>Did</th><th>Page</th><th>Device</th><th>From</th><th>Ad placement</th><th>Time on page</th></tr></thead><tbody>
+        {(recentQ.data || []).filter((v) => !isDataCentre(v.city, v.country)).map((x, i) => <tr key={i}><td className="mut">{timeFmt(x.created_at)}</td><td>{x.city || "–"}{x.region ? <span className="mut">, {x.region}</span> : ""}</td><td>{x.type === "cart" ? "Added to bag" : x.type === "checkout" ? "Opened checkout" : "Viewed"}</td><td>{shortPath(x.path || "")}</td><td className="mut">{x.device || "–"}</td><td className="mut">{x.source || "Direct"}</td><td className="mut">{x.placement || "–"}</td><td className="mut">{x.type === "view" ? fmtDur(x.duration) : ""}</td></tr>)}
+        {!recentQ.data?.length && <tr><td colSpan="8" className="mut">No visits recorded yet.</td></tr>}
       </tbody></table></div>
-      <p className="mut" style={{ fontSize: 12, marginTop: 8 }}>City comes from the visitor&apos;s network location (approximate). No IP addresses are stored. Admin pages and bots are not counted.</p>
+      <p className="mut" style={{ fontSize: 12, marginTop: 8 }}>City comes from the visitor&apos;s network location (approximate). No IP addresses are stored. Admin pages, bots and data-centre visits are not counted.</p>
     </>
   );
 }

@@ -17,11 +17,11 @@ export default async function Success({ searchParams }) {
   const settings = await getSettings(), cfg = shippingCfg(settings);
   const due = Math.max(0, parseInt(searchParams.due) || 0), total = Math.max(0, parseInt(searchParams.v) || 0);
   const o = String(searchParams.o || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 20);
-  const cod = searchParams.m === "cod" || due > 0, wa = searchParams.w === "1";
+  const cod = searchParams.m === "cod" || due > 0, wa = searchParams.w === "1", mail = searchParams.e === "1";
   const steps = [
-    ["Confirmed", "We have your order and a confirmation email is on its way."],
+    ["Confirmed", mail ? "We have your order and a confirmation email is on its way." : "We have your order. Keep your order number to track it."],
     ["Packed", `Packed and handed to the courier within ${settings.dispatch_days || "1–2 business days"}.`],
-    ["On the way", "You get the courier name and a tracking link by email."],
+    ["On the way", mail ? "You get the courier name and a tracking link by email." : "Track it any time with your order number and phone number."],
     ["Delivered", `Expected ${etaRange(cfg.etaMin, cfg.etaMax)}.`],
   ];
   return (
@@ -31,7 +31,7 @@ export default async function Success({ searchParams }) {
         <div className="ok-hero center">
           <Eyes mood="happy" width={130} />
           <h1 className="page-title">Done. Your order is with us.</h1>
-          <p className="lead">We sent the details to your email.</p>
+          <p className="lead">{mail ? "We sent the details to your email." : "Save your order number. We will contact you on the phone number you gave."}</p>
         </div>
         <div className="ok-card">
           <div className="ok-row"><span>Order number</span><b className="ok-num">{o || "Check your email"}</b></div>

@@ -21,7 +21,7 @@ export async function POST(req) {
   const c = body.customer || {}, a = body.address || {};
   const customer = { name: clean(c.name, 120), email: clean(c.email).toLowerCase(), phone: clean(c.phone, 15).replace(/[^\d+]/g, "") };
   const address = { line1: clean(a.line1), line2: clean(a.line2), area: clean(a.area, 80), city: clean(a.city, 80), state: clean(a.state, 60), pin: clean(a.pin, 6) };
-  if (!customer.name || !/^\S+@\S+\.\S+$/.test(customer.email) || customer.phone.replace(/\D/g, "").length < 10) return NextResponse.json({ error: "Please enter your name, a valid email and a 10-digit phone number." }, { status: 400 });
+  if (!customer.name || (customer.email && !/^\S+@\S+\.\S+$/.test(customer.email)) || customer.phone.replace(/\D/g, "").length < 10) return NextResponse.json({ error: "Please enter your name and a 10-digit phone number. If you add an email, it must be valid." }, { status: 400 });
   if (!address.line1 || !address.city || !address.state || !/^\d{6}$/.test(address.pin)) return NextResponse.json({ error: "Please complete your delivery address (6-digit pin code)." }, { status: 400 });
   const req_items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
   if (!req_items.length) return NextResponse.json({ error: "Your bag is empty." }, { status: 400 });

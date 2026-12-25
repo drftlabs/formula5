@@ -35,7 +35,7 @@ export default function AbandonedList({ rows }) {
             <td>{!r.recovered && /\S+@\S+/.test(r.email || "") && <button className="abtn sm ghost" disabled={pending || st === "…"} onClick={() => send(r).then(() => router.refresh())}>{st === "…" ? "Sending…" : r.reminded_at ? "Send again" : "Send reminder"}</button>}
               {st && st !== "…" && <div style={{ fontSize: 11, marginTop: 4, color: st.err ? "#A33B34" : "#2E7D4F" }}>{st.err || st}</div>}</td>
           </tr>); })}
-        {!rows.length && <tr><td colSpan="7" className="mut">Nothing here. Abandoned carts appear once a visitor has entered their email at checkout and left for 30 minutes.</td></tr>}
+        {!rows.length && <tr><td colSpan="7" className="mut">Nothing here. Abandoned carts appear once a visitor has entered their email or phone at checkout and left for 30 minutes.</td></tr>}
       </tbody></table></div>
     </>
   );

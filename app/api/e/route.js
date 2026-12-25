@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { serviceClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
-const BOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|axios|node-fetch/i;
+import { isBotVisit } from "@/lib/botFilter";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const cut = (v, n = 120) => String(v ?? "").slice(0, n);
 const dec = (v) => { try { return decodeURIComponent(v || ""); } catch { return v || ""; } };
@@ -12,7 +12,7 @@ const done = () => new NextResponse(null, { status: 204 });
 export async function POST(req) {
   try {
     const ua = req.headers.get("user-agent") || "";
-    if (!ua || BOT.test(ua)) return done();
+    if (isBotVisit(ua, decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), req.headers.get("x-vercel-ip-country"))) return done();
     let b = {}; try { b = JSON.parse(await req.text()); } catch { return done(); }
     const sb = serviceClient(); if (!sb) return done();
     const sid = cut(b.sid, 60), vid = cut(b.vid, 60), t = b.t;
@@ -34,7 +34,11 @@ export async function POST(req) {
       city: cut(dec(h.get("x-vercel-ip-city")), 60) || null, region: cut(h.get("x-vercel-ip-country-region"), 20) || null, country: cut(h.get("x-vercel-ip-country"), 4) || null,
     };
     if (t === "view" && UUID.test(b.pid || "")) row.id = b.pid;
-    await sb.from("site_events").insert(row);
+    // where the ad was shown (Meta: Facebook feed, Instagram stories, WhatsApp status ...), kept for the whole visit
+    const at = b.att && typeof b.att === "object" ? b.att : {};
+    const att = { placement: cut(at.placement, 60) || null, campaign: cut(at.campaign, 100) || null, ad: cut(at.ad, 100) || null };
+    let { error } = await sb.from("site_events").insert({ ...row, ...att });
+    if (error) await sb.from("site_events").insert(row);      // database not updated yet (migration_24): still count the visit
   } catch {}
   return done();
 }

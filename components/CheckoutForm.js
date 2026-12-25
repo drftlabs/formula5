@@ -60,7 +60,8 @@ export default function CheckoutForm({ modal = false, onClose }) {
   }, [f.pin]);
   useEffect(() => { if (f.pin.length === 6 && areas.length === 0) lookupPin(f.pin).then((r) => r && setAreas(r.areas)); }, []); // eslint-disable-line
 
-  const contactOk = f.name.trim().length > 1 && /^\S+@\S+\.\S+$/.test(f.email) && f.phone.replace(/\D/g, "").length >= 10;
+  const emailOk = !f.email.trim() || /^\S+@\S+\.\S+$/.test(f.email.trim());
+  const contactOk = f.name.trim().length > 1 && emailOk && f.phone.replace(/\D/g, "").length >= 10;
   const addrOk = /^\d{6}$/.test(f.pin) && f.line1.trim().length > 3 && f.city.trim() && f.state;
   const base = useMemo(() => priceOrder({ subtotal, plan, cfg, discount: rule, comboOff }), [subtotal, comboOff, plan, cfg, rule]);
   const price = useMemo(() => priceOrder({ subtotal, plan, cfg, discount: rule, comboOff, token }), [subtotal, comboOff, plan, cfg, rule, token]);
@@ -90,7 +91,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
     }, () => setGeoBusy(false), { timeout: 8000 });
   }
   // validate each field when it loses focus
-  const bad = (k) => { const v = String(f[k] || "").trim(); return k === "name" ? v.length < 2 && "Please enter your name." : k === "email" ? !/^\S+@\S+\.\S+$/.test(v) && "Please enter a valid email." : k === "phone" ? v.replace(/\D/g, "").length < 10 && "Please enter a 10-digit phone number." : k === "line1" ? v.length < 4 && "Please enter your house or flat and street." : k === "pin" ? !/^\d{6}$/.test(v) && "Please enter a 6-digit PIN code." : false; };
+  const bad = (k) => { const v = String(f[k] || "").trim(); return k === "name" ? v.length < 2 && "Please enter your name." : k === "email" ? v !== "" && !/^\S+@\S+\.\S+$/.test(v) && "That email does not look right. You can leave it empty." : k === "phone" ? v.replace(/\D/g, "").length < 10 && "Please enter a 10-digit phone number." : k === "line1" ? v.length < 4 && "Please enter your house or flat and street." : k === "pin" ? !/^\d{6}$/.test(v) && "Please enter a 6-digit PIN code." : false; };
   const blur = (k) => () => setTouched((t) => ({ ...t, [k]: true }));
   const msg = (k) => (touched[k] && bad(k) ? <p className="hint bad" role="alert">{bad(k)}</p> : null);
 
@@ -107,10 +108,10 @@ export default function CheckoutForm({ modal = false, onClose }) {
   useEffect(() => { if (ready && items.length && !sentCo.current) { sentCo.current = true; ping({ t: "checkout", path: "/checkout" }); } }, [ready, items.length]); // eslint-disable-line
   // once a valid email is typed, remember the bag so we can follow up if they leave (abandoned cart)
   useEffect(() => {
-    if (!ready || !items.length || !/^\S+@\S+\.\S+$/.test(f.email)) return;
+    if (!ready || !items.length || !(/^\S+@\S+\.\S+$/.test(f.email) || f.phone.replace(/\D/g, "").length >= 10)) return;
     const t = setTimeout(() => { try { fetch("/api/cart/capture", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ sid: ids().sid, email: f.email, name: f.name, phone: f.phone, city: f.city, state: f.state, pin: f.pin, items: items.map((i) => ({ id: i.id, name: i.name, size: i.size, qty: i.qty, price: i.price, image: i.image, color: i.colorName || i.color })) }) }).catch(() => {}); } catch {} }, 1500);
     return () => clearTimeout(t);
-  }, [ready, items, f.email, f.name, f.phone, f.pin]); // eslint-disable-line
+  }, [ready, items, f.email, f.name, f.phone, f.pin, f.city, f.state]); // eslint-disable-line
 
   if (ready && !items.length) return <div className="center"><Eyes mood="down" width={110} /><h1 className="page-title">Your bag is looking at you. It is empty.</h1><Link className="btn" href="/#problems" onClick={onClose}>Find my fix</Link></div>;
 
@@ -131,7 +132,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
   const idemKey = () => { const k = sig(); if (idem.current?.sig !== k) idem.current = { sig: k, id: (crypto.randomUUID ? crypto.randomUUID() : "i" + Date.now() + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9-]/g, "") }; return idem.current.id; };
   function pay(e) {
     e.preventDefault(); setErr(""); setTouched({ name: 1, email: 1, phone: 1, line1: 1, pin: 1 });
-    if (!contactOk) return setErr("Please check your name, email and 10-digit phone number.");
+    if (!contactOk) return setErr("Please check your phone number, name and email (email is optional).");
     if (!addrOk) return setErr("Please complete your delivery address.");
     if (needWA && verifiedPhone.current !== digits(f.phone)) return sendWA();
     place();
@@ -140,7 +141,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
     setBusy(true); track("AddPaymentInfo", { value: price.total, currency: "INR", items: items.map((i) => ({ item_id: String(i.id), item_name: i.name, price: i.price, quantity: i.qty })) });
     const done = (num, due, total) => {
       try { sessionStorage.setItem("tk_last", JSON.stringify({ o: num, total, due, method, plan, name: f.name, addr: [f.line1, f.line2, f.area, f.city, f.state, f.pin].filter(Boolean).join(", "), items: items.map((i) => ({ id: i.id, n: i.name, s: i.size, c: i.colorName || "", q: i.qty, p: i.price, img: i.image })) })); } catch {}
-      clear(); onClose?.(); router.push(`/checkout/success?o=${encodeURIComponent(num)}${due ? `&due=${due}` : ""}${total ? `&v=${total}` : ""}&m=${method}`); };
+      clear(); onClose?.(); router.push(`/checkout/success?o=${encodeURIComponent(num)}${due ? `&due=${due}` : ""}${total ? `&v=${total}` : ""}&m=${method}${f.email.trim() ? "&e=1" : ""}`); };
     try {
       const r = await fetch("/api/checkout/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         items: items.map((i) => ({ id: i.id, size: i.size, qty: i.qty, color: i.color || "", combo: i.combo || "" })), plan, code: rule?.code || "", idem: idemKey(),
@@ -188,35 +189,7 @@ export default function CheckoutForm({ modal = false, onClose }) {
   );
   return (
     <form className={"co2" + (modal ? " in-modal" : "")} onSubmit={pay} noValidate>
-      <section className="co-step">
-        <div className="form">
-          <div className="field"><label htmlFor="name">Full name</label><input id="name" required autoComplete="name" value={f.name} onChange={set("name")} onBlur={blur("name")} aria-invalid={!!(touched.name && bad("name"))} />{msg("name")}</div>
-          <div className="field"><label htmlFor="email">Email</label><input id="email" type="email" required autoComplete="email" inputMode="email" value={f.email} onChange={set("email")} onBlur={blur("email")} aria-invalid={!!(touched.email && bad("email"))} />{msg("email")}</div>
-          <div className="field"><label htmlFor="phone">Phone</label><input id="phone" type="tel" required inputMode="tel" autoComplete="tel" value={f.phone} onChange={set("phone")} onBlur={blur("phone")} aria-invalid={!!(touched.phone && bad("phone"))} />{msg("phone")}</div>
-        </div>
-      </section>
-
-      <section className="co-step">
-        <div className="form">
-          <div className="field"><label htmlFor="l1">House / flat, street</label>
-            <div className="co-loc"><input id="l1" required autoComplete="address-line1" value={f.line1} onChange={set("line1")} onBlur={blur("line1")} aria-invalid={!!(touched.line1 && bad("line1"))} /><button type="button" className="co-here" onClick={useMyLocation} disabled={geoBusy}>{geoBusy ? "Finding you…" : "Use my location"}</button></div>{msg("line1")}</div>
-          <div className="field"><label htmlFor="l2">Landmark (optional)</label><input id="l2" autoComplete="off" value={f.line2} onChange={set("line2")} /></div>
-          <div className="field co-area"><label htmlFor="area">Area</label>
-            <input id="area" autoComplete="address-level3" role="combobox" aria-expanded={sug.length > 0} aria-controls="area-list" value={f.area} onChange={(e) => { setShowCS(true); set("area")(e); }} onBlur={() => setTimeout(() => setShowCS(false), 150)} list={areas.length > 1 && !sug.length ? "area-opts" : undefined} />
-            {areas.length > 1 && <datalist id="area-opts">{areas.map((a) => <option key={a} value={a} />)}</datalist>}
-            {sug.length > 0 && <ul id="area-list" className="co-sug" role="listbox">{sug.map((x) => <li key={x} role="option"><button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { setF((v) => ({ ...v, area: x.split(",")[0] })); setSug([]); setShowCS(false); }}>{x}</button></li>)}</ul>}</div>
-          <div className="field"><label htmlFor="pin">PIN code</label><input id="pin" required inputMode="numeric" autoComplete="postal-code" maxLength={6} placeholder="6 digits" value={f.pin} onChange={(e) => setF((x) => ({ ...x, pin: e.target.value.replace(/\D/g, "").slice(0, 6) }))} onBlur={blur("pin")} aria-invalid={!!(touched.pin && bad("pin"))} />{pinMsg && <p className={"hint" + (pinMsg.startsWith("✓") ? " ok" : "")}>{pinMsg}</p>}{msg("pin")}</div>
-          {/* City and state are filled from the PIN and stay hidden; they only show if the PIN could not be looked up. */}
-          {f.pin.length === 6 && (!f.city || !f.state) && <div className="row">
-            <div className="field"><label htmlFor="city">City</label><input id="city" required autoComplete="address-level2" value={f.city} onChange={set("city")} /></div>
-            <div className="field"><label htmlFor="state">State</label><select id="state" required autoComplete="address-level1" value={f.state} onChange={set("state")}><option value="">Select state</option>{STATES.map((x) => <option key={x}>{x}</option>)}</select></div>
-          </div>}
-        </div>
-      </section>
-
-      {!addrOk ? <><p className="co-wait"><span aria-hidden="true">⬆</span> Fill in your PIN code and address to see your order summary and payment options.</p>{trust}</> : (
-        <>
-          <section className="co-step reveal">
+          <section className="co-step">
             <h2>Order summary</h2>
             {eta && <p className="co-eta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17" r="1.6" /><circle cx="17" cy="17" r="1.6" /></svg><span>Estimated delivery: <b>{eta}</b></span></p>}
             <div className="co-sum">
@@ -235,41 +208,44 @@ export default function CheckoutForm({ modal = false, onClose }) {
             </div>
           </section>
 
-          <section className="co-step reveal">
+          <section className="co-step">
             <h2>Payment</h2>
             <div className="pay-opts" role="radiogroup" aria-label="Payment option">
-              {plans.includes("online") && (() => { const pl = "online"; return (
-                <label className={"pay-opt" + (plan === pl ? " on" : "") + " is-online"}>
-                  {chip(pl) && <span className="pay-chip free">{chip(pl)}</span>}
+              {[ "online", part, "full" ].filter((pl) => pl && plans.includes(pl)).map((pl) => (
+                <label key={pl} className={"pay-opt" + (plan === pl ? " on" : "") + (pl === "online" ? " is-online" : " is-cod")}>
+                  {chip(pl) && <span className={"pay-chip " + (pl === "online" ? "free" : "cod")}>{chip(pl)}</span>}
                   <input type="radio" name="plan" value={pl} checked={plan === pl} onChange={() => setPlan(pl)} />
                   <span className="dot" />
-                  <span className="pt"><b>{planInfo[pl].t}</b><small>{planInfo[pl].d}</small></span>
+                  <span className="pt"><b>{pl === "online" ? (cfg.online?.type === "percent" && cfg.online.value > 0 ? `Pay online, ${cfg.online.value}% off` : "Pay online") : pl === "full" ? "Cash on delivery" : `Pay ${cfg.plans?.[pl]?.pct}% now, rest on delivery`}</b>
+                    <small>{pl === "online" ? (ONLINE ? "UPI, cards, netbanking, wallets." : "UPI, cards, netbanking and wallets. Available soon.") : pl === "full" ? <>Pay in cash when it arrives. {cfg.codFee > 0 ? <>{inr(cfg.codFee)} COD charge.</> : null}{WA_ON ? " We confirm your number on WhatsApp first." : ""}</> : <>Pay <b>{inr(quoteFor(pl).payNow)}</b> now, <b>{inr(quoteFor(pl).due)}</b> in cash on delivery.</>}</small></span>
                   <span className="pa">{inr(quoteFor(pl).total)}</span>
-                </label>); })()}
-              {subs.length > 0 && (
-                <label className={"pay-opt is-cod" + (plan !== "online" ? " on" : "")}>
-                  <input type="radio" name="plan" value="cod" checked={plan !== "online"} onChange={() => setPlan(subs[0])} />
-                  <span className="dot" />
-                  <span className="pt"><b>Cash on delivery</b><small>Choose how you want to pay.</small></span>
                 </label>
-              )}
-              {plan !== "online" && subs.length > 0 && (
-                <div className="pay-sub">
-                  {subs.map((pl) => (
-                    <label key={pl} className={"pay-opt is-cod" + (plan === pl ? " on" : "")}>
-                      {chip(pl) && <span className="pay-chip cod">{chip(pl)}</span>}
-                      <input type="radio" name="plan2" value={pl} checked={plan === pl} onChange={() => setPlan(pl)} />
-                      <span className="dot" />
-                      <span className="pt"><b>{pl === "full" ? "Pay everything on delivery" : `Pay ${cfg.plans?.[pl]?.pct}% online now`}</b><small>{pl === "full" ? "Pay in cash when it arrives. We confirm your number on WhatsApp first." : <>Pay <b>{inr(quoteFor(pl).payNow)}</b> now, <b>{inr(quoteFor(pl).due)}</b> on delivery.</>}</small></span>
-                      <span className="pa">{inr(quoteFor(pl).total)}</span>
-                    </label>
-                  ))}
-                </div>
-              )}
+              ))}
               {!plans.length && <p className="msg-err">No payment option is available right now. Please try again later.</p>}
             </div>
             {plan === "full" && token > 0 && <p className="co-token" role="status">{tokenMessage(token)}</p>}
           </section>
+
+      <section className="co-step">
+        <h2>Delivery details</h2>
+        <div className="form">
+          <div className="field"><label htmlFor="phone">Phone</label><input id="phone" type="tel" required inputMode="tel" autoComplete="tel" placeholder="10-digit mobile number" value={f.phone} onChange={set("phone")} onBlur={blur("phone")} aria-invalid={!!(touched.phone && bad("phone"))} />{msg("phone")}</div>
+          <div className="field"><label htmlFor="pin">PIN code</label><input id="pin" required inputMode="numeric" autoComplete="postal-code" maxLength={6} placeholder="6 digits" value={f.pin} onChange={(e) => setF((x) => ({ ...x, pin: e.target.value.replace(/\D/g, "").slice(0, 6) }))} onBlur={blur("pin")} aria-invalid={!!(touched.pin && !/^\d{6}$/.test(f.pin))} />{pinMsg && <p className={"hint" + (pinMsg.startsWith("✓") ? " ok" : "")}>{pinMsg}</p>}</div>
+          {f.pin.length === 6 && (!f.city || !f.state) && <div className="row">
+            <div className="field"><label htmlFor="city">City</label><input id="city" required autoComplete="address-level2" value={f.city} onChange={set("city")} /></div>
+            <div className="field"><label htmlFor="state">State</label><select id="state" required autoComplete="address-level1" value={f.state} onChange={set("state")}><option value="">Select state</option>{STATES.map((x) => <option key={x}>{x}</option>)}</select></div>
+          </div>}
+          <div className="field co-area"><label htmlFor="area">Area</label>
+            <input id="area" autoComplete="address-level3" role="combobox" aria-expanded={sug.length > 0} aria-controls="area-list" placeholder="Filled in from your PIN code" value={f.area} onChange={(e) => { setShowCS(true); set("area")(e); }} onBlur={() => setTimeout(() => setShowCS(false), 150)} list={areas.length > 1 && !sug.length ? "area-opts" : undefined} />
+            {areas.length > 1 && <datalist id="area-opts">{areas.map((a) => <option key={a} value={a} />)}</datalist>}
+            {sug.length > 0 && <ul id="area-list" className="co-sug" role="listbox">{sug.map((x) => <li key={x} role="option"><button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { setF((v) => ({ ...v, area: x.split(",")[0] })); setSug([]); setShowCS(false); }}>{x}</button></li>)}</ul>}</div>
+          <div className="field"><label htmlFor="name">Full name</label><input id="name" required autoComplete="name" value={f.name} onChange={set("name")} onBlur={blur("name")} aria-invalid={!!(touched.name && bad("name"))} />{msg("name")}</div>
+          <div className="field"><label htmlFor="l1">House / flat, street</label>
+            <div className="co-loc"><input id="l1" required autoComplete="address-line1" value={f.line1} onChange={set("line1")} onBlur={blur("line1")} aria-invalid={!!(touched.line1 && bad("line1"))} /><button type="button" className="co-here" onClick={useMyLocation} disabled={geoBusy}>{geoBusy ? "Finding you…" : "Use my location"}</button></div>{msg("line1")}</div>
+          <div className="field"><label htmlFor="l2">Landmark (optional)</label><input id="l2" autoComplete="off" value={f.line2} onChange={set("line2")} /></div>
+          <div className="field"><label htmlFor="email">Email (optional)</label><input id="email" type="email" autoComplete="email" inputMode="email" placeholder="Only if you want the receipt by email" value={f.email} onChange={set("email")} onBlur={blur("email")} aria-invalid={!!(touched.email && bad("email"))} />{msg("email")}</div>
+        </div>
+      </section>
 
           {err && <p className="msg-err" role="alert">{err}</p>}
           {wa.open && (
@@ -293,9 +269,6 @@ export default function CheckoutForm({ modal = false, onClose }) {
           <div className="secure-row"><span>Secure payment by Razorpay</span><span>Your card details never touch our server</span></div>
           {trust}
           <p className="secure">By ordering you agree to our <Link className="link" href="/policies/terms" style={{ fontSize: 12 }} onClick={onClose}>Terms</Link>.</p>
-        </>
-      )}
-      {!addrOk && err && <p className="msg-err" role="alert">{err}</p>}
     </form>
   );
 }

@@ -24,8 +24,8 @@ export default async function Abandoned({ searchParams }) {
     const r = rem.get(`order:${o.id}`);
     rows.push({ kind: "order", id: o.id, when: o.created_at, name: o.name, email: o.email, phone: o.phone, items: o.items || [], total: o.total, stage: "Payment not completed", city: o.shipping_address?.city, reminded_at: r?.reminded_at || null, count: r?.reminder_count || 0, recovered: boughtAfter(o.email, o.phone, o.created_at) });
   }
-  for (const c of (cq.data || []).filter((x) => !x.sid.startsWith("order:") && x.email && (x.items || []).length && x.updated_at < idle)) {
-    if (pendEmails.has(emailKey(c.email)) && pendEmails.get(emailKey(c.email)) >= c.created_at) continue;    // the unpaid order covers it
+  for (const c of (cq.data || []).filter((x) => !x.sid.startsWith("order:") && (x.email || x.phone) && (x.items || []).length && x.updated_at < idle)) {
+    if (c.email && pendEmails.has(emailKey(c.email)) && pendEmails.get(emailKey(c.email)) >= c.created_at) continue;    // the unpaid order covers it
     rows.push({ kind: "cart", id: c.sid, when: c.updated_at, name: c.name, email: c.email, phone: c.phone, items: c.items, total: c.total, stage: c.phone && c.pin ? "Filled address, left" : "Entered contact, left", city: c.city, reminded_at: c.reminded_at, count: c.reminder_count, recovered: boughtAfter(c.email, c.phone, c.created_at) });
   }
   rows.sort((a, b) => b.when.localeCompare(a.when));
